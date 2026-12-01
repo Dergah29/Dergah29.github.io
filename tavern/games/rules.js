@@ -191,7 +191,7 @@
  }
 
  /* ------------------------------------------------------------------ knife throwing */
- const KNIFE = { MIN_GAP: 0.30 };   // radians around the rim (~17°)
+ const KNIFE = { MIN_GAP: 0.22 };   // radians around the rim (~12°) — roughly one blade width, so only a visible overlap counts
  // stage n (1-based): knives to throw, knives already stuck, rotation profile
  function knifeStage(n) {
   const throws = Math.min(9, 4 + n), preset = Math.min(4, Math.floor((n - 1) / 1.5)),
@@ -205,8 +205,9 @@
  }
  const wrap = a => { a %= Math.PI * 2; return a < 0 ? a + Math.PI * 2 : a; };
  function angleGap(a, b) { const d = Math.abs(wrap(a) - wrap(b)); return Math.min(d, Math.PI * 2 - d); }
- /* a knife thrown at the bottom of a target that has rotated by `rot` lands at local angle (π/2 - rot) */
- function knifeHit(stuck, rot) { const local = wrap(Math.PI / 2 - rot); const clash = stuck.some(a => angleGap(a, local) < KNIFE.MIN_GAP); return { local, clash }; }
+ /* a knife thrown at the bottom of a target that has rotated by `rot` lands at local angle -rot
+    (the renderer draws a stuck knife at screen angle π/2 + local + rot, and the bottom of the target is π/2) */
+ function knifeHit(stuck, rot) { const local = wrap(-rot); const clash = stuck.some(a => angleGap(a, local) < KNIFE.MIN_GAP); return { local, clash }; }
  function knifePreset(stage, rng = Math.random) { const out = []; let guard = 0; while (out.length < stage.preset && guard++ < 200) { const a = rng() * Math.PI * 2; if (out.every(b => angleGap(a, b) > KNIFE.MIN_GAP * 2.2)) out.push(a); } return out; }
 
  return {
