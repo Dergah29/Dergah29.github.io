@@ -98,3 +98,22 @@
 #pirate-harbor .h3dCrew .ps img{box-shadow:0 0 0 2px #fff!important}
 #pirate-harbor .h3dCrew .ct::before,#pirate-harbor .h3dQuest::before{display:none!important;content:none!important}
 #pirate-harbor .h3dQuest>b svg,#pirate-harbor .h3dCrew .ct svg{width:22px;height:22px;vertical-align:-4px;margin-right:6px}
+
+/* per-panel colours */
+#pirate-harbor .h3dMode .playerProfile{background:linear-gradient(#3d86c8 0,#3d86c8 48%,#1d4f86 52%,#1d4f86 100%)!important}
+#pirate-harbor .h3dMode .playerProfile *,#pirate-harbor .h3dMode .playerProfile.ct{-webkit-text-stroke-color:#0d2a4d!important;text-shadow:0 3px 0 #0d2a4d!important}
+#pirate-harbor .h3dMode .playerProfile svg{filter:drop-shadow(0 2px 0 #0d2a4d)}
+#pirate-harbor .h3dQuest{background:linear-gradient(#2fb88a 0,#2fb88a 48%,#16805f 52%,#16805f 100%)!important}
+#pirate-harbor .h3dQuest *,#pirate-harbor .h3dQuest.ct{-webkit-text-stroke-color:#0a4a38!important;text-shadow:0 3px 0 #0a4a38!important}
+#pirate-harbor .h3dQuest svg{filter:drop-shadow(0 2px 0 #0a4a38)}
+#pirate-harbor .h3dCrew{background:linear-gradient(#9a63e0 0,#9a63e0 48%,#6a35b0 52%,#6a35b0 100%)!important}
+#pirate-harbor .h3dCrew *,#pirate-harbor .h3dCrew.ct{-webkit-text-stroke-color:#37175f!important;text-shadow:0 3px 0 #37175f!important}
+#pirate-harbor .h3dCrew svg{filter:drop-shadow(0 2px 0 #37175f)}
+#pirate-harbor .h3dGear{background:linear-gradient(#8b97a8 0,#8b97a8 48%,#56627a 52%,#56627a 100%)!important}
+#pirate-harbor .h3dGear *,#pirate-harbor .h3dGear.ct{-webkit-text-stroke-color:#25303f!important;text-shadow:0 3px 0 #25303f!important}
+#pirate-harbor .h3dGear svg{filter:drop-shadow(0 2px 0 #25303f)}
+#pirate-harbor .h3dMode .playerProfile strong,#pirate-harbor .profileCopy small{-webkit-text-stroke-color:#0d2a4d!important;text-shadow:0 3px 0 #0d2a4d!important}
+#pirate-harbor .profileXp{background:#0d2a4d!important}
+#pirate-harbor .h3dQb{background:#0a4a38!important}
+#pirate-harbor .h3dGear{-webkit-text-stroke-color:#25303f!important;text-shadow:0 3px 0 #25303f!important}
+#pirate-harbor .h3dCrew .ct{-webkit-text-stroke-color:#37175f!important;text-shadow:0 3px 0 #37175f!important}
