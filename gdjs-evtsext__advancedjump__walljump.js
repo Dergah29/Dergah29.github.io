@@ -1349,7 +1349,7 @@ for (var i = 0, k = 0, l = gdjs.evtsExt__AdvancedJump__WallJump.WallJump.prototy
 gdjs.evtsExt__AdvancedJump__WallJump.WallJump.prototype.doStepPreEventsContext.GDObjectObjects1.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = eventsFunctionContext.getOnceTriggers().triggerOnce(72331268);
+{isConditionTrue_0 = eventsFunctionContext.getOnceTriggers().triggerOnce(72331580);
 }
 }
 if (isConditionTrue_0) {
@@ -4101,7 +4101,7 @@ let isConditionTrue_0 = false;
 {
 gdjs.copyArray(eventsFunctionContext.getObjects("Object"), gdjs.evtsExt__AdvancedJump__WallJump.WallJump.prototype.SetWallSlidingSpeedAbsorptionContext.GDObjectObjects1);
 {for(var i = 0, len = gdjs.evtsExt__AdvancedJump__WallJump.WallJump.prototype.SetWallSlidingSpeedAbsorptionContext.GDObjectObjects1.length ;i < len;++i) {
-    gdjs.evtsExt__AdvancedJump__WallJump.WallJump.prototype.SetWallSlidingSpeedAbsorptionContext.GDObjectObjects1[i].getBehavior(eventsFunctionContext.getBehaviorName("Behavior"))._setWallSlidingSpeedAbsorption(firebase.remoteConfig().getNumber("WallSlidingSpeedAbsorption"));
+    gdjs.evtsExt__AdvancedJump__WallJump.WallJump.prototype.SetWallSlidingSpeedAbsorptionContext.GDObjectObjects1[i].getBehavior(eventsFunctionContext.getBehaviorName("Behavior"))._setWallSlidingSpeedAbsorption(350);
 }
 }
 }
