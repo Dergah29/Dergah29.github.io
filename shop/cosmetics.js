@@ -52,6 +52,7 @@ const HAT={
  'hat-crimson':{hat:R.crimson,trim:R.brass,plume:0},'hat-midnight':{hat:R.black,trim:R.silver,plume:1},'hat-admiral':{hat:R.navy,trim:R.gold,plume:2},
  'hat-emerald':{hat:R.emerald,trim:R.brass,plume:2},'hat-royal':{hat:R.royal,trim:R.gold,plume:1},'hat-lava':{hat:R.lavaCloth,trim:R.lava,plume:0,spark:true},'hat-frost':{hat:R.frost,trim:R.white,plume:3,glow:'#9ae8ff'},
  'hat-ghost':{hat:R.ghost,trim:R.white,plume:3,glow:'#6ff6ee'},'hat-storm':{hat:R.slate,trim:R.silver,plume:4,spark:true}};
+const SLASH={'weapon-steel':0,'weapon-crimson':1,'weapon-obsidian':2,'weapon-gold':3,'weapon-ghost':4,'weapon-storm':5,'weapon-emerald':6,'weapon-rose':7,'weapon-lava':8,'weapon-frost':9};
 const WEAPON={
  'weapon-crimson':{metal:['#300608','#9a1c26','#ff6458','#ffd2c8'],arc:'#ff4a44'},
  'weapon-obsidian':{metal:['#060408','#1a1424','#46365e','#c8a2ff'],arc:'#a46aff'},
@@ -82,8 +83,8 @@ function lookOf(load){
  const hero=load.hero,o=OUTFIT[load.outfit],base=(o&&(o[hero]||o.all))||{};
  const look={hero,regions:{},material:base.material||null,plume:-1,arc:null,bolt:false,glowPlume:null,sparkPlume:false};
  for(const k of ['hat','trim','cloth','red','body','metal'])if(base[k])look.regions[k]=base[k];
- const h=HAT[load.hat];if(h&&['scarlet','sailor','captain'].includes(hero)){look.regions.hat=h.hat;look.regions.trim=h.trim;look.plume=h.plume;look.glowPlume=h.glow||null;look.sparkPlume=!!h.spark;if(hero!=='scarlet')delete look.regions.trim}
- const w=WEAPON[load.weapon];if(w){look.regions.metal=w.metal;look.arc=w.arc;look.bolt=!!w.bolt}
+ if(HAT[load.hat]&&['scarlet','sailor','captain'].includes(hero))look.hatArt=load.hat; /* painted hat art is pinned over the head (see hat overlay) */
+ const w=WEAPON[load.weapon];if(w){look.regions.metal=w.metal;look.arc=w.arc;look.bolt=!!w.bolt;look.slash=SLASH[load.weapon];if(load.weapon!=='weapon-steel')look.blade=w.metal}
  if(hero==='scarlet'&&AUTH[load.outfit]){look.regions={};look.material=null;look.plume=-1;look.glowPlume=null;look.sparkPlume=false;look.authored=AUTH[load.outfit]}
  look.companion=COMPANION[load.accessory]||null;look.effect=EFFECT[load.effect]?Object.assign({id:load.effect},EFFECT[load.effect]):null;if(!look.effect&&AURA[load.outfit])look.effect=Object.assign({id:AURA[load.outfit]},EFFECT[AURA[load.outfit]]);
  look.key=[hero,load.outfit,load.hat,load.weapon].join('|');
@@ -162,7 +163,7 @@ function paintFrame(img,hero,look){
 
 /* ---- shared art (painted plumes + companions + particle sprites) */
 let art=null;
-function loadArt(){art??=Promise.all([fetch(A+'cosmetics.json').then(r=>r.json()),loadImage(A+'plumes.png'),loadImage(A+'companions.png'),loadImage(A+'fxparts.png').catch(()=>null)]).then(([meta,plumes,birds,fx])=>({meta,plumes,birds,fx})).catch(e=>{console.warn('cosmetics art',e);return null});return art}
+function loadArt(){art??=Promise.all([fetch(A+'cosmetics.json').then(r=>r.json()),loadImage(A+'plumes.png'),loadImage(A+'companions.png'),loadImage(A+'fxparts.png').catch(()=>null),loadImage(A+'slash.png').catch(()=>null)]).then(([meta,plumes,birds,fx,slash])=>({meta,plumes,birds,fx,slash})).catch(e=>{console.warn('cosmetics art',e);return null});return art}
 const dotCache=new Map();
 function dot(color,size=32){const k=color+size;if(dotCache.has(k))return dotCache.get(k);const c=canvas(size,size),x=c.getContext('2d'),g=x.createRadialGradient(size/2,size/2,0,size/2,size/2,size/2);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.22,color);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,size,size);dotCache.set(k,c);return c}
 function star(color){const k='star'+color;if(dotCache.has(k))return dotCache.get(k);const s=32,c=canvas(s,s),x=c.getContext('2d');x.translate(s/2,s/2);x.drawImage(dot(color,20),-10,-10);x.fillStyle='#fff';x.beginPath();for(let i=0;i<8;i++){const r=i%2?2:15,a=i*Math.PI/4;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.fill();dotCache.set(k,c);return c}
@@ -240,6 +241,10 @@ class Extras{
   const step=p.anim==='attackC'?3:p.anim==='attackB'?2:1,dur=step===3?.3:.22,k=1-clamp((p.attack||0)/dur,0,1);if(k<=0||k>=1)return;
   const L=this.look,cx=p.x+p.w/2+p.dir*10*u,cy=p.y+p.h-58*u,r=(step===3?70:60)*u;
   const a0=step===2?.9:-1.25,a1=step===2?-1.0:1.05,sweep=a0+(a1-a0)*Math.min(1,k*1.6);
+  const sl=Extras.art?.slash;
+  if(sl&&L.slash!=null){const q=Math.min(1,k*1.8),fade=k<.15?k/.15:Math.pow(1-k,.8),col=L.slash%3,row=(L.slash/3)|0,W=(step===3?200:165)*u;
+   c.save();c.translate(cx+8*u,cy-6*u);if(p.dir<0)c.scale(-1,1);c.rotate(step===2?.55:step===3?-.1:-.45+q*.2);c.globalAlpha=Math.max(0,fade)*.8;c.imageSmoothingEnabled=true;
+   const vis=Math.max(.25,q);c.drawImage(sl,col*256,row*128,256*vis,128,-W*.5,-W*.25,W*vis,W*.5);c.restore();return}
   c.save();c.translate(cx,cy);if(p.dir<0)c.scale(-1,1);c.globalCompositeOperation='lighter';
   const tail=step===2?.9:-.9;c.lineCap='round';
   for(let i=0;i<3;i++){c.globalAlpha=(1-k)*(.55-i*.15);c.strokeStyle=i===0?'#ffffff':L.arc;c.lineWidth=(i===0?2.2:5+i*4)*u;c.beginPath();c.arc(0,0,r-i*3*u,Math.min(sweep,sweep-tail*.9),Math.max(sweep,sweep-tail*.9));c.stroke()}
@@ -286,13 +291,67 @@ function drawGlints(c,anchor,t,{s,ox,oy,z:zs=1}){
  c.restore();
 }
 
+
+/* ---- painted hat overlay: icons.png art pinned to the head of every frame (head box found from the frame's alpha) */
+let iconMeta=null,iconSheet=null;const hatSprCache=new Map();
+async function hatSprite(id){
+ if(hatSprCache.has(id))return hatSprCache.get(id);
+ const job=(async()=>{iconMeta??=fetch(A+'icons.json').then(r=>r.json());iconSheet??=loadImage(A+'icons.png');const [m,im]=await Promise.all([iconMeta,iconSheet]);const pos=m.icons[id];if(!pos)return null;
+  const z=m.size,c=canvas(z,z),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,pos[0],pos[1],z,z,0,0,z,z);const d=x.getImageData(0,0,z,z).data;let x0=z,y0=z,x1=0,y1=0;
+  for(let j=0;j<z;j++)for(let i=0;i<z;i++)if(d[(j*z+i)*4+3]>40){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}
+  if(x1<=x0)return null;const o=canvas(x1-x0+1,y1-y0+1);o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);return o})();
+ hatSprCache.set(id,job);return job;
+}
+const pxCache=new WeakMap();
+function headBox(img,fx,fy,fw,fh){
+ let st=pxCache.get(img);if(!st){const c=canvas(img.width,img.height),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);st={data:x.getImageData(0,0,img.width,img.height).data,w:img.width,box:new Map()};pxCache.set(img,st)}
+ const key=fx+','+fy;if(st.box.has(key))return st.box.get(key);
+ const d=st.data;let top=fh,bot=0;
+ for(let j=0;j<fh;j++)for(let i=0;i<fw;i++)if(d[((fy+j)*st.w+fx+i)*4+3]>60){if(j<top)top=j;if(j>bot)bot=j}
+ let box=null;if(bot>top){const H=bot-top,zoneEnd=top+Math.max(6,Math.round(H*.2)),xs=[];
+  for(let j=top;j<=zoneEnd;j++)for(let i=0;i<fw;i++)if(d[((fy+j)*st.w+fx+i)*4+3]>60)xs.push(i);
+  xs.sort((a,b)=>a-b);if(xs.length>8){const x0=xs[Math.floor(xs.length*.06)],x1=xs[Math.floor(xs.length*.94)];box={x0,x1,top,H,bottom:top+Math.round(H*.235)}}}
+ st.box.set(key,box);return box;
+}
+/** draw the hat over frame (fx,fy,fw,fh) of img; the caller has translated to the frame origin (0,0 = frame top-left) in frame pixels */
+function paintHat(c,spr,img,fx,fy,fw,fh,t){
+ const b=headBox(img,fx,fy,fw,fh);if(!b)return;
+ const w=(b.x1-b.x0)*1.32,h=w*spr.height/spr.width,cx=(b.x0+b.x1)/2,bob=Math.sin((t||0)*3)*.4;
+ c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(spr,cx-w/2,b.bottom+h*.06-h+bob,w,h);c.restore();
+}
 /* ------------------------------------------------------------------ skin dressing */
+/* repaint the sword itself: bright, unsaturated pixels outside the head and torso core become the weapon's metal ramp + glow */
+function tintBlade(img,fw,fh,pal){
+ const W=img.width,H=img.height,src=canvas(W,H),sx=src.getContext('2d',{willReadFrequently:true});sx.drawImage(img,0,0);
+ const id=sx.getImageData(0,0,W,H),d=id.data,rgb=pal.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))),n=Math.round(W/fw);
+ for(let f=0;f<n;f++)for(let r=0;r<Math.round(H/fh);r++){
+  let x0=fw,x1=0,y0=fh,y1=0;
+  for(let j=0;j<fh;j++)for(let i=0;i<fw;i++)if(d[((r*fh+j)*W+f*fw+i)*4+3]>60){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}
+  if(x1<=x0)continue;const bw=x1-x0,bh=y1-y0,cx=(x0+x1)/2;
+  for(let j=Math.round(y0+bh*.42);j<=y1;j++)for(let i=x0;i<=x1;i++){
+   if(Math.abs(i-cx)<bw*.27)continue;
+   const o=((r*fh+j)*W+f*fw+i)*4;if(d[o+3]<40)continue;
+   const R_=d[o],G=d[o+1],B=d[o+2],mx=Math.max(R_,G,B),mn=Math.min(R_,G,B);
+   if(mx<125||(mx-mn)>mx*.2)continue;
+   const l=(mx+mn)/510,t=Math.min(3,Math.max(0,(l-.4)/.6*3)),a=Math.floor(t),b=Math.min(3,a+1),k=t-a;
+   for(let c=0;c<3;c++)d[o+c]=Math.round(rgb[a][c]*(1-k)+rgb[b][c]*k)}}
+ sx.putImageData(id,0,0);return src;
+}
 async function dress(skin,load){
+ const r=await dress0(skin,load);const L=skin.look;
+ if(L?.blade&&!load?.thumb){
+  try{if(skin.atlas&&skin.illustrated){skin.atlasOrig??=skin.atlas;skin.atlas=tintBlade(skin.atlasOrig,256,288,L.blade)}
+   else if(skin.id==='scarlet'&&skin.img&&skin.meta){const fw=skin.meta.frameW,fh=skin.meta.frameH;skin.img=tintBlade(skin.img,fw,fh,L.blade);if(skin.runImg)skin.runImg=tintBlade(skin.runImg,fw,fh,L.blade)}
+   else if(skin.images)for(const [n,im] of skin.images){}}catch(e){console.warn('blade',e)}}
+ return r;
+}
+async function dress0(skin,load){
  load=load||window.PirateEconomy?.loadout?.(skin.id)||{hero:skin.id};
  const look=lookOf(Object.assign({hero:skin.id},load));skin.look=look;
  const isMari=skin.id==='scarlet';
  skin.extras=new Extras(look,isMari?(skin.scale||.8)/.8:1);
- if(look.companion||look.plume>=0||look.effect)Extras.art=await loadArt();
+ if(look.companion||look.plume>=0||look.effect||look.slash!=null)Extras.art=await loadArt();
+ if(look.hatArt&&!load.thumb)skin.hatSpr=await hatSprite(look.hatArt).catch(()=>null);else skin.hatSpr=null;
  if(isMari&&look.authored){
   const n=look.authored,[img,run]=await Promise.all([loadImage(AUTH_DIR+'mari-'+n+'.webp'),load.thumb?null:loadImage(AUTH_DIR+'mari-'+n+'-run.webp').catch(()=>null)]);
   skin.img=img;if(run)skin.runImg=run;skin.anchors={main:[],run:[]};
@@ -317,6 +376,7 @@ function wrapScarlet(S){
   const local=f=>{c.save();c.translate(Math.round(fx),Math.round(fy+(o.dy||0)*0));if(dir<0)c.scale(-1,1);c.translate(o.dx||0,0);c.rotate(o.rot||0);c.scale((o.sx||1)*s,(o.sy||1)*s);f();c.restore()};
   if(an&&L.plume>=0)local(()=>drawPlume(c,L,an,t,{s:1,ox:-m.anchor[0],oy:-m.anchor[1]}));
   blit.call(this,c,pose,fx,fy,dir,o);
+  if(this.hatSpr&&!(o.alpha<.4)){const im=run?this.runImg:this.img,fw=m.frameW,fh=m.frameH,idx=run?o.runFrame:this.frame(pose);if(im&&idx>=0)local(()=>{c.translate(-m.anchor[0],-m.anchor[1]);paintHat(c,this.hatSpr,im,idx*fw,0,fw,fh,t)});}
   if(an&&L.material==='gold')local(()=>drawGlints(c,an,t,{s:1,z:1.4,ox:-m.anchor[0],oy:-m.anchor[1]}));
  };
  S.prototype.draw=function(c,p,run){this.__t=run.time||0;const X=this.extras;if(X){X.unit=(this.scale||.8)/.8;X.update(p,run);X.drawBack(c,p,run)}draw.call(this,c,p,run);if(X)X.drawFront(c,p,run)};
@@ -331,6 +391,7 @@ function wrapFrames(F){
   if(L&&an&&L.plume>=0)local(()=>drawPlume(c,L,an,run.time||0,{s,ox:-48*s,oy:-32*s,pixel:true}));
   draw.call(this,c,p,run);
   if(L&&an&&L.material==='gold')local(()=>drawGlints(c,an,run.time||0,{s,z:s*.4,ox:-48*s,oy:-32*s}));
+  if(this.hatSpr&&this.illustrated&&this.atlas&&!p.dead&&p.anim!=='ko'){const idx=this.illustratedFrame(p,run.time),m=this.illustrated,k=m.scale*this.scale/4.75;c.save();c.translate(Math.round(p.x+p.w/2),Math.round(p.y+p.h));if(p.dir<0)c.scale(-1,1);c.scale(k,k);c.translate(-m.anchor[0],-m.anchor[1]);paintHat(c,this.hatSpr,this.atlas,idx%4*256,Math.floor(idx/4)*288,256,288,run.time||0);c.restore()}
   if(X)X.drawFront(c,p,run);
  };
 }
