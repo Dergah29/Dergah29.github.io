@@ -192,8 +192,8 @@ const CSS=`
 #pf-shop.short .sh-goldchip svg{width:24px;height:24px}#pf-shop.short .sh-goldchip span{font-size:15px}
 #pf-shop.short .sh-gear{top:4px;width:38px;height:38px;min-width:0;right:calc(var(--sr) + 8px);padding:5px}
 #pf-shop.short .sh-cats{left:calc(var(--sl) + 8px);top:46px;bottom:6px;width:126px;padding:3px 4px;overflow-y:auto;gap:2px}
-#pf-shop.short .sh-cat{flex:0 0 27px;min-height:27px;font-size:12px;gap:4px;padding:0 4px}
-#pf-shop.short .sh-cat .md{width:22px;height:22px}#pf-shop.short .sh-cat i{width:16px;height:16px}
+#pf-shop.short .sh-cat{flex:0 0 27px;min-height:27px;font-size:10.5px;letter-spacing:-.2px;gap:3px;padding:0 3px}
+#pf-shop.short .sh-cat .md{display:none}#pf-shop.short .sh-cat i{width:16px;height:16px}
 #pf-shop.short .sh-cat span{padding-right:0;overflow-wrap:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pf-shop.short .sh-cat em{display:none}
 #pf-shop.short .sh-shelf{top:46px;right:calc(var(--sr) + 8px);width:282px;bottom:94px;padding:4px 2px 4px 6px}
 #pf-shop.short .sh-shelf h3{min-height:30px;margin:0;font-size:13px;padding-right:104px}

@@ -69,6 +69,8 @@ const PIXEL={
  shark:{body:['#68538a','#7b7bab','#94a2bd'],cloth:['#b36aa0','#e39bba']},
  crab:{body:['#d06c63','#de9970'],cloth:['#506db3','#6da8dd'],trim:['#cb9050','#f3d394']}};
 const HAT_ROWS=13;
+/* painted particle sprites (fxparts.png: 3 variants per row, 64px cells); rows listed in additive (glow) mode when true */
+const FXROW={'fx-spray':[0,0],'fx-embers':[1,1],'fx-wisps':[2,1],'fx-storm':[3,1],'fx-gold':[4,1],'fx-bubbles':[5,0],'fx-petals':[6,0],'fx-flame':[7,0],'fx-frost':[8,0],'fx-rainbow':[9,0]};
 /* Mari outfits drawn as full new artwork (Higgsfield): own pose + run sheets, no recolouring. */
 const AUTH={'outfit-m-duelist':'duelist','outfit-m-corsair':'corsair','outfit-m-buccaneer':'buccaneer','outfit-m-queen':'queen','outfit-m-ghost':'ghost','outfit-m-sakura':'sakura'};
 const AUTH_DIR='adventure/levels/assets/heroes/outfits/';
@@ -158,7 +160,7 @@ function paintFrame(img,hero,look){
 
 /* ---- shared art (painted plumes + companions + particle sprites) */
 let art=null;
-function loadArt(){art??=Promise.all([fetch(A+'cosmetics.json').then(r=>r.json()),loadImage(A+'plumes.png'),loadImage(A+'companions.png')]).then(([meta,plumes,birds])=>({meta,plumes,birds})).catch(e=>{console.warn('cosmetics art',e);return null});return art}
+function loadArt(){art??=Promise.all([fetch(A+'cosmetics.json').then(r=>r.json()),loadImage(A+'plumes.png'),loadImage(A+'companions.png'),loadImage(A+'fxparts.png').catch(()=>null)]).then(([meta,plumes,birds,fx])=>({meta,plumes,birds,fx})).catch(e=>{console.warn('cosmetics art',e);return null});return art}
 const dotCache=new Map();
 function dot(color,size=32){const k=color+size;if(dotCache.has(k))return dotCache.get(k);const c=canvas(size,size),x=c.getContext('2d'),g=x.createRadialGradient(size/2,size/2,0,size/2,size/2,size/2);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.22,color);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,size,size);dotCache.set(k,c);return c}
 function star(color){const k='star'+color;if(dotCache.has(k))return dotCache.get(k);const s=32,c=canvas(s,s),x=c.getContext('2d');x.translate(s/2,s/2);x.drawImage(dot(color,20),-10,-10);x.fillStyle='#fff';x.beginPath();for(let i=0;i<8;i++){const r=i%2?2:15,a=i*Math.PI/4;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.fill();dotCache.set(k,c);return c}
@@ -166,7 +168,7 @@ function star(color){const k='star'+color;if(dotCache.has(k))return dotCache.get
 /* ---- per-hero extras: plume, glints, weapon arc, companion, particles (world units) */
 class Extras{
  constructor(look,unit){this.look=look;this.unit=unit;this.parts=[];this.pet=null;this.last=null;this.emit=0;this.prev=null;this.wisp=0;this.lunge=0;this.wasAtk=false}
- particle(o){if(this.parts.length>=40)this.parts.shift();this.parts.push(o)}
+ particle(o){if(this.parts.length>=40)this.parts.shift();const fr=!o.pet&&o.k!=='bolt'&&FXROW[this.look.effect?.id];if(fr){o.sp=fr[0];o.add=fr[1];o.v=Math.random()*3|0;o.rot=Math.random()*TAU;o.spin=(Math.random()-.5)*3}this.parts.push(o)}
  update(p,run){
   const t=run.time||0,dt=clamp(this.last==null?0:t-this.last,0,.05);this.last=t;const u=this.unit;
   const on=!run.fx||run.fx.on!==false,reduced=!!run.fx?.reduced;
@@ -181,7 +183,7 @@ class Extras{
     else if(spr==='kraken'){tx=cx+d*2*u;ty=fy-72*u+Math.sin(it*2.6)*3*u;sc=1.18+Math.sin(it*2.6)*.06;rot=Math.sin(it*2.2)*.1;hearts=true}   /* hugs her */
     else if(spr==='phoenix'){const a=it*1.9;tx=cx+Math.cos(a)*44*u;ty=fy-128*u+Math.sin(a)*10*u;back=Math.sin(a)<0}                     /* circles above her head */
     else{tx=cx+d*12*u;ty=fy-104*u+Math.sin(it*4)*2*u;rot=Math.sin(it*5)*.12}                                                            /* birds perch on the shoulder */
-    if(hearts&&(this.heart||0)<=0&&on){this.heart=.8;this.particle({k:'star',col:'#ff8cb4',x:tx+(Math.random()-.5)*14*u,y:ty-18*u,vx:(Math.random()-.5)*10*u,vy:-26*u,life:1,max:1,s:12*u,g:0})}}
+    if(hearts&&(this.heart||0)<=0&&on){this.heart=.8;this.particle({pet:1,k:'star',col:'#ff8cb4',x:tx+(Math.random()-.5)*14*u,y:ty-18*u,vx:(Math.random()-.5)*10*u,vy:-26*u,life:1,max:1,s:12*u,g:0})}}
    this.heart=(this.heart||0)-dt;
    const q=this.pet||(this.pet={x:tx,y:ty,vx:0,vy:0,dir:p.dir});q.rot=rot;q.sc=sc;q.back=back;
    const ax=(tx-q.x)*28-q.vx*7.5,ay=(ty-q.y)*28-q.vy*7.5;q.vx+=ax*dt;q.vy+=ay*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;if(Math.hypot(tx-q.x,ty-q.y)>600*u){q.x=tx;q.y=ty;q.vx=q.vy=0}
@@ -211,12 +213,12 @@ class Extras{
  petStrike(p,u){
   const q=this.pet,id=this.look.companion.sprite,d=p.dir,x=q.x+d*34*u,y=q.y+8*u;this.lunge=.26;
   const spec={dragon:['ember',['#ff4a14','#ff8a1e','#ffd24a'],9],phoenix:['ember',['#ffb02a','#ffe08a','#ff6a1a'],9],kraken:['drop',['#7a5cff','#3cd6c8','#b49cff'],8],cat:['star',['#ffffff','#ffc8dc','#fff2a8'],7],ghostparrot:['ember',['#62f0e0','#e8fffb'],6]}[id]||['star',['#ffffff','#ffe9a8'],4];
-  for(let i=0;i<spec[2];i++){const a=(Math.random()-.5)*1.3,v=(120+Math.random()*180)*u;this.particle({k:spec[0],col:spec[1][i%spec[1].length],x,y:y+(Math.random()-.5)*14*u,vx:Math.cos(a)*v*d,vy:Math.sin(a)*v-30*u,life:.55,max:.55,s:(24+Math.random()*16)*u,g:spec[0]==='drop'?240*u:-20*u})}
+  for(let i=0;i<spec[2];i++){const a=(Math.random()-.5)*1.3,v=(120+Math.random()*180)*u;this.particle({pet:1,k:spec[0],col:spec[1][i%spec[1].length],x,y:y+(Math.random()-.5)*14*u,vx:Math.cos(a)*v*d,vy:Math.sin(a)*v-30*u,life:.55,max:.55,s:(24+Math.random()*16)*u,g:spec[0]==='drop'?240*u:-20*u})}
  }
- step(dt){for(const q of this.parts){q.life-=dt;if(q.vx!=null){q.vy+=(q.g||0)*dt;q.x+=q.vx*dt;q.y+=q.vy*dt}}this.parts=this.parts.filter(q=>q.life>0)}
+ step(dt){for(const q of this.parts){q.life-=dt;if(q.spin)q.rot+=q.spin*dt;if(q.vx!=null){q.vy+=(q.g||0)*dt;q.x+=q.vx*dt;q.y+=q.vy*dt}}this.parts=this.parts.filter(q=>q.life>0)}
  drawBack(c,p,run){
   const L=this.look,t=run.time||0,u=this.unit;
-  if(L.effect?.id==='fx-wisps'&&run.fx?.on!==false){const im=dot(L.effect.color,32);c.save();c.globalCompositeOperation='lighter';for(let i=0;i<3;i++){const a=this.wisp*2.2+i*TAU/3;if(Math.sin(a)>0)continue;c.globalAlpha=.75;const s=18*u;c.drawImage(im,p.x+p.w/2+Math.cos(a)*34*u-s/2,p.y+p.h*.45+Math.sin(a)*14*u-s/2,s,s)}c.restore()}
+  if(L.effect?.id==='fx-wisps'&&run.fx?.on!==false){const im=dot(L.effect.color,32);c.save();c.globalCompositeOperation='lighter';for(let i=0;i<3;i++){const a=this.wisp*2.2+i*TAU/3;if(Math.sin(a)>0)continue;c.globalAlpha=.75;const s=18*u;{const X=p.x+p.w/2+Math.cos(a)*34*u,Y=p.y+p.h*.45+Math.sin(a)*14*u,F=Extras.art?.fx;if(F){const z=s*2.2;c.drawImage(F,(i%3)*64,128,64,64,X-z/2,Y-z/2,z,z)}else c.drawImage(im,X-s/2,Y-s/2,s,s)}}c.restore()}
   if(L.companion&&this.pet&&(this.pet.back!=null?this.pet.back:this.pet.y<p.y+p.h-150*u))this.drawPet(c,t);
  }
  drawFront(c,p,run){
@@ -225,9 +227,11 @@ class Extras{
   if(this.parts.length){c.save();c.globalCompositeOperation='lighter';
    for(const q of this.parts){const k=q.life/q.max;
     if(q.k==='bolt'){c.globalAlpha=k;c.strokeStyle=L.effect.color;c.lineWidth=2.2*u;c.shadowColor=L.effect.color;c.shadowBlur=0;c.beginPath();let x=q.x,y=q.y;c.moveTo(x,y);for(let i=1;i<=5;i++){const f=i/5;x=q.x+Math.cos(q.a)*q.len*f+Math.sin(q.seed+i*7.3)*6*u;y=q.y+Math.sin(q.a)*q.len*f+Math.cos(q.seed+i*5.1)*6*u;c.lineTo(x,y)}c.stroke();c.strokeStyle='#fff';c.lineWidth=.9*u;c.stroke();continue}
+    if(q.sp!=null&&Extras.art?.fx){const sz=q.s*2.4*(q.k==='star'?(.7+.3*Math.sin(k*Math.PI)):(.6+.4*k)),fa=Math.min(1,k*1.6);c.globalCompositeOperation=q.add?'lighter':'source-over';c.globalAlpha=fa;c.save();c.translate(q.x,q.y);c.rotate(q.rot);c.drawImage(Extras.art.fx,q.v*64,q.sp*64,64,64,-sz/2,-sz/2,sz,sz);c.restore();continue}
+    c.globalCompositeOperation='lighter';
     const pc=q.col||L.effect.color,im=q.k==='star'?star(pc):dot(pc,32),s=q.s*(q.k==='star'?(.6+.4*Math.sin(k*Math.PI)):(.5+.5*k))*2;c.globalAlpha=q.k==='drop'?.85*k:k;c.drawImage(im,q.x-s/2,q.y-s/2,s,s)}
    c.restore()}
-  if(L.effect?.id==='fx-wisps'&&run.fx?.on!==false){const im=dot(L.effect.color,32);c.save();c.globalCompositeOperation='lighter';for(let i=0;i<3;i++){const a=this.wisp*2.2+i*TAU/3;if(Math.sin(a)<=0)continue;c.globalAlpha=.9;const s=20*u;c.drawImage(im,p.x+p.w/2+Math.cos(a)*34*u-s/2,p.y+p.h*.45+Math.sin(a)*14*u-s/2,s,s)}c.restore()}
+  if(L.effect?.id==='fx-wisps'&&run.fx?.on!==false){const im=dot(L.effect.color,32);c.save();c.globalCompositeOperation='lighter';for(let i=0;i<3;i++){const a=this.wisp*2.2+i*TAU/3;if(Math.sin(a)<=0)continue;c.globalAlpha=.9;const s=20*u;{const X=p.x+p.w/2+Math.cos(a)*34*u,Y=p.y+p.h*.45+Math.sin(a)*14*u,F=Extras.art?.fx;if(F){const z=s*2.2;c.drawImage(F,(i%3)*64,128,64,64,X-z/2,Y-z/2,z,z)}else c.drawImage(im,X-s/2,Y-s/2,s,s)}}c.restore()}
   if(L.companion&&this.pet&&!(this.pet.back!=null?this.pet.back:this.pet.y<p.y+p.h-150*u))this.drawPet(c,t);
  }
  drawArc(c,p,u){
@@ -286,7 +290,7 @@ async function dress(skin,load){
  const look=lookOf(Object.assign({hero:skin.id},load));skin.look=look;
  const isMari=skin.id==='scarlet';
  skin.extras=new Extras(look,isMari?(skin.scale||.8)/.8:1);
- if(look.companion||look.plume>=0)Extras.art=await loadArt();
+ if(look.companion||look.plume>=0||look.effect)Extras.art=await loadArt();
  if(isMari&&look.authored){
   const n=look.authored,[img,run]=await Promise.all([loadImage(AUTH_DIR+'mari-'+n+'.webp'),load.thumb?null:loadImage(AUTH_DIR+'mari-'+n+'-run.webp').catch(()=>null)]);
   skin.img=img;if(run)skin.runImg=run;skin.anchors={main:[],run:[]};
@@ -351,7 +355,7 @@ function installVoyage(){
    return;
   }
 
-  const key=[s,load.outfit,load.weapon,load.hat,load.accessory,load.effect].join('|');if(this.__dressKey!==key){this.__dressKey=key;this.__dressed=new Map();this.__extras=new Extras(look,.32);if(look.companion||look.plume>=0)loadArt().then(x=>Extras.art=x)}
+  const key=[s,load.outfit,load.weapon,load.hat,load.accessory,load.effect].join('|');if(this.__dressKey!==key){this.__dressKey=key;this.__dressed=new Map();this.__extras=new Extras(look,.32);if(look.companion||look.plume>=0||look.effect)loadArt().then(x=>Extras.art=x)}
   const orig=this.images,dressed=this.__dressed;
   if(look.paints)this.images={get:k=>{const im=orig.get(k);if(!im||!im.complete&&!(im instanceof HTMLCanvasElement))return im;if(!dressed.has(k))dressed.set(k,paintFrame(im,s,look));return dressed.get(k)}};
   const X=this.__extras,run={time:this.time,fx:{on:true}},q={x:a.x,y:a.y,w:a.w,h:a.h,dir:a.dir,vx:a.vx,ground:a.ground,dash:a.dash,anim:a.attack>0?'attackA':a.dash>0?'dash':'idle',attack:a.attack,dead:a.hp<=0};
