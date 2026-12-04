@@ -6,4 +6,5 @@
 <div id="bar"><button data-t="ships"><i>⛵</i><span>Gəmilər</span></button><button data-t="islands"><i>🏝️</i><span>Adalar</span></button><button data-t="laws"><i>📜</i><span>Qanunlar</span></button><button data-t="daily" id="dailyb"><i>🎁</i><span>Hədiyyə</span></button></div>
 <div id="sheet" class="hidden"><div class="card"><div class="head"><b id="stitle"></b><button id="sclose" class="rb">✕</button></div><div id="sbody"></div></div></div>
 <div id="toast"></div>
-<script src="empire.js"></script></body></html>
+<script>(function(){function say(m){try{parent!==window&&parent.postMessage({type:"empire-error",msg:String(m||"").slice(0,200)},"*")}catch(e){}}window.addEventListener("error",function(e){say("js: "+e.message+" "+(e.filename||"").split("/").pop()+":"+e.lineno)});window.addEventListener("unhandledrejection",function(e){say("promise: "+(e.reason&&e.reason.message||e.reason))});try{localStorage.getItem("x")}catch(e){say("storage: "+e.message)}say("boot: html ok")})()</script>
+<script src="empire.js" onerror="parent.postMessage({type:'empire-error',msg:'empire.js failed to load'},'*')"></script></body></html>
