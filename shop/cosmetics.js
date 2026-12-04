@@ -462,6 +462,15 @@ async function dressCards(root,lang){
 function dressArena(scene){return window.PirateArenaHeroes?.refresh(scene)||0}
 function installArena(){return window.PirateArenaHeroes?.install()||false}
 window.PirateCosmetics={R,OUTFIT,HAT,WEAPON,COMPANION,EFFECT,PIXEL,lookOf,dress,install,installVoyage,installHeroSelect,installArena,dressArena,cardArt,Extras,loadArt,
+ /* Arena 2 (canvas modes): the local player's painted hat, blade tint and weapon slash.
+    gear(hero,art) -> {image (blade-tinted atlas), hat(ctx,idx,t), slash(ctx,x,y,dir,k,scale)} or null */
+ async arenaGear(hero,art){try{const load=Object.assign({hero},window.PirateEconomy?.loadout?.(hero)||{});const look=lookOf(load);const m=art?.meta;if(!m||!art.image)return null;
+  const out={image:art.image};if(look.blade)try{out.image=tintBlade(art.image,m.frameW,m.frameH,look.blade)}catch{}
+  const spr=look.hatArt?await hatSprite(look.hatArt).catch(()=>null):null;
+  if(spr){const im=out.image,cols=m.columns;out.hat=(c,idx,t)=>paintHat(c,spr,im,idx%cols*m.frameW,Math.floor(idx/cols)*m.frameH,m.frameW,m.frameH,t)}
+  if(look.slash!=null){const a=await loadArt();const sl=a?.slash;if(sl)out.slash=(c,x,y,dir,k,step)=>{const fade=k<.15?k/.15:Math.pow(1-k,.8),col=look.slash%3,row=(look.slash/3)|0,W=(step===3?230:190),q=Math.min(1,k*1.8),vis=Math.max(.25,q);
+   c.save();c.translate(x,y);if(dir<0)c.scale(-1,1);c.rotate(step===2?.55:step===3?-.1:-.45+q*.2);c.globalAlpha=Math.max(0,fade)*.95;c.drawImage(sl,col*256,row*128,256*vis,128,-W*.5,-W*.25,W*vis,W*.5);c.restore()}}
+  return out}catch(e){console.warn('arena gear',e);return null}},
  /* a dressed skin for previews (shop); load = economy loadout shape */
  async skin(hero,load){const H=window.PirateHeroes;const sk=H.createSkin(hero);sk.loadout=Object.assign({hero},load);await sk.load();return sk}};
 install();installVoyage();installHeroSelect();

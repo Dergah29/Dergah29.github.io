@@ -16,6 +16,12 @@ async function enhance(art){
   const authored=await root.PirateArenaCostumes?.load(art);if(authored)return authored;
   const required=['idle','run','jump','fall','land','attackA','dash','dashAttack','block','hurt','death','victory'];
   if(required.every(k=>(art.meta.animations[k]?.frames.length||0)>1))return art;
+  /* shop outfits hold one pose for the quick actions: repeat it so the Arena animator accepts the outfit's own art
+     instead of falling back to the Classic look */
+  const A=art.meta.animations,an={...A};const pick=(...ks)=>{for(const k of ks)if(A[k]?.frames?.length)return A[k];return A.idle};
+  for(const k of required){const src=A[k]?.frames?.length?A[k]:pick(k==='dashAttack'?'attackA':k==='death'?'hurt':k==='victory'?'idle':'idle');const f=src.frames;an[k]={...src,frames:f.length>1?f:[f[0],f[0]]}}
+  if(!an.dodge)an.dodge=an.dash;
+  if(required.every(k=>(an[k]?.frames.length||0)>1))return{...art,meta:{...art.meta,animations:an}};
   const base=await root.PirateHeroes.loadIllustration(art.meta.hero,{outfit:'outfit-classic'}),full=await enhance(base);
   return{...full,meta:{...full.meta,animationFallbackFor:art.meta.outfit}};
  }
