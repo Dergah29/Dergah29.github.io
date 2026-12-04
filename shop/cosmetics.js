@@ -69,6 +69,9 @@ const PIXEL={
  shark:{body:['#68538a','#7b7bab','#94a2bd'],cloth:['#b36aa0','#e39bba']},
  crab:{body:['#d06c63','#de9970'],cloth:['#506db3','#6da8dd'],trim:['#cb9050','#f3d394']}};
 const HAT_ROWS=13;
+/* Mari outfits drawn as full new artwork (Higgsfield): own pose + run sheets, no recolouring. */
+const AUTH={'outfit-m-duelist':'duelist','outfit-m-corsair':'corsair','outfit-m-buccaneer':'buccaneer','outfit-m-queen':'queen','outfit-m-ghost':'ghost','outfit-m-sakura':'sakura'};
+const AUTH_DIR='adventure/levels/assets/heroes/outfits/';
 
 function lookOf(load){
  // merge outfit → hat → weapon into one region→ramp table for one hero
@@ -77,6 +80,7 @@ function lookOf(load){
  for(const k of ['hat','trim','cloth','red','body','metal'])if(base[k])look.regions[k]=base[k];
  const h=HAT[load.hat];if(h&&['scarlet','sailor','captain'].includes(hero)){look.regions.hat=h.hat;look.regions.trim=h.trim;look.plume=h.plume;look.glowPlume=h.glow||null;look.sparkPlume=!!h.spark;if(hero!=='scarlet')delete look.regions.trim}
  const w=WEAPON[load.weapon];if(w){look.regions.metal=w.metal;look.arc=w.arc;look.bolt=!!w.bolt}
+ if(hero==='scarlet'&&AUTH[load.outfit]){look.regions={};look.material=null;look.plume=-1;look.glowPlume=null;look.sparkPlume=false;look.authored=AUTH[load.outfit]}
  look.companion=COMPANION[load.accessory]||null;look.effect=EFFECT[load.effect]?Object.assign({id:load.effect},EFFECT[load.effect]):null;
  look.key=[hero,load.outfit,load.hat,load.weapon].join('|');
  look.paints=Object.keys(look.regions).length>0||!!look.material;
@@ -283,6 +287,12 @@ async function dress(skin,load){
  const isMari=skin.id==='scarlet';
  skin.extras=new Extras(look,isMari?(skin.scale||.8)/.8:1);
  if(look.companion||look.plume>=0)Extras.art=await loadArt();
+ if(isMari&&look.authored){
+  const n=look.authored,[img,run]=await Promise.all([loadImage(AUTH_DIR+'mari-'+n+'.webp'),load.thumb?null:loadImage(AUTH_DIR+'mari-'+n+'-run.webp').catch(()=>null)]);
+  skin.img=img;if(run)skin.runImg=run;skin.anchors={main:[],run:[]};
+  const mk=col=>{const c=canvas(img.width,img.height),x=c.getContext('2d');x.drawImage(img,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,c.width,c.height);return c};skin.white=mk('#fff');skin.red=mk('#ff4a3a');
+  return skin;
+ }
  if(isMari){
   if(look.paints||look.plume>=0){const reg=await loadMariRegions().catch(()=>null);
    if(reg){const fw=skin.meta.frameW;if(look.paints){skin.img=paintMari(skin.orig?.img||skin.img,reg.main,look,fw);if(skin.runImg&&!load.thumb)skin.runImg=paintMari(skin.orig?.runImg||skin.runImg,reg.run,look,fw)}
@@ -357,7 +367,7 @@ let cardRegion=null;
 /** dressed idle art for a hero card (Mari: the big card painting; others: the idle frame) or null when nothing is worn */
 async function cardArt(hero,load){
  load=load||loadoutOf(hero);if(window.PirateHeroes?.supportsIllustration?.(hero,load)){const original=await window.PirateHeroes.illustratedCard(hero,load);if(original)return original}
- const look=lookOf(Object.assign({hero},load||loadoutOf(hero)));if(!look.paints)return null;const key='card|'+look.key;
+ const look=lookOf(Object.assign({hero},load||loadoutOf(hero)));if(look.authored)return AUTH_DIR+'mari-'+look.authored+'-card.webp';if(!look.paints)return null;const key='card|'+look.key;
  if(artCache.has(key))return artCache.get(key);
  const job=(async()=>{const H=window.PirateHeroes;
   if(hero==='scarlet'){cardRegion??=loadImage(A+'scarlet-card-regions.png').then(pixels);const [img,reg]=await Promise.all([loadImage(H.cardArt('scarlet')),cardRegion]);return paintMari(img,reg,look,img.width).toDataURL()}
