@@ -300,6 +300,8 @@ const RARITY_NAME={
  rare:{en:'Rare',az:'Nadir',tr:'Nadir',ru:'Редкий',pl:'Rzadki'},
  epic:{en:'Epic',az:'Epik',tr:'Destansı',ru:'Эпический',pl:'Epicki'},
  legendary:{en:'Legendary',az:'Əfsanəvi',tr:'Efsanevi',ru:'Легендарный',pl:'Legendarny'}};
+/* old recolour-only outfits: no longer sold or dropped (owners keep them) */
+for(const i of items)if(['outfit-red','outfit-black','outfit-ghost','outfit-gold','outfit-emerald','outfit-royal','outfit-sakura','outfit-lava','outfit-frost','outfit-storm','outfit-admiral','outfit-greatwhite'].includes(i.id))i.retired=true;
 const tx=(o,lang)=>o?(o[lang]||o.en):'';
 const api={CATS,RARITY,RARITY_NAME,CAT_NAME,DEFAULTS,SLOT,items,
  get:id=>byId.get(id)||null,
