@@ -43,6 +43,6 @@ const track=()=>el.querySelector('.track'),fill=()=>el.querySelector('.fill'),sh
 function paint(){const f=fill();if(!f)return;const v=Math.min(100,shown);f.style.width=v+'%';const s=shipEl();s.style.left=v+'%';track().setAttribute('aria-valuenow',String(Math.round(v)));pct().textContent=W[lang]+'… '+Math.round(v)+'%'}
 /* while scripts download we cannot know the real progress: ease towards 55%, the engine then reports the rest */
 const iv=setInterval(()=>{if(done){clearInterval(iv);return}const t=performance.now()-start,fake=55*(1-Math.exp(-t/7000));const target=Math.max(fake,real);shown+=(target-shown)*.25;paint()},60);
-function leave(){done=true;shown=100;paint();const left=Math.max(0,1400-(performance.now()-start));setTimeout(()=>{el.classList.add('leaving');setTimeout(()=>{el.remove();css.remove()},420)},left+150)}
+function leave(){done=true;shown=100;paint();const left=Math.max(0,1400-(performance.now()-start));const t1=performance.now()+left+150,go=()=>{const H=window.PirateHarbor;/* keep the logo up until the new harbour menu is really on screen, so the classic menu never flashes underneath */if(performance.now()<t1||(!(H?.state?.ready)&&performance.now()<t1+10000))return setTimeout(go,100);el.classList.add('leaving');setTimeout(()=>{el.remove();css.remove()},420)};setTimeout(go,left+150)}
 window.__pfBoot={real(v){real=Math.max(real,55+Math.max(0,Math.min(100,v))*.45)},finish(cb){leave();setTimeout(cb,Math.max(0,1400-(performance.now()-start))+150)}};
 })();
