@@ -109,6 +109,21 @@ const items=[
  I('outfit-c-frost','outfit',850,'epic',['crab'],{level:5},
   {en:'Frost Crab',az:'Şaxta Xərçəngi',tr:'Don Yengeci',ru:'Ледяной краб',pl:'Krab lodowy'},
   {en:'Icy crystal shell and a snowy hat.',az:'Buzlu büllur qabıq və qarlı papaq.',tr:'Icy crystal shell and a snowy hat.',ru:'Icy crystal shell and a snowy hat.',pl:'Icy crystal shell and a snowy hat.'}),
+ I('outfit-m-phoenix','outfit',4500,'legendary',['scarlet'],{level:10},
+  {en:'Phoenix Empress',az:'Feniks İmperatoriçası',tr:'Fenix İmparatoriçesi',ru:'Императрица-феникс',pl:'Cesarzowa feniksa'},
+  {en:'Flame-feather gold armor with a living fire aura. Unlocks after Level 10.',az:'Alov lələkli qızıl zireh və canlı alov aurası. 10-cu bölümdən sonra açılır.',tr:'Flame-feather gold armor with a living fire aura. Unlocks after Level 10.',ru:'Flame-feather gold armor with a living fire aura. Unlocks after Level 10.',pl:'Flame-feather gold armor with a living fire aura. Unlocks after Level 10.'}),
+ I('outfit-s-tempest','outfit',4000,'legendary',['sailor'],{level:10},
+  {en:'Tempest Lord',az:'Tufan Lordu',tr:'Fırtına Lordu',ru:'Повелитель бури',pl:'Władca burzy'},
+  {en:'Storm-silver armor crackling with lightning. Unlocks after Level 10.',az:'Ildırımla çatırdayan fırtına gümüşü zireh. 10-cu bölümdən sonra açılır.',tr:'Storm-silver armor crackling with lightning. Unlocks after Level 10.',ru:'Storm-silver armor crackling with lightning. Unlocks after Level 10.',pl:'Storm-silver armor crackling with lightning. Unlocks after Level 10.'}),
+ I('outfit-c-kraken','outfit',4500,'legendary',['captain'],{level:10},
+  {en:'Kraken Lord',az:'Kraken Lordu',tr:'Kraken Lordu',ru:'Повелитель кракена',pl:'Władca krakena'},
+  {en:'Abyssal coat with glowing tentacles and drifting spirit wisps. Unlocks after Level 10.',az:'Parlayan çalpaçıqlar və ruh alovları ilə dərinlik paltosu. 10-cu bölümdən sonra açılır.',tr:'Abyssal coat with glowing tentacles and drifting spirit wisps. Unlocks after Level 10.',ru:'Abyssal coat with glowing tentacles and drifting spirit wisps. Unlocks after Level 10.',pl:'Abyssal coat with glowing tentacles and drifting spirit wisps. Unlocks after Level 10.'}),
+ I('outfit-s-leviathan','outfit',5000,'legendary',['shark'],{level:10},
+  {en:'Leviathan Emperor',az:'Leviafan İmperatoru',tr:'Leviathan İmparatoru',ru:'Император Левиафан',pl:'Cesarz Lewiatan'},
+  {en:'Imperial gold-and-ocean armor shedding golden sparks. Unlocks after Level 10.',az:'Qızıl qığılcımlar saçan qızıl-okean imperator zirehi. 10-cu bölümdən sonra açılır.',tr:'Imperial gold-and-ocean armor shedding golden sparks. Unlocks after Level 10.',ru:'Imperial gold-and-ocean armor shedding golden sparks. Unlocks after Level 10.',pl:'Imperial gold-and-ocean armor shedding golden sparks. Unlocks after Level 10.'}),
+ I('outfit-c-crystal','outfit',4500,'legendary',['crab'],{level:10},
+  {en:'Crystal Colossus',az:'Kristal Nəhəng',tr:'Kristal Dev',ru:'Кристальный колосс',pl:'Kryształowy kolos'},
+  {en:'Rainbow crystal shell armor that glitters as you move. Unlocks after Level 10.',az:'Hərəkət edəndə parlayan göy qurşağı kristal qabıq zirehi. 10-cu bölümdən sonra açılır.',tr:'Rainbow crystal shell armor that glitters as you move. Unlocks after Level 10.',ru:'Rainbow crystal shell armor that glitters as you move. Unlocks after Level 10.',pl:'Rainbow crystal shell armor that glitters as you move. Unlocks after Level 10.'}),
  I('outfit-navy','outfit',450,'rare',['sailor'],null,
   {en:'Royal Navy',az:'Kral Donanması',tr:'Kraliyet Donanması',ru:'Королевский флот',pl:'Królewska marynarka'},
   {en:'A deserter’s navy-blue uniform with white braid.',az:'Ağ hörüklü tünd-göy dənizçi forması.',tr:'Beyaz kordonlu lacivert denizci üniforması.',ru:'Тёмно-синий мундир дезертира с белым шнуром.',pl:'Granatowy mundur dezertera z białym galonem.'}),
@@ -302,6 +317,7 @@ const RARITY_NAME={
  legendary:{en:'Legendary',az:'Əfsanəvi',tr:'Efsanevi',ru:'Легендарный',pl:'Legendarny'}};
 /* old recolour-only outfits: no longer sold or dropped (owners keep them) */
 for(const i of items)if(['outfit-red','outfit-black','outfit-ghost','outfit-gold','outfit-emerald','outfit-royal','outfit-sakura','outfit-lava','outfit-frost','outfit-storm','outfit-admiral','outfit-greatwhite'].includes(i.id))i.retired=true;
+for(const i of items)if(['outfit-m-phoenix','outfit-s-tempest','outfit-c-kraken','outfit-s-leviathan','outfit-c-crystal'].includes(i.id))i.special=true;
 const tx=(o,lang)=>o?(o[lang]||o.en):'';
 const api={CATS,RARITY,RARITY_NAME,CAT_NAME,DEFAULTS,SLOT,items,
  get:id=>byId.get(id)||null,

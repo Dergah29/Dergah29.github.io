@@ -184,7 +184,7 @@ function create(opts={}){
   /** cosmetic pool a chest can still give (unlocked, not owned, any hero) */
   chestPool(id){
    const ch=catalog.get(id);if(!ch||ch.cat!=='chest')return[];
-   return catalog.items.filter(i=>catalog.SLOT[i.cat]&&!i.default&&ch.pool.includes(i.rarity)&&!i.retired&&!this.owns(i.id)&&this.reqMet(i));
+   return catalog.items.filter(i=>catalog.SLOT[i.cat]&&!i.default&&ch.pool.includes(i.rarity)&&!i.retired&&!i.special&&!this.owns(i.id)&&this.reqMet(i));
   },
   /** Read-only odds for the current eligible inventory. The draw below consumes
       these same weights; previews never spend, migrate or reserve a reward. */

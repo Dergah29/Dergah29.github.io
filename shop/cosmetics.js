@@ -72,7 +72,9 @@ const HAT_ROWS=13;
 /* painted particle sprites (fxparts.png: 3 variants per row, 64px cells); rows listed in additive (glow) mode when true */
 const FXROW={'fx-spray':[0,0],'fx-embers':[1,1],'fx-wisps':[2,1],'fx-storm':[3,1],'fx-gold':[4,1],'fx-bubbles':[5,0],'fx-petals':[6,0],'fx-flame':[7,0],'fx-frost':[8,0],'fx-rainbow':[9,0]};
 /* Mari outfits drawn as full new artwork (Higgsfield): own pose + run sheets, no recolouring. */
-const AUTH={'outfit-m-duelist':'duelist','outfit-m-corsair':'corsair','outfit-m-buccaneer':'buccaneer','outfit-m-queen':'queen','outfit-m-ghost':'ghost','outfit-m-sakura':'sakura'};
+const AUTH={'outfit-m-duelist':'duelist','outfit-m-corsair':'corsair','outfit-m-buccaneer':'buccaneer','outfit-m-queen':'queen','outfit-m-ghost':'ghost','outfit-m-sakura':'sakura','outfit-m-phoenix':'phoenix'};
+/* special level-10 outfits carry their own animated aura (an equipped effect still wins) */
+const AURA={'outfit-m-phoenix':'fx-flame','outfit-s-tempest':'fx-storm','outfit-c-kraken':'fx-wisps','outfit-s-leviathan':'fx-gold','outfit-c-crystal':'fx-rainbow'};
 const AUTH_DIR='adventure/levels/assets/heroes/outfits/';
 
 function lookOf(load){
@@ -83,7 +85,7 @@ function lookOf(load){
  const h=HAT[load.hat];if(h&&['scarlet','sailor','captain'].includes(hero)){look.regions.hat=h.hat;look.regions.trim=h.trim;look.plume=h.plume;look.glowPlume=h.glow||null;look.sparkPlume=!!h.spark;if(hero!=='scarlet')delete look.regions.trim}
  const w=WEAPON[load.weapon];if(w){look.regions.metal=w.metal;look.arc=w.arc;look.bolt=!!w.bolt}
  if(hero==='scarlet'&&AUTH[load.outfit]){look.regions={};look.material=null;look.plume=-1;look.glowPlume=null;look.sparkPlume=false;look.authored=AUTH[load.outfit]}
- look.companion=COMPANION[load.accessory]||null;look.effect=EFFECT[load.effect]?Object.assign({id:load.effect},EFFECT[load.effect]):null;
+ look.companion=COMPANION[load.accessory]||null;look.effect=EFFECT[load.effect]?Object.assign({id:load.effect},EFFECT[load.effect]):null;if(!look.effect&&AURA[load.outfit])look.effect=Object.assign({id:AURA[load.outfit]},EFFECT[AURA[load.outfit]]);
  look.key=[hero,load.outfit,load.hat,load.weapon].join('|');
  look.paints=Object.keys(look.regions).length>0||!!look.material;
  return look;
