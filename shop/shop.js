@@ -546,6 +546,7 @@ async function mount(opts={}){
   clearTimeout(skinRetry);skinRetry=0;if(closing)return;
   if(preview.skin&&preview.skin.id!==hero)preview.skin=null;
   const load=E.loadout(hero);if(trying){const it=C.get(trying);load[it.cat]=trying}
+  if(trying&&C.get(trying).cat==='weapon'&&anim==='idle'&&preview.mode==='idle'){anim='sword';preview.set('sword');try{renderAnims()}catch{}}
   const key=[hero,load.outfit,load.weapon,load.hat,load.accessory,load.effect].join('|');if(key===skinKey)return;skinKey=key;const seq=++loadSeq;
   try{const sk=await COS.skin(hero,load);if(seq!==loadSeq||closing)return;const old=preview.skin;preview.skin=sk;if(old?.extras&&sk.extras){sk.extras.pet=old.extras.pet}
    if(!preview.p)preview.reset()}catch(e){if(seq!==loadSeq||closing)return;skinKey='';skinRetry=setTimeout(updateLook,1000);console.warn('shop preview',e)}

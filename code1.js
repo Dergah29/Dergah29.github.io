@@ -395,7 +395,7 @@ for(const name of ['StartCountdown','GameOverObject'])for(const obj of runtimeSc
 }
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x33c9460 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x33cb968 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const game=runtimeScene.getGame();
@@ -483,7 +483,7 @@ gdjs.SelectCharacterCode.userFunc0x33c9460 = function GDJSInlineCode(runtimeScen
  if(n.role==='guest'&&n.started&&!n.suspended&&performance.now()-n.lastSend>33){n.lastSend=performance.now();const input=game.getInputManager();const keys=game.__roomChat?.open?[]:Object.keys(n.p2).map(Number).filter(code=>input.isKeyPressed(code===16?gdjs.InputManager.getLocationAwareKeyCode(16,1):code));n.send({type:'input',keys,name:game.__profile?.name||'',touch:!!game.__combat?.touching('Player1')});}
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x33c94d8 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x33cb9e0 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),n=g.__online;if(!n)return;
@@ -516,7 +516,7 @@ gdjs.SelectCharacterCode.userFunc0x33c94d8 = function GDJSInlineCode(runtimeScen
  if(a.scene!==runtimeScene){a.scene=runtimeScene;a.queue=[];a.initialized=false;n.audioCueMode=false;}
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x33c9550 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x33cba58 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
 const game=runtimeScene.getGame();
@@ -14981,7 +14981,7 @@ gdjs.SelectCharacterCode.eventsList217(runtimeScene);
 }
 
 
-};gdjs.SelectCharacterCode.userFunc0x3443570 = function GDJSInlineCode(runtimeScene) {
+};gdjs.SelectCharacterCode.userFunc0x3445438 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
 const game=runtimeScene.getGame();
@@ -15075,7 +15075,7 @@ for(const name of ['StartCountdown','GameOverObject'])for(const obj of runtimeSc
 }
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x3443648 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x3445510 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
 const game=runtimeScene.getGame(),u=game.__ui;
@@ -15149,7 +15149,7 @@ window.addEventListener('resize',()=>{u.release();apply();if(state.opened)render
 u.apply(u.root);apply();
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x3443720 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x34455e8 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
 const game=runtimeScene.getGame(),u=game.__ui,input=game.getInputManager();
@@ -15227,7 +15227,7 @@ if(a.pointer!==null&&!state.suspended&&!c?.busy('Player1')&&!u.paused){
 })();
 
 };
-gdjs.SelectCharacterCode.userFunc0x34437f8 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x34456c0 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
 /* Combat System V2 (mobile).
@@ -15330,7 +15330,7 @@ if(button){
 }
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x3443958 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x3445820 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const game=runtimeScene.getGame(),u=game.__ui;if(!u)return;
@@ -15387,7 +15387,7 @@ gdjs.SelectCharacterCode.userFunc0x3443958 = function GDJSInlineCode(runtimeScen
  c.tip.hidden=false;c.tip.querySelector('.training-message').textContent=(Math.min(c.step+1,7))+'/7 · '+c.text(9+c.step);c.tip.querySelector('button').textContent=c.text(c.step===6?16:17);
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x3443a30 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x34458f8 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const game=runtimeScene.getGame(),u=game.__ui;if(!u)return;
@@ -15411,7 +15411,7 @@ gdjs.SelectCharacterCode.userFunc0x3443a30 = function GDJSInlineCode(runtimeScen
  if(runtimeScene.getName()==='Game'&&c.inMatch!=='original'&&!game.__online?.role)u.root.querySelector('.own-avatar').setAttribute('href',c.selected==='crab'?'Crab_Idle_0.png':c.selected==='shark'?'Shark_Idle_0.png':'Captain_Idle_0.png');
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x3443b08 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x34459d0 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const game=runtimeScene.getGame(),u=game.__ui,c=game.__content;if(!u||!c)return;
@@ -15471,7 +15471,7 @@ gdjs.SelectCharacterCode.userFunc0x3443b08 = function GDJSInlineCode(runtimeScen
  for(const name of ['Trees','Clouds','SunObject','SeaBackground','SeaBackground2','SeaBackground3','SeaBackground4','SeaBackground5'])for(const o of runtimeScene.getObjects(name)){if(!a.hidden.has(o.getUniqueId())){o.setOpacity(0);a.hidden.add(o.getUniqueId());}}
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x3443be0 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x3445aa8 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const game=runtimeScene.getGame(),u=game.__ui;if(!u)return;
@@ -15516,7 +15516,7 @@ gdjs.SelectCharacterCode.userFunc0x3443be0 = function GDJSInlineCode(runtimeScen
  if(!u.root.querySelector('.result-screen').hidden)u.root.querySelector('.result-again').textContent=p.run?p.t(8):u.t('again');
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x3443cb8 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x3445b80 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const game=runtimeScene.getGame(),u=game.__ui;if(!u||!game.__progress)return;
@@ -15581,7 +15581,7 @@ gdjs.SelectCharacterCode.userFunc0x3443cb8 = function GDJSInlineCode(runtimeScen
  s.panel.querySelector('.selection-training').textContent=s.t(11);s.panel.querySelector('.selection-start').textContent='⚔ '+s.t(8);s.panel.querySelector('.selection-extras').textContent=s.t(12);s.extras.querySelector('.extras-close').textContent=s.t(13);
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x3443d78 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x3445c40 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const game=runtimeScene.getGame(),n=game.__online,u=game.__ui;if(!n||!u)return;
@@ -15609,7 +15609,7 @@ gdjs.SelectCharacterCode.userFunc0x3443d78 = function GDJSInlineCode(runtimeScen
  s.lobby.hidden=false;s.lobby.textContent=text;s.hud.hidden=runtimeScene.getName()!=='Game'||!n.started;s.hud.textContent=own+' : '+other;s.hud.title=text;s.hud.setAttribute('aria-label',text);
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x3443e50 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x3445d18 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),u=g.__ui,n=g.__online;if(!u)return;
@@ -15637,7 +15637,7 @@ gdjs.SelectCharacterCode.userFunc0x3443e50 = function GDJSInlineCode(runtimeScen
  if(other)other.textContent=n?.role?(n.peerName||u.t('opponent')):u.t('opponent');
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x3443f28 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x3445df0 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),n=g.__online,u=g.__ui;if(!n||!u)return;
@@ -15666,7 +15666,7 @@ gdjs.SelectCharacterCode.userFunc0x3443f28 = function GDJSInlineCode(runtimeScen
  p.hud.hidden=!n.role||!n.started||runtimeScene.getName()!=='Game';
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x3444000 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x3445ec8 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),n=g.__online,u=g.__ui;if(!n||!u)return;
@@ -15689,7 +15689,7 @@ gdjs.SelectCharacterCode.userFunc0x3444000 = function GDJSInlineCode(runtimeScen
  if(n.role==='host')n.panel.querySelector('.net-start').disabled=!n.peer||n.started||(s.supported&&!(s.host&&s.guest));
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x34440d8 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x3445fa0 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),n=g.__online,u=g.__ui,c=g.__captain;if(!n||!u||!c)return;
@@ -15721,7 +15721,7 @@ gdjs.SelectCharacterCode.userFunc0x34440d8 = function GDJSInlineCode(runtimeScen
  if(n.started&&s.match){const own=n.role,other=own==='host'?'guest':'host';u.root.querySelector('.own-avatar').setAttribute('href',s.profiles[s.match[own]][2]);u.root.querySelector('.other-avatar').setAttribute('href',s.profiles[s.match[other]][2]);}
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x3444198 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x3446078 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),n=g.__online,u=g.__ui;if(!n||!u)return;
@@ -15799,7 +15799,7 @@ gdjs.SelectCharacterCode.userFunc0xe37c78 = function GDJSInlineCode(runtimeScene
  const s=g.__pirateMenu;s.profile.textContent='⚓ '+(g.__profile?.name||u.t('you'));s.profile.setAttribute('aria-label',s.profile.textContent);s.sound.textContent=u.sound?'♫':'♪';s.sound.setAttribute('aria-label',u.t('sound')+': '+u.t(u.sound?'on':'off'));s.sound.setAttribute('aria-pressed',String(u.sound));s.training.textContent=({az:'Təlim',en:'Training',tr:'Eğitim',ru:'Обучение',pl:'Trening'})[u.lang]||'Training';
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x34442d0 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x34461b0 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
 /* Animation & Visual Polish V2 — menus.
@@ -15879,7 +15879,7 @@ if(hero){const key=(hero.querySelector('image')?.getAttribute('href')||'')+'|'+(
  else if(key!==s.heroKey){s.heroKey=key;hero.classList.remove('mp-swap');void hero.getBoundingClientRect();hero.classList.add('mp-swap');s.heroSwaps++;}}
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x3444370 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x3446288 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  /* Main menu v2 (living harbour lobby): menu-v2/menu-v2.js is loaded by index.html;
@@ -15888,7 +15888,7 @@ gdjs.SelectCharacterCode.userFunc0x3444370 = function GDJSInlineCode(runtimeScen
  if(g.__ui&&window.PirateMenuV2)window.PirateMenuV2.mount(g);
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x3444448 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x3446360 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const game=runtimeScene.getGame(),n=game.__online;if(!n||n.suspended)return;
@@ -15949,7 +15949,7 @@ gdjs.SelectCharacterCode.userFunc0x3444448 = function GDJSInlineCode(runtimeScen
  if(n.role==='guest'&&n.lastReceived&&now-n.lastReceived>3000){n.status('connecting');}
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x3444520 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x3446438 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),u=g.__ui,n=g.__online;if(!n||!u)return;
@@ -15969,7 +15969,7 @@ gdjs.SelectCharacterCode.userFunc0x3444520 = function GDJSInlineCode(runtimeScen
  for(const id of s.previous.keys())if(!present.has(id))s.previous.delete(id);
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x34445f8 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x3446510 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
 if(runtimeScene.getName()!=='Game')return;
@@ -16007,7 +16007,7 @@ camera.zoom+=(targetZoom-camera.zoom)*zoomBlend;
 layer.setCameraX(camera.x);layer.setCameraY(camera.y);layer.setCameraZoom(camera.zoom);
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x34446d0 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x34465e8 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  if(runtimeScene.getName()!=='Game'||!runtimeScene.getObjects('ArenaBackdrop').length)return;
@@ -16025,7 +16025,7 @@ gdjs.SelectCharacterCode.userFunc0x34446d0 = function GDJSInlineCode(runtimeScen
  const smooth=runtimeScene.__mobileCamera;if(smooth){smooth.x=x;smooth.y=y;smooth.zoom=z;}
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x34447a8 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x34466c0 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
 const game=runtimeScene.getGame(),u=game.__ui;
@@ -16080,7 +16080,7 @@ for(const hit of state.bursts){
 }
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x3444880 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x3446798 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
 /* Animation & Visual Polish V2 — fighters and combat feedback.
@@ -16220,7 +16220,7 @@ ctx.restore();
 F.frames++;const cost=performance.now()-t0;F.cost=F.cost*.9+cost*.1;
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x3444958 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x3446870 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),u=g.__ui;if(!u)return;
@@ -16235,7 +16235,7 @@ gdjs.SelectCharacterCode.userFunc0x3444958 = function GDJSInlineCode(runtimeScen
  s.ammo.textContent=u.t('sword')+' '+('●'.repeat(ammo)+'○'.repeat(3-ammo));s.ammo.setAttribute('aria-label',u.t('sword')+': '+ammo+'/3');
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x3444a30 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x3446948 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),n=g.__online,u=g.__ui;if(!n||!u)return;
@@ -16264,7 +16264,7 @@ gdjs.SelectCharacterCode.userFunc0x3444a30 = function GDJSInlineCode(runtimeScen
  n.recovery.tick();
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x22cddc8 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0xe35bf0 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),u=g.__ui;if(!u)return;
@@ -16280,7 +16280,7 @@ gdjs.SelectCharacterCode.userFunc0x22cddc8 = function GDJSInlineCode(runtimeScen
  gdjs.evtTools.sound.playSound(runtimeScene,lost?'GameOver.ogg':'Victory.ogg',false,50,1);
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x3444b68 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x3446a80 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),u=g.__ui,s=g.__selectionCards;if(!u||!s)return;
@@ -16352,7 +16352,7 @@ gdjs.SelectCharacterCode.userFunc0xded0d0 = function GDJSInlineCode(runtimeScene
  if(on){const sailor=s.panel.querySelector('.fighter-card[data-fighter="0"]');if(sailor)sailor.setAttribute('aria-pressed','false')}
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x3444c90 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x3446ba8 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),u=g.__ui;if(!u)return;
@@ -16382,7 +16382,7 @@ gdjs.SelectCharacterCode.userFunc0x3444c90 = function GDJSInlineCode(runtimeScen
  }
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x3444d68 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x3446c80 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),n=g.__online,u=g.__ui;if(!n||!u)return;
@@ -16450,7 +16450,7 @@ gdjs.SelectCharacterCode.userFunc0x3444d68 = function GDJSInlineCode(runtimeScen
  q('.connection-state').textContent=u.t(n.statusKey||'offline');q('.connection-state').dataset.live=String(n.ws?.readyState===WebSocket.OPEN);
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x3444e40 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x3446d58 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),n=g.__online,u=g.__ui;if(!n||!u||!g.__connectionScreen)return;
@@ -16507,7 +16507,7 @@ gdjs.SelectCharacterCode.userFunc0x3444e40 = function GDJSInlineCode(runtimeScen
  if(entry){q('.net-create').style.fontSize=u.t('create').length>14?'1.7cqw':'';q('.net-join').textContent=t[6];q('.net-message').dataset.quiet=String(!n.messageKey||n.messageKey==='onlineHint');q('.ref-ping').textContent=({az:'Bağlantı',en:'Ping',tr:'Bağlantı',ru:'Пинг',pl:'Ping'}[u.lang]||'Ping')+': —';}
 })();
 };
-gdjs.SelectCharacterCode.userFunc0x3444f18 = function GDJSInlineCode(runtimeScene) {
+gdjs.SelectCharacterCode.userFunc0x3446e30 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame();if(!g.__ui||!window.PirateAdventure)return;
@@ -16527,7 +16527,7 @@ gdjs.SelectCharacterCode.userFunc0x33216a8(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x33c9460(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x33cb968(runtimeScene);
 
 }
 
@@ -16535,7 +16535,7 @@ gdjs.SelectCharacterCode.userFunc0x33c9460(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x33c94d8(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x33cb9e0(runtimeScene);
 
 }
 
@@ -16543,7 +16543,7 @@ gdjs.SelectCharacterCode.userFunc0x33c94d8(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x33c9550(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x33cba58(runtimeScene);
 
 }
 
@@ -16567,7 +16567,7 @@ gdjs.SelectCharacterCode.eventsList218(runtimeScene);} //End of subevents
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x3443570(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x3445438(runtimeScene);
 
 }
 
@@ -16575,7 +16575,7 @@ gdjs.SelectCharacterCode.userFunc0x3443570(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x3443648(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x3445510(runtimeScene);
 
 }
 
@@ -16583,7 +16583,7 @@ gdjs.SelectCharacterCode.userFunc0x3443648(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x3443720(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x34455e8(runtimeScene);
 
 }
 
@@ -16591,7 +16591,7 @@ gdjs.SelectCharacterCode.userFunc0x3443720(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x34437f8(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x34456c0(runtimeScene);
 
 }
 
@@ -16599,7 +16599,7 @@ gdjs.SelectCharacterCode.userFunc0x34437f8(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x3443958(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x3445820(runtimeScene);
 
 }
 
@@ -16607,7 +16607,7 @@ gdjs.SelectCharacterCode.userFunc0x3443958(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x3443a30(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x34458f8(runtimeScene);
 
 }
 
@@ -16615,7 +16615,7 @@ gdjs.SelectCharacterCode.userFunc0x3443a30(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x3443b08(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x34459d0(runtimeScene);
 
 }
 
@@ -16623,7 +16623,7 @@ gdjs.SelectCharacterCode.userFunc0x3443b08(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x3443be0(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x3445aa8(runtimeScene);
 
 }
 
@@ -16631,7 +16631,7 @@ gdjs.SelectCharacterCode.userFunc0x3443be0(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x3443cb8(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x3445b80(runtimeScene);
 
 }
 
@@ -16639,7 +16639,7 @@ gdjs.SelectCharacterCode.userFunc0x3443cb8(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x3443d78(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x3445c40(runtimeScene);
 
 }
 
@@ -16647,7 +16647,7 @@ gdjs.SelectCharacterCode.userFunc0x3443d78(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x3443e50(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x3445d18(runtimeScene);
 
 }
 
@@ -16655,7 +16655,7 @@ gdjs.SelectCharacterCode.userFunc0x3443e50(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x3443f28(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x3445df0(runtimeScene);
 
 }
 
@@ -16663,7 +16663,7 @@ gdjs.SelectCharacterCode.userFunc0x3443f28(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x3444000(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x3445ec8(runtimeScene);
 
 }
 
@@ -16671,7 +16671,7 @@ gdjs.SelectCharacterCode.userFunc0x3444000(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x34440d8(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x3445fa0(runtimeScene);
 
 }
 
@@ -16679,7 +16679,7 @@ gdjs.SelectCharacterCode.userFunc0x34440d8(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x3444198(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x3446078(runtimeScene);
 
 }
 
@@ -16695,7 +16695,7 @@ gdjs.SelectCharacterCode.userFunc0xe37c78(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x34442d0(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x34461b0(runtimeScene);
 
 }
 
@@ -16703,7 +16703,7 @@ gdjs.SelectCharacterCode.userFunc0x34442d0(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x3444370(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x3446288(runtimeScene);
 
 }
 
@@ -16711,7 +16711,7 @@ gdjs.SelectCharacterCode.userFunc0x3444370(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x3444448(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x3446360(runtimeScene);
 
 }
 
@@ -16719,7 +16719,7 @@ gdjs.SelectCharacterCode.userFunc0x3444448(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x3444520(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x3446438(runtimeScene);
 
 }
 
@@ -16727,7 +16727,7 @@ gdjs.SelectCharacterCode.userFunc0x3444520(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x34445f8(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x3446510(runtimeScene);
 
 }
 
@@ -16735,7 +16735,7 @@ gdjs.SelectCharacterCode.userFunc0x34445f8(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x34446d0(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x34465e8(runtimeScene);
 
 }
 
@@ -16743,7 +16743,7 @@ gdjs.SelectCharacterCode.userFunc0x34446d0(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x34447a8(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x34466c0(runtimeScene);
 
 }
 
@@ -16751,7 +16751,7 @@ gdjs.SelectCharacterCode.userFunc0x34447a8(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x3444880(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x3446798(runtimeScene);
 
 }
 
@@ -16759,7 +16759,7 @@ gdjs.SelectCharacterCode.userFunc0x3444880(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x3444958(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x3446870(runtimeScene);
 
 }
 
@@ -16767,7 +16767,7 @@ gdjs.SelectCharacterCode.userFunc0x3444958(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x3444a30(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x3446948(runtimeScene);
 
 }
 
@@ -16775,7 +16775,7 @@ gdjs.SelectCharacterCode.userFunc0x3444a30(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x22cddc8(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0xe35bf0(runtimeScene);
 
 }
 
@@ -16783,7 +16783,7 @@ gdjs.SelectCharacterCode.userFunc0x22cddc8(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x3444b68(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x3446a80(runtimeScene);
 
 }
 
@@ -16799,7 +16799,7 @@ gdjs.SelectCharacterCode.userFunc0xded0d0(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x3444c90(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x3446ba8(runtimeScene);
 
 }
 
@@ -16807,7 +16807,7 @@ gdjs.SelectCharacterCode.userFunc0x3444c90(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x3444d68(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x3446c80(runtimeScene);
 
 }
 
@@ -16815,7 +16815,7 @@ gdjs.SelectCharacterCode.userFunc0x3444d68(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x3444e40(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x3446d58(runtimeScene);
 
 }
 
@@ -16823,7 +16823,7 @@ gdjs.SelectCharacterCode.userFunc0x3444e40(runtimeScene);
 {
 
 
-gdjs.SelectCharacterCode.userFunc0x3444f18(runtimeScene);
+gdjs.SelectCharacterCode.userFunc0x3446e30(runtimeScene);
 
 }
 

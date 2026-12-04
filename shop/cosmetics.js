@@ -243,7 +243,7 @@ class Extras{
   const a0=step===2?.9:-1.25,a1=step===2?-1.0:1.05,sweep=a0+(a1-a0)*Math.min(1,k*1.6);
   const sl=Extras.art?.slash;
   if(sl&&L.slash!=null){const q=Math.min(1,k*1.8),fade=k<.15?k/.15:Math.pow(1-k,.8),col=L.slash%3,row=(L.slash/3)|0,W=(step===3?200:165)*u;
-   c.save();c.translate(cx+8*u,cy-6*u);if(p.dir<0)c.scale(-1,1);c.rotate(step===2?.55:step===3?-.1:-.45+q*.2);c.globalAlpha=Math.max(0,fade)*.8;c.imageSmoothingEnabled=true;
+   c.save();c.translate(cx+8*u,cy-6*u);if(p.dir<0)c.scale(-1,1);c.rotate(step===2?.55:step===3?-.1:-.45+q*.2);c.globalAlpha=Math.max(0,fade)*.95;c.imageSmoothingEnabled=true;
    const vis=Math.max(.25,q);c.drawImage(sl,col*256,row*128,256*vis,128,-W*.5,-W*.25,W*vis,W*.5);c.restore();return}
   c.save();c.translate(cx,cy);if(p.dir<0)c.scale(-1,1);c.globalCompositeOperation='lighter';
   const tail=step===2?.9:-.9;c.lineCap='round';
