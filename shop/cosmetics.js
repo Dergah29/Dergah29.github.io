@@ -293,31 +293,55 @@ function drawGlints(c,anchor,t,{s,ox,oy,z:zs=1}){
 
 
 /* ---- painted hat overlay: icons.png art pinned to the head of every frame (head box found from the frame's alpha) */
-let iconMeta=null,iconSheet=null;const hatSprCache=new Map();
+let wornMeta=null,wornSheet=null;const hatSprCache=new Map();
 async function hatSprite(id){
  if(hatSprCache.has(id))return hatSprCache.get(id);
- const job=(async()=>{iconMeta??=fetch(A+'icons.json').then(r=>r.json());iconSheet??=loadImage(A+'icons.png');const [m,im]=await Promise.all([iconMeta,iconSheet]);const pos=m.icons[id];if(!pos)return null;
-  const z=m.size,c=canvas(z,z),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,pos[0],pos[1],z,z,0,0,z,z);const d=x.getImageData(0,0,z,z).data;let x0=z,y0=z,x1=0,y1=0;
-  for(let j=0;j<z;j++)for(let i=0;i<z;i++)if(d[(j*z+i)*4+3]>40){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}
-  if(x1<=x0)return null;const o=canvas(x1-x0+1,y1-y0+1);o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);return o})();
+ /* worn hats: painted front-on as worn (shop/assets/hats-worn.png), flat brim at the bottom */
+ const job=(async()=>{wornMeta??=fetch(A+'hats-worn.json').then(r=>r.json());wornSheet??=loadImage(A+'hats-worn.png');const [m,im]=await Promise.all([wornMeta,wornSheet]);const b=m[id];if(!b)return null;
+  const o=canvas(b[2],b[3]);o.getContext('2d').drawImage(im,b[0],b[1],b[2],b[3],0,0,b[2],b[3]);return o})();
  hatSprCache.set(id,job);return job;
 }
 const pxCache=new WeakMap();
 function headBox(img,fx,fy,fw,fh){
  let st=pxCache.get(img);if(!st){const c=canvas(img.width,img.height),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);st={data:x.getImageData(0,0,img.width,img.height).data,w:img.width,box:new Map()};pxCache.set(img,st)}
  const key=fx+','+fy;if(st.box.has(key))return st.box.get(key);
- const d=st.data;let top=fh,bot=0;
- for(let j=0;j<fh;j++)for(let i=0;i<fw;i++)if(d[((fy+j)*st.w+fx+i)*4+3]>60){if(j<top)top=j;if(j>bot)bot=j}
- let box=null;if(bot>top){const H=bot-top,zoneEnd=top+Math.max(6,Math.round(H*.2)),xs=[];
-  for(let j=top;j<=zoneEnd;j++)for(let i=0;i<fw;i++)if(d[((fy+j)*st.w+fx+i)*4+3]>60)xs.push(i);
-  xs.sort((a,b)=>a-b);if(xs.length>8){const x0=xs[Math.floor(xs.length*.06)],x1=xs[Math.floor(xs.length*.94)];box={x0,x1,top,H,bottom:top+Math.round(H*.235)}}}
+ const d=st.data,A=(i,j)=>d[((fy+j)*st.w+fx+i)*4+3]>60;let top=-1,bot=0;
+ /* the head's top is the first row with real width (skips sword tips and thin plumes) */
+ const minRow=Math.max(8,Math.round(fw*.06));
+ for(let j=0;j<fh;j++)for(let i=0;i<fw;i++)if(A(i,j)){bot=j;break}
+ /* body centre from the lower half; the head top is the first row with a wide run near that centre (not a raised arm) */
+ let sx=0,sn=0,firstRow=-1;for(let j=0;j<=bot;j++)for(let i=0;i<fw;i++)if(A(i,j)){if(firstRow<0)firstRow=j;if(j>bot-(bot-firstRow)*.5){sx+=i;sn++}}
+ const cb=sn?sx/sn:fw/2,lo=Math.max(0,Math.round(cb-fw*.16)),hi=Math.min(fw-1,Math.round(cb+fw*.16));
+ for(let j=0;j<=bot&&top<0;j++){let i=lo;while(i<=hi){if(!A(i,j)){i++;continue}let l=i,r=i;while(l>0&&A(l-1,j))l--;while(r<fw-1&&A(r+1,j))r++;if(r-l+1>=minRow){top=j;break}i=r+1}}
+ let box=null;if(top>=0&&bot>top){const H=bot-top,zone=Math.max(8,Math.round(H*.28)),xs=[];
+  /* follow the connected run of pixels down from the crown, so a raised arm or sword beside the head is ignored */
+  let c=-1,best=1e9;{let i=0;while(i<fw){if(!A(i,top)){i++;continue}let k=i;while(k<fw&&A(k,top))k++;const m=(i+k)/2,dd=Math.abs(m-cb);if(k-i>=minRow&&dd<best){best=dd;c=m}i=k}}
+  for(let j=top;j<=top+zone&&c>=0;j++){let l=Math.round(c),r=l;if(!A(l,j)){let q=1;while(q<fw*.25&&!A(l+q,j)&&!A(l-q,j))q++;l=A(l+q,j)?l+q:l-q;r=l;if(!A(l,j))continue}
+   while(l>0&&A(l-1,j))l--;while(r<fw-1&&A(r+1,j))r++;xs.push(l,r);c=c*.8+(l+r)/2*.2}
+  xs.sort((a,b)=>a-b);if(xs.length>8){const x0=xs[Math.floor(xs.length*.05)],x1=xs[Math.floor(xs.length*.95)];box={x0,x1,top,H,zone,bottom:top+zone,cx:(x0+x1)/2}}}
  st.box.set(key,box);return box;
 }
 /** draw the hat over frame (fx,fy,fw,fh) of img; the caller has translated to the frame origin (0,0 = frame top-left) in frame pixels */
+/* find the head in any frame by matching the standing frame's head patch (1/3 scale grey*alpha), so raised arms,
+   swords and leaning poses don't fool it */
+function headMatch(img,fx,fy,fw,fh){
+ const ref=headBox(img,0,0,fw,fh);if(!ref)return null;if(fx===0&&fy===0)return ref;
+ const st=pxCache.get(img),key='m'+fx+','+fy;if(st.box.has(key))return st.box.get(key);
+ const S=3,d=st.data,W=st.w,val=(x,y,ch)=>{const o=(y*W+x)*4,a=d[o+3]/255;return a*d[o+ch]+(1-a)*-90};
+ const px0=ref.x0,py0=ref.top,pw=Math.max(3,Math.floor((ref.x1-ref.x0)/S)),ph=Math.max(3,Math.floor(ref.zone*1.7/S));
+ const P=new Float32Array(pw*ph*3);for(let v=0;v<ph;v++)for(let u=0;u<pw;u++)for(let ch=0;ch<3;ch++)P[(v*pw+u)*3+ch]=val(px0+u*S,py0+v*S,ch);
+ let best=1e18,bx=0,by=0;const maxX=fw-pw*S,maxY=Math.min(fh-ph*S,Math.round(fh*.7));
+ for(let y=0;y<=maxY;y+=S)for(let x=0;x<=maxX;x+=S){let e=0;for(let v=0;v<ph&&e<best;v+=2)for(let u=0;u<pw;u+=2)for(let ch=0;ch<3;ch++){const q=val(fx+x+u*S,fy+y+v*S,ch)-P[(v*pw+u)*3+ch];e+=q*q}if(e<best){best=e;bx=x;by=y}}
+ /* refine around the coarse hit at full resolution */
+ for(let y=Math.max(0,by-S);y<=Math.min(maxY,by+S);y++)for(let x=Math.max(0,bx-S);x<=Math.min(maxX,bx+S);x++){let e=0;for(let v=0;v<ph&&e<best*4;v+=2)for(let u=0;u<pw;u+=2)for(let ch=0;ch<3;ch++){const q=val(fx+x+u*S,fy+y+v*S,ch)-P[(v*pw+u)*3+ch];e+=q*q}if(e<best||(x===bx&&y===by)){best=Math.min(best,e);bx=x;by=y}}
+ const dx=bx-px0,dy=by-py0,box={...ref,x0:ref.x0+dx,x1:ref.x1+dx,top:ref.top+dy,bottom:ref.bottom+dy,cx:ref.cx+dx};st.box.set(key,box);return box;
+}
 function paintHat(c,spr,img,fx,fy,fw,fh,t){
- const b=headBox(img,fx,fy,fw,fh);if(!b)return;
- const w=(b.x1-b.x0)*1.32,h=w*spr.height/spr.width,cx=(b.x0+b.x1)/2,bob=Math.sin((t||0)*3)*.4;
- c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(spr,cx-w/2,b.bottom+h*.06-h+bob,w,h);c.restore();
+ const ref=headBox(img,0,0,fw,fh);if(!ref)return;const b=headMatch(img,fx,fy,fw,fh)||ref;
+ /* one size for every frame, from the standing frame; it covers the outfit's own painted hat down to the brim */
+ let w=(ref.x1-ref.x0)*1.16,h=w*spr.height/spr.width;const need=ref.zone*1.12;if(h<need){const k=Math.min(1.4,need/h);w*=k;h*=k}
+ const bob=Math.sin((t||0)*3)*.4,bottom=b.top+ref.zone;
+ c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(spr,b.cx-w/2,bottom+h*.08-h+bob,w,h);c.restore();
 }
 /* ------------------------------------------------------------------ skin dressing */
 /* repaint the sword itself: bright, unsaturated pixels outside the head and torso core become the weapon's metal ramp + glow */
