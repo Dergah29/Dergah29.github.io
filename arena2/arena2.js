@@ -132,7 +132,7 @@ const SPRITES=['plat-wood','plat-stone','plat-bridge','ground-sand','flag-blue',
 const BG={bay:'bg-bay',jungle:'bg-jungle',harbor:'bg-harbor',wilds:'bg-wilds',cave:'bg-cave'};
 const arenaLoad=h=>h==='scarlet'?{outfit:'outfit-classic',arena:true}:undefined;
 /* the local player's hero wears the outfit equipped in the shop (Mari keeps her Arena atlas) */
-const ownLoad=h=>{if(h==='scarlet')return arenaLoad(h);try{const l=window.PirateEconomy?.loadout?.(h);return l?.outfit?{outfit:l.outfit}:undefined}catch{return undefined}};
+const ownLoad=h=>{if(h==='scarlet'){try{const l=window.PirateEconomy?.loadout?.(h);return Object.assign({},arenaLoad(h),l?.outfit?{outfit:l.outfit}:{})}catch{return arenaLoad(h)}}try{const l=window.PirateEconomy?.loadout?.(h);return l?.outfit?{outfit:l.outfit}:undefined}catch{return undefined}};
 async function heroArt(h,mine){const a=await window.PirateHeroes.loadIllustration(h,mine?ownLoad(h):arenaLoad(h));try{return await window.PirateArenaPresentation?.enhance?.(a)||a}catch{return a}}
 const portraits={};function portrait(h){if(!portraits[h])portraits[h]=Promise.resolve().then(()=>window.PirateHeroes.illustratedCard(h,arenaLoad(h))).catch(()=>'');return portraits[h]}
 
@@ -310,7 +310,7 @@ function drawHero(ctx,m,p,time){const a=m.arts[p.i];const s=m.s,color=s.mode==='
  if(p.ko>0)ctx.globalAlpha=.45;else if(p.inv>0)ctx.globalAlpha=.6+.4*Math.sin(time*30);
  if(a&&a.meta&&a.image){const meta=a.meta,anim=meta.animations[p.pose]||meta.animations[p.pose==='death'?'hurt':'idle']||meta.animations.idle;if(p.pose!==p.lastPose){p.lastPose=p.pose;p.poseAt=time}const loopA=['idle','run'].includes(p.pose),fi=Math.floor((time-p.poseAt)*(anim.fps||10)),idx=anim.frames[loopA?fi%anim.frames.length:Math.min(anim.frames.length-1,fi)];
   const sc=150/meta.frameH*(meta.scale?1/meta.scale*.8:1),anc=Array.isArray(meta.anchor)?meta.anchor:[meta.frameW/2,meta.frameH];
-  ctx.save();ctx.translate(p.x,p.y+4);ctx.scale(p.dir<0?-sc:sc,sc);ctx.drawImage(a.image,idx%meta.columns*meta.frameW,Math.floor(idx/meta.columns)*meta.frameH,meta.frameW,meta.frameH,-anc[0],-anc[1],meta.frameW,meta.frameH);if(p.i===0&&m.gear?.hat&&p.ko<=0){ctx.translate(-anc[0],-anc[1]);try{m.gear.hat(ctx,idx,time)}catch(e){m.gear.hat=null;console.warn('arena hat',e)}}ctx.restore();
+  ctx.save();ctx.translate(p.x,p.y+4);ctx.scale(p.dir<0?-sc:sc,sc);ctx.drawImage(a.image,idx%meta.columns*meta.frameW,Math.floor(idx/meta.columns)*meta.frameH,meta.frameW,meta.frameH,-anc[0],-anc[1],meta.frameW,meta.frameH);ctx.restore();
   if(p.i===0&&m.gear?.slash&&p.atk>0&&p.ko<=0)try{m.gear.slash(ctx,p.x+p.dir*34,p.y-72,p.dir,1-p.atk/.3,(p.combo||0)+1)}catch(e){m.gear.slash=null;console.warn('arena slash',e)}}
  else{ctx.fillStyle=color;ctx.fillRect(p.x-22,p.y-110,44,110)}
  ctx.globalAlpha=1;

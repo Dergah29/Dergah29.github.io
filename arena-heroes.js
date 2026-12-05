@@ -73,7 +73,8 @@ function mariSelected(){return window.__pfArenaHero==='scarlet'}
 function arenaHero(object,image){const h=heroOf(image);if(h!=='sailor'||!object)return h;try{const game=object.getRuntimeScene().getGame();const om=game.__online?.started&&game.__onlineMari;if(om)return om[object.getName().startsWith('Player1')?'host':'guest']?'scarlet':h;/* friend duel: each side's choice, the same on both screens */if(game.__online?.started||!mariSelected())return h;return object.getName().startsWith(localSide(game))?'scarlet':h}catch{return h}}
 function classic(hero){return{hero,outfit:'outfit-classic',weapon:'weapon-steel',hat:'hat-classic',...(hero==='scarlet'?{arena:true}:{})}}
 function loadout(hero,isLocal){
- if(!isLocal||hero==='scarlet')return classic(hero);
+ if(!isLocal)return classic(hero);
+ if(hero==='scarlet')try{const o=window.PirateEconomy?.loadout?.(hero)||{};return Object.assign(classic(hero),o,{hero,arena:true})}catch{return classic(hero)}   // Mari: shop outfits have Arena atlases too
  try{return Object.assign(classic(hero),window.PirateEconomy?.loadout?.(hero)||{},{hero})}catch{return classic(hero)}
 }
 function textureSet(art){
@@ -102,6 +103,15 @@ function combatFeedback(record,pose,phase,x,y){
  if(cue.guard){fx.lineStyle(.7,0x91e9e8,cue.guard);fx.drawEllipse(x+facing*8,y-12,4,10)}
  if(cue.hurt){fx.lineStyle(.7,0xffb27b,cue.hurt);for(let i=0;i<5;i++){const a=i*Math.PI*2/5;fx.moveTo(x+Math.cos(a)*6,y-12+Math.sin(a)*6);fx.lineTo(x+Math.cos(a)*10,y-12+Math.sin(a)*10)}}
 }
+/* the local player's shop weapon: its painted slash (shop/assets/slash.png) sweeps through each swing */
+function slashFX(record,pose,phase,x,y){
+ const g=record.gear,P=window.PIXI;let sp=record.slashSprite;
+ const step=pose==='attackA'?1:pose==='attackB'?2:pose==='attackC'?3:pose==='dashAttack'?2:0;
+ if(!g?.slashImage||g.slashIndex==null||!step||!P){if(sp)sp.visible=false;return}
+ if(!sp){const base=P.BaseTexture.from(g.slashImage);const col=g.slashIndex%3,row=(g.slashIndex/3)|0;sp=record.slashSprite=new P.Sprite(new P.Texture(base,new P.Rectangle(col*256,row*128,256,128)));sp.name='pirate-arena-weapon-slash';sp.anchor.set(.5,.5);record.sprite.addChild(sp)}
+ const k=Math.max(0,Math.min(1,phase)),fade=k<.15?k/.15:Math.pow(1-k,.8),W=step===3?58:50;
+ sp.visible=fade>.02;sp.alpha=Math.max(0,fade)*.95;sp.width=W;sp.height=W*.5;sp.rotation=step===2?.55:step===3?-.1:-.45+Math.min(1,k*1.8)*.2;sp.position.set(x+10,y-18);sp.blendMode=P.BLEND_MODES.NORMAL;
+}
 function update(record){
  const o=record.object,frame=o._animator?.getCurrentFrame();
  if(!frame)return;
@@ -118,6 +128,7 @@ function update(record){
  c.position.set(FOOT_X-frame.center.x,FOOT_Y-frame.center.y);
  c.tint=record.sprite.tint;c.blendMode=record.sprite.blendMode;c.visible=true;combatFeedback(record,pose,o.getAnimationFrame()/count,FOOT_X-frame.center.x,FOOT_Y-frame.center.y);
  c.pirateHero=record.hero;c.pirateOutfit=m.animationFallbackFor||m.outfit||'outfit-classic';c.pirateEffectiveOutfit=m.outfit||'outfit-classic';c.piratePose=pose;c.pirateFrame=index;
+ try{slashFX(record,pose,o.getAnimationFrame()/count,FOOT_X-frame.center.x,FOOT_Y-frame.center.y)}catch(e){if(!record.slashErr){record.slashErr=1;console.warn('arena slash',e)}}
  record.sprite._render=record.suppress;if(record.nativeRenderCanvas)record.sprite._renderCanvas=record.suppress;record.sprite.pirateArtStatus='ready';
 }
 function recordFor(object){
@@ -147,10 +158,14 @@ function dress(object,hero,load,isLocal){
  // same-hero HQ illustration stays visible throughout a failed outfit load.
  const fail=()=>{if(r.serial!==serial)return;r.retryAt=performance.now()+2000;r.sprite.pirateArtStatus=r.ready?'ready':'unavailable';console.error('Arena hero artwork unavailable: '+hero)};
  const H=window.PirateHeroes;if(!H?.loadIllustration){fail();return}
- Promise.resolve(H.loadIllustration(hero,load)).then(art=>window.PirateArenaPresentation?.enhance?window.PirateArenaPresentation.enhance(art):art).then(art=>{
+ let gear=null;
+ Promise.resolve(H.loadIllustration(hero,load)).then(art=>window.PirateArenaPresentation?.enhance?window.PirateArenaPresentation.enhance(art):art).then(async art=>{
+  /* local player: painted hat + weapon tint baked into the atlas, weapon slash sprite */
+  if(isLocal&&art?.image&&window.PirateCosmetics?.arenaGear)try{gear=await window.PirateCosmetics.arenaGear(hero,art);if(gear?.image)art={...art,image:gear.image}}catch{}
+  return art}).then(art=>{
   if(r.serial!==serial)return;
   if(!art||art.meta?.hero!==hero||!art.image){fail();return}
-  r.art=art;r.textures=textureSet(art);r.ready=true;if(!art.meta.animationFallbackFor&&art.meta.image!==H.illustratedName(hero,load)+'-atlas.webp')r.retryAt=performance.now()+2000;update(r);
+  r.art=art;r.textures=textureSet(art);r.ready=true;r.gear=gear;if(r.slashSprite){r.slashSprite.destroy?.();r.slashSprite=null}if(!art.meta.animationFallbackFor&&art.meta.image!==H.illustratedName(hero,load)+'-atlas.webp')r.retryAt=performance.now()+2000;update(r);
  }).catch(fail);
 }
 function restoreUI(native){
