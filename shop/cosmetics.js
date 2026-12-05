@@ -324,20 +324,21 @@ function headBox(img,fx,fy,fw,fh){
 /** draw the hat over frame (fx,fy,fw,fh) of img; the caller has translated to the frame origin (0,0 = frame top-left) in frame pixels */
 /* find the head in any frame by matching the standing frame's head patch (1/3 scale grey*alpha), so raised arms,
    swords and leaning poses don't fool it */
-function headMatch(img,fx,fy,fw,fh){
- const ref=headBox(img,0,0,fw,fh);if(!ref)return null;if(fx===0&&fy===0)return ref;
- const st=pxCache.get(img),key='m'+fx+','+fy;if(st.box.has(key))return st.box.get(key);
- const S=3,d=st.data,W=st.w,val=(x,y,ch)=>{const o=(y*W+x)*4,a=d[o+3]/255;return a*d[o+ch]+(1-a)*-90};
+function headMatch(img,fx,fy,fw,fh,refImg=img){
+ const ref=headBox(refImg,0,0,fw,fh);if(!ref)return null;if(refImg===img&&fx===0&&fy===0)return ref;
+ headBox(img,fx,fy,fw,fh);const rs=pxCache.get(refImg),st=pxCache.get(img),key='m'+fx+','+fy+(refImg===img?'':'r');if(st.box.has(key))return st.box.get(key);
+ const S=3,d=st.data,W=st.w,val=(x,y,ch)=>{const o=(y*W+x)*4,a=d[o+3]/255;return a*d[o+ch]+(1-a)*-90},rval=(x,y,ch)=>{const o=(y*rs.w+x)*4,a=rs.data[o+3]/255;return a*rs.data[o+ch]+(1-a)*-90};
  const px0=ref.x0,py0=ref.top,pw=Math.max(3,Math.floor((ref.x1-ref.x0)/S)),ph=Math.max(3,Math.floor(ref.zone*1.7/S));
- const P=new Float32Array(pw*ph*3);for(let v=0;v<ph;v++)for(let u=0;u<pw;u++)for(let ch=0;ch<3;ch++)P[(v*pw+u)*3+ch]=val(px0+u*S,py0+v*S,ch);
+ const P=new Float32Array(pw*ph*3);for(let v=0;v<ph;v++)for(let u=0;u<pw;u++)for(let ch=0;ch<3;ch++)P[(v*pw+u)*3+ch]=rval(px0+u*S,py0+v*S,ch);
  let best=1e18,bx=0,by=0;const maxX=fw-pw*S,maxY=Math.min(fh-ph*S,Math.round(fh*.7));
  for(let y=0;y<=maxY;y+=S)for(let x=0;x<=maxX;x+=S){let e=0;for(let v=0;v<ph&&e<best;v+=2)for(let u=0;u<pw;u+=2)for(let ch=0;ch<3;ch++){const q=val(fx+x+u*S,fy+y+v*S,ch)-P[(v*pw+u)*3+ch];e+=q*q}if(e<best){best=e;bx=x;by=y}}
  /* refine around the coarse hit at full resolution */
  for(let y=Math.max(0,by-S);y<=Math.min(maxY,by+S);y++)for(let x=Math.max(0,bx-S);x<=Math.min(maxX,bx+S);x++){let e=0;for(let v=0;v<ph&&e<best*4;v+=2)for(let u=0;u<pw;u+=2)for(let ch=0;ch<3;ch++){const q=val(fx+x+u*S,fy+y+v*S,ch)-P[(v*pw+u)*3+ch];e+=q*q}if(e<best||(x===bx&&y===by)){best=Math.min(best,e);bx=x;by=y}}
  const dx=bx-px0,dy=by-py0,box={...ref,x0:ref.x0+dx,x1:ref.x1+dx,top:ref.top+dy,bottom:ref.bottom+dy,cx:ref.cx+dx};st.box.set(key,box);return box;
 }
-function paintHat(c,spr,img,fx,fy,fw,fh,t){
- const ref=headBox(img,0,0,fw,fh);if(!ref)return;const b=headMatch(img,fx,fy,fw,fh)||ref;
+/* refImg: the standing sheet; the hat's size always comes from its frame 0 (Mari's run strip is a separate image) */
+function paintHat(c,spr,img,fx,fy,fw,fh,t,refImg=img){
+ const ref=headBox(refImg,0,0,fw,fh);if(!ref)return;const b=headMatch(img,fx,fy,fw,fh,refImg)||ref;
  /* one size for every frame, from the standing frame; it covers the outfit's own painted hat down to the brim */
  let w=(ref.x1-ref.x0)*1.16,h=w*spr.height/spr.width;const need=ref.zone*1.12;if(h<need){const k=Math.min(1.4,need/h);w*=k;h*=k}
  const bob=Math.sin((t||0)*3)*.4,bottom=b.top+ref.zone;
@@ -400,7 +401,7 @@ function wrapScarlet(S){
   const local=f=>{c.save();c.translate(Math.round(fx),Math.round(fy+(o.dy||0)*0));if(dir<0)c.scale(-1,1);c.translate(o.dx||0,0);c.rotate(o.rot||0);c.scale((o.sx||1)*s,(o.sy||1)*s);f();c.restore()};
   if(an&&L.plume>=0)local(()=>drawPlume(c,L,an,t,{s:1,ox:-m.anchor[0],oy:-m.anchor[1]}));
   blit.call(this,c,pose,fx,fy,dir,o);
-  if(this.hatSpr&&!(o.alpha<.4)){const im=run?this.runImg:this.img,fw=m.frameW,fh=m.frameH,idx=run?o.runFrame:this.frame(pose);if(im&&idx>=0)local(()=>{c.translate(-m.anchor[0],-m.anchor[1]);paintHat(c,this.hatSpr,im,idx*fw,0,fw,fh,t)});}
+  if(this.hatSpr&&!(o.alpha<.4)){const im=run?this.runImg:this.img,fw=m.frameW,fh=m.frameH,idx=run?o.runFrame:this.frame(pose);if(im&&idx>=0)local(()=>{c.translate(-m.anchor[0],-m.anchor[1]);paintHat(c,this.hatSpr,im,idx*fw,0,fw,fh,t,this.img)});}
   if(an&&L.material==='gold')local(()=>drawGlints(c,an,t,{s:1,z:1.4,ox:-m.anchor[0],oy:-m.anchor[1]}));
  };
  S.prototype.draw=function(c,p,run){this.__t=run.time||0;const X=this.extras;if(X){X.unit=(this.scale||.8)/.8;X.update(p,run);X.drawBack(c,p,run)}draw.call(this,c,p,run);if(X)X.drawFront(c,p,run)};
