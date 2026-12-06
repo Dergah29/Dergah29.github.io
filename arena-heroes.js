@@ -73,7 +73,7 @@ function mariSelected(){return window.__pfArenaHero==='scarlet'}
 function arenaHero(object,image){const h=heroOf(image);if(h!=='sailor'||!object)return h;try{const game=object.getRuntimeScene().getGame();const om=game.__online?.started&&game.__onlineMari;if(om)return om[object.getName().startsWith('Player1')?'host':'guest']?'scarlet':h;/* friend duel: each side's choice, the same on both screens */if(game.__online?.started||!mariSelected())return h;return object.getName().startsWith(localSide(game))?'scarlet':h}catch{return h}}
 function classic(hero){return{hero,outfit:'outfit-classic',weapon:'weapon-steel',hat:'hat-classic',...(hero==='scarlet'?{arena:true}:{})}}
 function loadout(hero,isLocal){
- if(!isLocal)return classic(hero);
+ if(!isLocal){const pl=window.__pfPeerLooks?.[hero];return pl?.outfit?Object.assign(classic(hero),{outfit:pl.outfit},hero==='scarlet'?{arena:true}:{}):classic(hero)}   // online: the friend's own outfit (network-pre 'look')
  if(hero==='scarlet')try{const o=window.PirateEconomy?.loadout?.(hero)||{};return Object.assign(classic(hero),o,{hero,arena:true})}catch{return classic(hero)}   // Mari: shop outfits have Arena atlases too
  try{return Object.assign(classic(hero),window.PirateEconomy?.loadout?.(hero)||{},{hero})}catch{return classic(hero)}
 }
@@ -161,7 +161,7 @@ function dress(object,hero,load,isLocal){
  let gear=null;
  Promise.resolve(H.loadIllustration(hero,load)).then(art=>window.PirateArenaPresentation?.enhance?window.PirateArenaPresentation.enhance(art):art).then(async art=>{
   /* local player: painted hat + weapon tint baked into the atlas, weapon slash sprite */
-  if(isLocal&&art?.image&&window.PirateCosmetics?.arenaGear)try{gear=await window.PirateCosmetics.arenaGear(hero,art);if(gear?.image)art={...art,image:gear.image}}catch{}
+  const peer=!isLocal&&window.__pfPeerLooks?.[hero];if((isLocal||peer)&&art?.image&&window.PirateCosmetics?.arenaGear)try{gear=await window.PirateCosmetics.arenaGear(hero,art,peer?{hero,...peer}:undefined);if(gear?.image)art={...art,image:gear.image}}catch{}
   return art}).then(art=>{
   if(r.serial!==serial)return;
   if(!art||art.meta?.hero!==hero||!art.image){fail();return}

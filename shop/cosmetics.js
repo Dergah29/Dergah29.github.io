@@ -489,7 +489,7 @@ function installArena(){return window.PirateArenaHeroes?.install()||false}
 window.PirateCosmetics={R,OUTFIT,HAT,WEAPON,COMPANION,EFFECT,PIXEL,lookOf,dress,install,installVoyage,installHeroSelect,installArena,dressArena,cardArt,Extras,loadArt,
  /* Arena 2 (canvas modes): the local player's painted hat, blade tint and weapon slash.
     gear(hero,art) -> {image (blade-tinted atlas), hat(ctx,idx,t), slash(ctx,x,y,dir,k,scale)} or null */
- async arenaGear(hero,art){try{const load=Object.assign({hero},window.PirateEconomy?.loadout?.(hero)||{});const look=lookOf(load);const m=art?.meta;if(!m||!art.image)return null;
+ async arenaGear(hero,art,given){try{const load=given?Object.assign({hero},given):Object.assign({hero},window.PirateEconomy?.loadout?.(hero)||{});   /* given: a friend's look in Arena friend games */const look=lookOf(load);const m=art?.meta;if(!m||!art.image)return null;
   const key=[load.outfit,load.hat,load.weapon].join('|');art.image.__gear??={};if(art.image.__gear[key])return art.image.__gear[key];
   const job=(async()=>{const out={image:art.image,slashIndex:look.slash??null};
    if(look.blade)try{out.image=tintBlade(art.image,m.frameW,m.frameH,look.blade)}catch{}

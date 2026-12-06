@@ -133,7 +133,7 @@ const BG={bay:'bg-bay',jungle:'bg-jungle',harbor:'bg-harbor',wilds:'bg-wilds',ca
 const arenaLoad=h=>h==='scarlet'?{outfit:'outfit-classic',arena:true}:undefined;
 /* the local player's hero wears the outfit equipped in the shop (Mari keeps her Arena atlas) */
 const ownLoad=h=>{if(h==='scarlet'){try{const l=window.PirateEconomy?.loadout?.(h);return Object.assign({},arenaLoad(h),l?.outfit?{outfit:l.outfit}:{})}catch{return arenaLoad(h)}}try{const l=window.PirateEconomy?.loadout?.(h);return l?.outfit?{outfit:l.outfit}:undefined}catch{return undefined}};
-async function heroArt(h,mine){const a=await window.PirateHeroes.loadIllustration(h,mine?ownLoad(h):arenaLoad(h));try{return await window.PirateArenaPresentation?.enhance?.(a)||a}catch{return a}}
+async function heroArt(h,mine,look){const a=await window.PirateHeroes.loadIllustration(h,look?.outfit?Object.assign({},arenaLoad(h),{outfit:look.outfit}):mine?ownLoad(h):arenaLoad(h));try{return await window.PirateArenaPresentation?.enhance?.(a)||a}catch{return a}}
 const portraits={};function portrait(h){if(!portraits[h])portraits[h]=Promise.resolve().then(()=>window.PirateHeroes.illustratedCard(h,arenaLoad(h))).catch(()=>'');return portraits[h]}
 
 /* ---------------------------------------------------------------- sound */
@@ -185,7 +185,8 @@ async function start(mode,opts){if(!host)return;stopMatch();ensureCss();const L=
  m.sound=new Sound(()=>window.PirateMenuV2?.u?.sound!==false);m.sound.load();
  bindControls(m);
  try{const map=C.MAPS[mode],bgs=[...new Set([map.bg,...(map.biomes||[]).map(b=>b[1])])].map(b=>BG[b]||'bg-bay');
-  await Promise.all([...SPRITES,...bgs].map(n=>loadImg(img(n)).catch(()=>null)));m.arts=await Promise.all(heroes.map((h,i)=>heroArt(h,i===0).catch(()=>null)));try{const g=m.arts[0]&&await window.PirateCosmetics?.arenaGear?.(heroes[0],m.arts[0]);if(g){m.gear=g;m.arts[0]={...m.arts[0],image:g.image}}}catch{}
+  await Promise.all([...SPRITES,...bgs].map(n=>loadImg(img(n)).catch(()=>null)));const peerLook=N&&net?.peer?.look;m.arts=await Promise.all(heroes.map((h,i)=>heroArt(h,i===0,N&&i===N.G?peerLook:null).catch(()=>null)));
+  /* the friend's pirate in its own shop outfit, hat and weapon */if(peerLook&&m.arts[N.G])try{const g=await window.PirateCosmetics?.arenaGear?.(heroes[N.G],m.arts[N.G],{hero:heroes[N.G],...peerLook});if(g){m.peerGear=g;m.arts[N.G]={...m.arts[N.G],image:g.image}}}catch{}try{const g=m.arts[0]&&await window.PirateCosmetics?.arenaGear?.(heroes[0],m.arts[0]);if(g){m.gear=g;m.arts[0]={...m.arts[0],image:g.image}}}catch{}
  }catch(e){console.warn('Arena2 load',e)}
  if(m.stopped)return;el.querySelector('[data-loading]').remove();
  music(MUSIC[mode]);showVs(m);m.phase='vs';m.vsUntil=performance.now()+2300;m.raf=requestAnimationFrame(t=>loop(m,t))}
@@ -312,10 +313,10 @@ function drawHero(ctx,m,p,time){const a=m.arts[p.i];const s=m.s,color=s.mode==='
  if(p.ko>0&&s.mode!=='race'&&p.pose==='death'&&p.y>C.WATER)return;
  ctx.save();ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(p.x,p.y+2,32,7,0,0,7);ctx.fill();ctx.strokeStyle=color;ctx.lineWidth=p.i===0?5:3;ctx.beginPath();ctx.ellipse(p.x,p.y+2,36,9,0,0,7);ctx.stroke();ctx.restore();
  if(p.ko>0)ctx.globalAlpha=.45;else if(p.inv>0)ctx.globalAlpha=.6+.4*Math.sin(time*30);
- if(a&&a.meta&&a.image){const meta=a.meta,anim=meta.animations[p.pose]||meta.animations[p.pose==='death'?'hurt':'idle']||meta.animations.idle;if(p.pose!==p.lastPose){p.lastPose=p.pose;p.poseAt=time}const loopA=['idle','run'].includes(p.pose),fi=Math.floor((time-p.poseAt)*(anim.fps||10)),idx=anim.frames[loopA?fi%anim.frames.length:Math.min(anim.frames.length-1,fi)];
+ if(a&&a.meta&&a.image){const meta=a.meta,anim=meta.animations[p.pose]||meta.animations[p.pose==='death'?'hurt':'idle']||meta.animations.idle;if(p.pose!==p.lastPose){p.lastPose=p.pose;p.poseAt=time}const loopA=['idle','run'].includes(p.pose),fi=Math.max(0,Math.floor((time-p.poseAt)*(anim.fps||10))),idx=anim.frames[loopA?fi%anim.frames.length:Math.min(anim.frames.length-1,fi)];
   const sc=150/meta.frameH*(meta.scale?1/meta.scale*.8:1),anc=Array.isArray(meta.anchor)?meta.anchor:[meta.frameW/2,meta.frameH];
   ctx.save();ctx.translate(p.x,p.y+4);ctx.scale(p.dir<0?-sc:sc,sc);ctx.drawImage(a.image,idx%meta.columns*meta.frameW,Math.floor(idx/meta.columns)*meta.frameH,meta.frameW,meta.frameH,-anc[0],-anc[1],meta.frameW,meta.frameH);ctx.restore();
-  if(p.i===0&&m.gear?.slash&&p.atk>0&&p.ko<=0)try{m.gear.slash(ctx,p.x+p.dir*34,p.y-72,p.dir,1-p.atk/.3,(p.combo||0)+1)}catch(e){m.gear.slash=null;console.warn('arena slash',e)}}
+  const pg=p.i===0?m.gear:m.net&&p.i===m.net.G?m.peerGear:null;if(pg?.slash&&p.atk>0&&p.ko<=0)try{pg.slash(ctx,p.x+p.dir*34,p.y-72,p.dir,1-p.atk/.3,(p.combo||0)+1)}catch(e){pg.slash=null;console.warn('arena slash',e)}}
  else{ctx.fillStyle=color;ctx.fillRect(p.x-22,p.y-110,44,110)}
  ctx.globalAlpha=1;
  // name tag + health
@@ -382,6 +383,8 @@ const FMODES=['flag','treasure','race'];
 const guestIndex=mode=>mode==='race'?1:2;
 /* real index → guest view index (team modes: the two teams swap sides) */
 const viewIndex=(mode,i)=>mode==='race'?(i===0?1:i===1?0:i):(i+2)%4;
+const myLook=h=>{try{const l=window.PirateEconomy?.loadout?.(h)||{};return{outfit:l.outfit||'',hat:l.hat||'',weapon:l.weapon||''}}catch{return{}}};
+const cleanLook=o=>{const r={};for(const k of ['outfit','hat','weapon'])if(typeof o?.[k]==='string'&&/^[a-z0-9-]{1,40}$/.test(o[k]))r[k]=o[k];return r};
 const myName=()=>{try{return (localStorage.getItem('pf-player-name')||'').slice(0,16)}catch{return ''}};
 function netClose(){if(!net)return;try{net.link?.send({t:'bye'})}catch{}const l=net.link;net=null;setTimeout(()=>l?.close(),120)}
 
@@ -397,15 +400,19 @@ function friendLobby(root){ensureCss();ensureFCss();host=root;stopMatch();const 
  <div class="a2-cards">${cards.map(([m,art,t,sub,ic])=>`<button class="a2-card" ${m==='classic'?'data-classic-friend':`data-fmode="${m}"`} style="background-image:url(${art})"><i>${ic}</i><div><b>${t}</b><small>${sub}</small></div></button>`).join('')}</div>`;
  root.append(el);bindTabs(el,root);
  el.querySelector('[data-back]').onclick=()=>{netClose();hooks.close?.()};
- el.querySelector('[data-classic-friend]').onclick=()=>{netClose();hooks.friend?.()};
- const sendHi=()=>net?.link?.send({t:'hi',name:myName(),hero});
+ el.querySelector('[data-classic-friend]').onclick=()=>{
+  /* friends already together in this room: the host opens the classic duel room and hands the code over, so nobody types a second code */
+  if(net?.state==='room'&&net.role==='host'){const n=net;hooks.friend?.();classicHandoff(()=>window.PirateFriendDuel?.create(),code=>n.link.send({t:'classic',code}));return}
+  if(net?.state==='room'&&net.role==='guest')return;
+  netClose();hooks.friend?.()};
+ const sendHi=()=>net?.link?.send({t:'hi',name:myName(),hero,look:myLook(hero)});
  for(const b of el.querySelectorAll('[data-hero]')){portrait(b.dataset.hero).then(src=>{if(src)b.querySelector('img').src=src});b.onclick=()=>{hero=b.dataset.hero;store.set('pf-arena2-hero',hero);for(const x of el.querySelectorAll('[data-hero]'))x.setAttribute('aria-pressed',String(x===b));sendHi()}}
  for(const b of el.querySelectorAll('[data-fmode]'))b.onclick=()=>{if(net?.role!=='host'||net.state!=='room')return;const mode=b.dataset.fmode,seed=(Date.now()%100000)+1;
   const G=guestIndex(mode),heroes=pickTeam(hero,mode),gh=net.peer?.hero||'sailor',k=heroes.indexOf(gh);if(k>0&&k!==G)heroes[k]=heroes[G];heroes[G]=gh;
   net.link.send({t:'go',mode,seed,heroes});startOnline(mode,{seed,heroes,role:'host'})};
  const room=el.querySelector('[data-room]');
  const render=()=>{if(!room.isConnected)return;const st=net?.state||'idle',msg=net?.msg?`<span class="msg">${net.msg}</span>`:'';
-  for(const b of el.querySelectorAll('[data-fmode]')){b.toggleAttribute('disabled',!(st==='room'&&net.role==='host'));b.classList.toggle('sel',!!net?.mode&&net.mode===b.dataset.fmode)}
+  el.querySelector('[data-classic-friend]').toggleAttribute('disabled',st==='room'&&net.role==='guest');for(const b of el.querySelectorAll('[data-fmode]')){b.toggleAttribute('disabled',!(st==='room'&&net.role==='host'));b.classList.toggle('sel',!!net?.mode&&net.mode===b.dataset.fmode)}
   if(st==='idle')room.innerHTML=`<button class="a2-btn gold" data-fcreate>${X.create}</button><span class="msg">${X.hint}</span><span style="flex:1"></span><input data-fcode maxlength="8" placeholder="${X.code}" autocomplete="off" spellcheck="false"><button class="a2-btn" data-fjoin>${X.join}</button>${msg}`;
   else if(st==='hosting')room.innerHTML=`<span class="code">${net.code||'· · · ·'}</span><button class="a2-btn gold" data-fshare${net.code?'':' disabled'}>${X.share}</button><span class="msg">${X.waiting}</span><span style="flex:1"></span><button class="a2-btn" data-fleave>${X.leave}</button>`;
   else if(st==='joining')room.innerHTML=`<span class="msg">${X.searching}</span><span style="flex:1"></span><button class="a2-btn" data-fleave>${X.leave}</button>`;
@@ -430,8 +437,12 @@ function friendLobby(root){ensureCss();ensureFCss();host=root;stopMatch();const 
  if(pendingJoin&&window.PirateP2P){const c=pendingJoin;pendingJoin=null;join(c)}
  friendLobby.render=render;
 }
+/* wait for the classic duel dialog, run start(); for the host, wait for its room code and pass it on */
+function classicHandoff(start,onCode){const t0=performance.now();const go=()=>{if(performance.now()-t0>20000)return;const D=window.PirateFriendDuel,dlg=document.querySelector('.net-dialog');if(!D||!dlg||dlg.hidden||getComputedStyle(dlg).display==='none')return setTimeout(go,150);start();
+  if(onCode){const wait=()=>{if(performance.now()-t0>60000)return;const c=D.room;if(D.role==='host'&&/^[A-Z2-9]{8}$/.test(c||''))return onCode(c);setTimeout(wait,200)};wait()}};setTimeout(go,200)}
 function netMessage(msg,render){const n=net;if(!n)return;
- if(msg.t==='hi'){n.peer={name:String(msg.name||'').slice(0,16),hero:HEROES.includes(msg.hero)?msg.hero:'sailor'};if(n.state!=='room'){n.state='room';n.msg=''}render?.();friendLobby.render?.()}
+ if(msg.t==='classic'&&n.role==='guest'&&/^[A-Z2-9]{8}$/.test(msg.code||'')){stopMatch();hooks.friend?.();classicHandoff(()=>window.PirateFriendDuel?.join(msg.code));return}
+ if(msg.t==='hi'){n.peer={name:String(msg.name||'').slice(0,16),hero:HEROES.includes(msg.hero)?msg.hero:'sailor',look:cleanLook(msg.look)};if(n.state!=='room'){n.state='room';n.msg=''}render?.();friendLobby.render?.()}
  else if(msg.t==='full'&&n.role==='guest'){netClose();net={state:'idle',msg:F().full};friendLobby.render?.()}
  else if(msg.t==='bye'){n.link.onLeave?.()}
  else if(msg.t==='go'&&n.role==='guest'&&FMODES.includes(msg.mode)&&Array.isArray(msg.heroes)&&msg.heroes.length===4&&msg.heroes.every(h=>HEROES.includes(h))){n.mode=msg.mode;startOnline(msg.mode,{seed:msg.seed|0||1,heroes:msg.heroes,role:'guest'})}
@@ -443,9 +454,11 @@ function netLeft(keepRoom){const m=match;if(!m)return;flash(m,F().left,2.5);m.ne
 
 /* ---- host → guest snapshot (real indices) */
 const r1=v=>typeof v==='number'?Math.round(v*10)/10:v;
+/* what the guest needs to draw a pirate (pose timing stays local: each phone has its own animation clock) */
+const SNAP_KEYS=['i','team','hero','bot','x','y','vx','vy','dir','ground','hp','inv','stun','atk','combo','dash','ko','carry','coins','cp','finish','kills','caps','returns','pose'];
 function snap(m){const n=m.net,x=snapOf(m.s,n.sentT);n.sentT=m.s.time;return x}
 function snapOf(s,since){const ev=s.events.filter(e=>e.t>since);
- const P=s.players.map(p=>{const o={};for(const k in p)if(k!=='ai')o[k]=r1(p[k]);return o});
+ const P=s.players.map(p=>{const o={};for(const k of SNAP_KEYS)o[k]=r1(p[k]);return o});
  return{t:'st',time:s.time,done:s.done,winner:s.winner,score:s.score.map(r1),hold:s.hold,flags:s.flags&&s.flags.map(f=>({...f,x:r1(f.x),y:r1(f.y)})),
   coins:s.coins&&s.coins.map(c=>({id:c.id,x:r1(c.x),y:r1(c.y),vx:r1(c.vx),vy:r1(c.vy),born:c.born,rest:c.rest})),place:s.place,order:s.order,players:P,ev}}
 /* ---- guest: real state → mirrored view (guest = player 0, team 0, on the left) */
@@ -458,26 +471,26 @@ function netView(mode,x){const team=mode!=='race',Wd=C.MAPS[mode].w,V=i=>i==null
  const ev=x.ev.map(e=>{const o={...e};if('who'in e)o.who=V(e.who);if('by'in e)o.by=V(e.by);if('team'in e)o.team=T(e.team);if('x'in e)o.x=X(e.x);if('winner'in e)o.winner=team?(e.winner===-1?-1:1-e.winner):V(e.winner);return o});
  return{time:x.time,done:x.done,winner,score,hold:x.hold?{...x.hold,team:T(x.hold.team)}:null,flags,coins,place:(x.place||[]).map(V),order:x.order&&x.order.map(V),players,ev}}
 function netApply(m,x){if(x.time<=(m.net.lastTime||-1))return;const v=netView(m.mode,x),s=m.s,now=performance.now();
- const prev={};for(const p of s.players)prev[p.i]=[p.x,p.y];
+ const prev={};for(const p of s.players)prev[p.i]=[p.x,p.y,p.lastPose,p.poseAt];
  Object.assign(s,{time:v.time,done:v.done,winner:v.winner,score:v.score,hold:v.hold,flags:v.flags,coins:v.coins,place:v.place,order:v.order});
- s.players=v.players.map(p=>{const a=prev[p.i]||[p.x,p.y];p._px=a[0];p._py=a[1];p._tx=p.x;p._ty=p.y;return p});
+ s.players=v.players.map(p=>{const a=prev[p.i]||[p.x,p.y,'idle',0];p._px=a[0];p._py=a[1];p._tx=p.x;p._ty=p.y;p.lastPose=a[2];p.poseAt=a[3]||0;return p});
  for(const e of v.ev){s.events.push(e);if(s.events.length>60)s.events.shift()}
  const n=m.net;if(n.lastAt)n.gap=n.gap?n.gap*.8+(now-n.lastAt)*.2:now-n.lastAt;n.lastAt=now;n.lastTime=x.time;
  if(v.done&&m.phase==='play'){m.phase='end';m.endAt=now;m.sound.play('cheer',.7)}}
 function netGuestFrame(m,now){const n=m.net,a=Math.max(0,Math.min(1,(now-(n.lastAt||now))/Math.max(16,n.gap||33)));
  for(const p of m.s.players)if(p._tx!=null){p.x=p._px+(p._tx-p._px)*a;p.y=p._py+(p._ty-p._py)*a}
  const i=input(m),mir=m.mode!=='race',L=mir?i.right:i.left,R=mir?i.left:i.right,k=(L?1:0)|(R?2:0)|(i.jump?4:0)|(i.down?8:0)|(i.attack?16:0)|(i.dash?32:0);
- if(k!==n.sentK||now-(n.sentAt||0)>120){n.sentK=k;n.sentAt=now;net?.link?.send({t:'in',k})}}
+ if(k!==n.sentK||now-(n.sentAt||0)>120){n.sentK=k;n.sentAt=now;net?.link?.sendFast({t:'in',k})}}
 
 async function startOnline(mode,o){if(!host||!net?.link)return;const role=o.role,G=guestIndex(mode);
  const heroes=role==='host'?o.heroes:(()=>{const a=[];o.heroes.forEach((h,i)=>a[viewIndex(mode,i)]=h);return a})();
  await start(mode,{hero:heroes[0],difficulty:'normal',seed:o.seed,heroes,net:{role,G,remote:{},sentT:-1,realHeroes:o.heroes}});
 }
-function netTick(m){const n=m.net;n.tick=(n.tick||0)+1;if(n.tick%2===0||m.s.done)net?.link?.send(snap(m))}
+function netTick(m){const n=m.net;n.tick=(n.tick||0)+1;if(n.tick%2===0||m.s.done)net?.link?.[m.s.done?'send':'sendFast'](snap(m))}
 
 /* invite link: ?arena=CODE opens the Arena friends tab and joins */
 try{const q=new URLSearchParams(location.search),c=(q.get('arena')||'').toUpperCase();if(/^[A-Z2-9]{8}$/.test(c)){pendingJoin=c;q.delete('arena');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);
  const t0=performance.now(),go=()=>{const H=window.PirateHarbor;if(document.getElementById('studio-boot')||document.getElementById('pf-name-early')||!window.PirateMenuV2?.state?.ready||(H&&!H.state?.ready&&performance.now()-t0<25000))return setTimeout(go,400);window.PirateMenuV2.openArena?.()};setTimeout(go,800)}}catch{}
 
-window.PirateArena2={friendLobby,lobby,start,stop:stopMatch,toLobby,payWin,REWARD,REWARDS_PER_DAY,get state(){const m=match;return m?{mode:m.mode,phase:m.phase,paused:m.paused,time:m.s.time,score:m.s.score.slice(),done:m.s.done,winner:m.s.winner,players:m.s.players.map(p=>({x:p.x,y:p.y,team:p.team,hero:p.hero,ko:p.ko,coins:p.coins,carry:p.carry}))}:null},get sim(){return match?.s||null}};
+window.PirateArena2={friendLobby,lobby,start,stop:stopMatch,toLobby,payWin,REWARD,REWARDS_PER_DAY,get state(){const m=match;return m?{mode:m.mode,phase:m.phase,paused:m.paused,time:m.s.time,score:m.s.score.slice(),done:m.s.done,winner:m.s.winner,players:m.s.players.map(p=>({x:p.x,y:p.y,team:p.team,hero:p.hero,ko:p.ko,coins:p.coins,carry:p.carry}))}:null},get sim(){return match?.s||null},get netInfo(){const m=match;return{state:net?.state||null,role:net?.role||null,fast:net?.link?.fast?.readyState||null,peerLook:net?.peer?.look||null,arts:m?m.arts.map(a=>a?.meta?.outfit||'classic'):null}}};
 })();
