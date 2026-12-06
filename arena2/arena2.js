@@ -390,11 +390,11 @@ function netClose(){if(!net)return;try{net.link?.send({t:'bye'})}catch{}const l=
 
 /* ---- room strings and look (in addition to FR) */
 const FR2={
- az:{title:'Dostla oyna',or:'və ya',enter:'Dostunun kodunu yaz',ready:'Hazıram',unready:'Hazırlığı ləğv et',isReady:'HAZIR',notReady:'gözləyir',inGame:'hələ oyundadır…',pickHero:'Personajın',games:'Oyunlar',hostPicks:'Oyunu otağı açan seçir',youPick:'Oyunu seç',startIn:'Başlayır…',classicGo:'Klassik duel başlayır…',cancel:'Ləğv et',roomCode:'Otaq kodu',bothReady:'Hər ikiniz "Hazıram" basın'},
- en:{title:'Play with a friend',or:'or',enter:"Type your friend's code",ready:'Ready',unready:'Cancel ready',isReady:'READY',notReady:'waiting',inGame:'still in a game…',pickHero:'Your pirate',games:'Games',hostPicks:'The room owner picks the game',youPick:'Pick a game',startIn:'Starting…',classicGo:'Classic duel is starting…',cancel:'Cancel',roomCode:'Room code',bothReady:'Both press "Ready"'},
- tr:{title:'Arkadaşla oyna',or:'veya',enter:'Arkadaşının kodunu yaz',ready:'Hazırım',unready:'Hazırlığı iptal et',isReady:'HAZIR',notReady:'bekliyor',inGame:'hâlâ oyunda…',pickHero:'Korsanın',games:'Oyunlar',hostPicks:'Oyunu odayı kuran seçer',youPick:'Oyunu seç',startIn:'Başlıyor…',classicGo:'Klasik düello başlıyor…',cancel:'İptal',roomCode:'Oda kodu',bothReady:'İkiniz de "Hazırım"a basın'},
- ru:{title:'Игра с другом',or:'или',enter:'Введите код друга',ready:'Готов',unready:'Отменить готовность',isReady:'ГОТОВ',notReady:'ждёт',inGame:'ещё в игре…',pickHero:'Ваш пират',games:'Игры',hostPicks:'Игру выбирает создатель комнаты',youPick:'Выберите игру',startIn:'Начинаем…',classicGo:'Классическая дуэль начинается…',cancel:'Отмена',roomCode:'Код комнаты',bothReady:'Оба нажмите «Готов»'},
- pl:{title:'Graj ze znajomym',or:'lub',enter:'Wpisz kod znajomego',ready:'Gotowy',unready:'Anuluj gotowość',isReady:'GOTOWY',notReady:'czeka',inGame:'jeszcze w grze…',pickHero:'Twój pirat',games:'Gry',hostPicks:'Grę wybiera założyciel pokoju',youPick:'Wybierz grę',startIn:'Start…',classicGo:'Klasyczny pojedynek się zaczyna…',cancel:'Anuluj',roomCode:'Kod pokoju',bothReady:'Obaj naciśnijcie „Gotowy”'}};
+ az:{oldVersion:'Oyun versiyaları fərqlidir. Hər iki cihazda səhifəni yeniləyin.',reload:'Yenilə',stuck:'Oyun başlamadı. Otağa qayıtdınız.',title:'Dostla oyna',or:'və ya',enter:'Dostunun kodunu yaz',ready:'Hazıram',unready:'Hazırlığı ləğv et',isReady:'HAZIR',notReady:'gözləyir',inGame:'hələ oyundadır…',pickHero:'Personajın',games:'Oyunlar',hostPicks:'Oyunu otağı açan seçir',youPick:'Oyunu seç',startIn:'Başlayır…',classicGo:'Klassik duel başlayır…',cancel:'Ləğv et',roomCode:'Otaq kodu',bothReady:'Hər ikiniz "Hazıram" basın'},
+ en:{oldVersion:'Different game versions. Refresh the page on both devices.',reload:'Refresh',stuck:'The game did not start. Back in the room.',title:'Play with a friend',or:'or',enter:"Type your friend's code",ready:'Ready',unready:'Cancel ready',isReady:'READY',notReady:'waiting',inGame:'still in a game…',pickHero:'Your pirate',games:'Games',hostPicks:'The room owner picks the game',youPick:'Pick a game',startIn:'Starting…',classicGo:'Classic duel is starting…',cancel:'Cancel',roomCode:'Room code',bothReady:'Both press "Ready"'},
+ tr:{oldVersion:'Oyun sürümleri farklı. İki cihazda da sayfayı yenileyin.',reload:'Yenile',stuck:'Oyun başlamadı. Odaya döndünüz.',title:'Arkadaşla oyna',or:'veya',enter:'Arkadaşının kodunu yaz',ready:'Hazırım',unready:'Hazırlığı iptal et',isReady:'HAZIR',notReady:'bekliyor',inGame:'hâlâ oyunda…',pickHero:'Korsanın',games:'Oyunlar',hostPicks:'Oyunu odayı kuran seçer',youPick:'Oyunu seç',startIn:'Başlıyor…',classicGo:'Klasik düello başlıyor…',cancel:'İptal',roomCode:'Oda kodu',bothReady:'İkiniz de "Hazırım"a basın'},
+ ru:{oldVersion:'Разные версии игры. Обновите страницу на обоих устройствах.',reload:'Обновить',stuck:'Игра не началась. Вы снова в комнате.',title:'Игра с другом',or:'или',enter:'Введите код друга',ready:'Готов',unready:'Отменить готовность',isReady:'ГОТОВ',notReady:'ждёт',inGame:'ещё в игре…',pickHero:'Ваш пират',games:'Игры',hostPicks:'Игру выбирает создатель комнаты',youPick:'Выберите игру',startIn:'Начинаем…',classicGo:'Классическая дуэль начинается…',cancel:'Отмена',roomCode:'Код комнаты',bothReady:'Оба нажмите «Готов»'},
+ pl:{oldVersion:'Różne wersje gry. Odśwież stronę na obu urządzeniach.',reload:'Odśwież',stuck:'Gra się nie zaczęła. Powrót do pokoju.',title:'Graj ze znajomym',or:'lub',enter:'Wpisz kod znajomego',ready:'Gotowy',unready:'Anuluj gotowość',isReady:'GOTOWY',notReady:'czeka',inGame:'jeszcze w grze…',pickHero:'Twój pirat',games:'Gry',hostPicks:'Grę wybiera założyciel pokoju',youPick:'Wybierz grę',startIn:'Start…',classicGo:'Klasyczny pojedynek się zaczyna…',cancel:'Anuluj',roomCode:'Kod pokoju',bothReady:'Obaj naciśnijcie „Gotowy”'}};
 for(const k in FR)Object.assign(FR[k],FR2[k]||FR2.en);
 const RCSS=`.a2-friend .fr-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:10px}
 .a2-friend .fr-join{align-self:center;width:min(560px,92%);display:flex;flex-direction:column;align-items:stretch;gap:12px;background:#0b1d2ae6;border:3px solid #c99b52;border-radius:20px;padding:18px 22px;box-shadow:0 8px 26px #000a}
@@ -423,6 +423,7 @@ const RCSS=`.a2-friend .fr-body{flex:1;min-height:0;display:flex;flex-direction:
 .a2-friend .fr-g[disabled]:not(.sel){filter:brightness(.6) saturate(.6)}
 .a2-friend .fr-bar{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .a2-friend .fr-bar .a2-heroes{flex:1}
+.a2-friend .fr-old{color:#ffb08a;font-weight:800;max-width:22em}
 .a2-friend .fr-ready{font:900 clamp(17px,4vh,22px) system-ui;padding:12px 26px;border-radius:16px;min-width:9em}
 .a2-friend .fr-ready[aria-pressed=true]{background:linear-gradient(#8ff0a8,#3fbf6a);color:#06301a}
 .a2-friend .fr-meta{display:flex;align-items:center;gap:8px;font-size:13px;margin-left:auto}.a2-friend .fr-meta+.a2-tabs{margin-left:8px}
@@ -433,7 +434,7 @@ let rcss=null;function ensureRCss(){if(!rcss){rcss=document.createElement('style
 
 function tabsHTML(active){const X=F();return`<div class="a2-tabs"><button data-tab="train" aria-pressed="${active==='train'}">${X.train}</button><button data-tab="friend" aria-pressed="${active==='friend'}">⚔ ${X.friend}</button></div>`}
 function bindTabs(el,root){for(const b of el.querySelectorAll('[data-tab]'))b.onclick=()=>{if(b.dataset.tab==='friend')friendLobby(root);else{lobby(root,hooks)}}}
-const ROOM_GAMES=['classic','flag','treasure','race'];
+const ROOM_GAMES=['classic','flag','treasure','race'],ROOM_V=3;   // bump when the room protocol changes: phones on different versions are told to refresh
 const cards={};function lookCard(h,look){const key=h+'|'+(look?.outfit||'');if(!cards[key])cards[key]=Promise.resolve().then(()=>window.PirateHeroes.illustratedCard(h,look?.outfit?Object.assign({},arenaLoad(h),{outfit:look.outfit}):arenaLoad(h))).catch(()=>'');return cards[key]}
 const myHero=()=>{const h=store.get('pf-arena2-hero',null)||store.get('pf-hero','scarlet');return HEROES.includes(h)?h:'scarlet'};
 
@@ -452,7 +453,7 @@ function friendLobby(root){ensureCss();ensureFCss();ensureRCss();host=root;stopM
  friendLobby.render=renderRoom;
 }
 const roomView={body:null,el:null};
-function sendHi(){net?.link?.send({t:'hi',name:myName(),hero:myHero(),look:myLook(myHero()),ready:!!net?.me?.ready,inRoom:!!net?.me?.inRoom})}
+function sendHi(){net?.link?.send({t:'hi',v:ROOM_V,name:myName(),hero:myHero(),look:myLook(myHero()),ready:!!net?.me?.ready,inRoom:!!net?.me?.inRoom})}
 function newNet(o){netClose();net=Object.assign({state:'idle',me:{ready:false,inRoom:true},peer:null,mode:null,msg:''},o);return net}
 function wireLink(){const n=net;n.link.onPeer=()=>{if(net!==n)return;n.state='room';n.msg='';n.me={ready:false,inRoom:!match};if(n.role==='host'&&!n.mode)n.mode='classic';sendHi();if(n.role==='host')n.link.send({t:'sel',mode:n.mode});renderRoom()};
  n.link.onLeave=()=>{if(net!==n)return;n.peer=null;n.me.ready=false;if(match?.net){netLeft();return}if(n.role==='host'){n.state='hosting';renderRoom()}else{newNet({msg:F().left});renderRoom()}};
@@ -478,11 +479,12 @@ function renderRoom(){const body=roomView.body;if(!body?.isConnected)return;cons
    <div class="fr-games"><div class="hint">${host_?X.youPick:X.hostPicks}</div><div class="fr-grid">${ROOM_GAMES.map(g=>{const t=g==='classic'?X.classic:L.modes[g][0];return`<button class="fr-g${g===mode?' sel':''}" data-fmode="${g}" style="background-image:url(${A}card-${g}.webp)"${host_?'':' disabled'}><b>${t}</b></button>`}).join('')}</div></div>
    ${card('them',pe.hero||'sailor',pe.name||X.friendWord,pe.ready,pe.inRoom===false,pe.look)}
    <div class="fr-bar"><div class="a2-heroes">${HEROES.map(x=>`<button class="a2-hero" data-hero="${x}" aria-pressed="${x===h}" aria-label="${L.heroes[x]}"><img alt=""><span>${L.heroes[x]}</span></button>`).join('')}</div>
-    <button class="a2-btn gold fr-ready" data-fready aria-pressed="${!!me.ready}"${mode?'':' disabled'}>${me.ready?X.unready:X.ready}</button></div></div>`;
+    ${pe.v!==undefined&&pe.v!==ROOM_V?`<span class="fr-old">${X.oldVersion}</span><button class="a2-btn gold fr-ready" data-freload>${X.reload}</button>`:`<button class="a2-btn gold fr-ready" data-fready aria-pressed="${!!me.ready}"${mode?'':' disabled'}>${me.ready?X.unready:X.ready}</button>`}</div></div>`;
   for(const i of body.querySelectorAll('img[data-card]')){const [hh,o]=i.dataset.card.split('|');lookCard(hh,o?{outfit:o}:null).then(src=>{if(src)i.src=src})}
   for(const b of body.querySelectorAll('[data-hero]')){portrait(b.dataset.hero).then(src=>{if(src)b.querySelector('img').src=src});b.onclick=()=>{store.set('pf-arena2-hero',b.dataset.hero);net.me.ready=false;sendHi();renderRoom()}}
   for(const b of body.querySelectorAll('[data-fmode]'))b.onclick=()=>{if(net?.role!=='host'||net.mode===b.dataset.fmode)return;net.mode=b.dataset.fmode;net.me.ready=false;if(net.peer)net.peer.ready=false;net.link.send({t:'sel',mode:net.mode});sendHi();renderRoom()};
-  body.querySelector('[data-fready]').onclick=()=>{if(!net?.mode)return;net.me.ready=!net.me.ready;sendHi();renderRoom();maybeGo()}}
+  body.querySelector('[data-freload]')?.addEventListener('click',()=>{netClose();location.reload()});
+  if(body.querySelector('[data-fready]'))body.querySelector('[data-fready]').onclick=()=>{if(!net?.mode)return;net.me.ready=!net.me.ready;sendHi();renderRoom();maybeGo()}}
  body.querySelector('[data-fcreate]')?.addEventListener('click',roomCreate);
  body.querySelector('[data-fjoin]')?.addEventListener('click',()=>roomJoin(body.querySelector('[data-fcode]').value));
  body.querySelector('[data-fcode]')?.addEventListener('keydown',e=>{if(e.key==='Enter')roomJoin(e.target.value)});
@@ -490,13 +492,13 @@ function renderRoom(){const body=roomView.body;if(!body?.isConnected)return;cons
  for(const b of roomView.el.querySelectorAll('[data-fshare]'))b.addEventListener('click',roomShare);
 }
 /* host: start once both are in the room and ready */
-function maybeGo(){const n=net;if(!n||n.role!=='host'||n.state!=='room'||!n.mode||!n.me.ready||!n.me.inRoom||!n.peer?.ready||n.peer.inRoom===false||n.going)return;
+function maybeGo(){const n=net;if(!n||n.role!=='host'||n.state!=='room'||!n.mode||n.peer?.v!==ROOM_V||!n.me.ready||!n.me.inRoom||!n.peer?.ready||n.peer.inRoom===false||n.going)return;
  n.going=true;setTimeout(()=>{n.going=false;if(net!==n||!n.me.ready||!n.peer?.ready||n.peer.inRoom===false)return;const mode=n.mode;n.me.ready=false;n.peer.ready=false;n.me.inRoom=false;n.peer.inRoom=false;
   if(mode==='classic'){n.link.send({t:'go',mode});classicGo('host');return}
   const seed=(Date.now()%100000)+1,G=guestIndex(mode),heroes=pickTeam(myHero(),mode),gh=n.peer.hero||'sailor',k=heroes.indexOf(gh);if(k>0&&k!==G)heroes[k]=heroes[G];heroes[G]=gh;
   n.link.send({t:'go',mode,seed,heroes});startOnline(mode,{seed,heroes,role:'host'})},500)}
 function netMessage(msg){const n=net;if(!n)return;
- if(msg.t==='hi'){const was=n.peer||{};n.peer={name:String(msg.name||'').slice(0,16),hero:HEROES.includes(msg.hero)?msg.hero:'sailor',look:cleanLook(msg.look),ready:msg.ready===true,inRoom:msg.inRoom!==false};if(n.state!=='room'){n.state='room';n.msg=''}renderRoom();maybeGo()}
+ if(msg.t==='hi'){const was=n.peer||{};n.peer={v:msg.v|0,name:String(msg.name||'').slice(0,16),hero:HEROES.includes(msg.hero)?msg.hero:'sailor',look:cleanLook(msg.look),ready:msg.ready===true,inRoom:msg.inRoom!==false};if(n.state!=='room'){n.state='room';n.msg=''}renderRoom();maybeGo()}
  else if(msg.t==='sel'&&n.role==='guest'&&ROOM_GAMES.includes(msg.mode)){n.mode=msg.mode;n.me.ready=false;sendHi();renderRoom()}
  else if(msg.t==='room'){if(n.peer){n.peer.inRoom=true;n.peer.ready=false}renderRoom()}
  else if(msg.t==='full'&&n.role==='guest'){newNet({msg:F().full});renderRoom()}
@@ -505,7 +507,7 @@ function netMessage(msg){const n=net;if(!n)return;
   if(msg.mode==='classic')classicGo('guest');
   else if(FMODES.includes(msg.mode)&&Array.isArray(msg.heroes)&&msg.heroes.length===4&&msg.heroes.every(h=>HEROES.includes(h))){n.mode=msg.mode;startOnline(msg.mode,{seed:msg.seed|0||1,heroes:msg.heroes,role:'guest'})}}
  else if(msg.t==='classic'&&n.role==='guest'&&/^[A-Z2-9]{8}$/.test(msg.code||''))classicJoin(msg.code)
- else if(msg.t==='in'&&n.role==='host'&&match?.net){const k=msg.k|0;match.net.remote={left:!!(k&1),right:!!(k&2),jump:!!(k&4),down:!!(k&8),attack:!!(k&16),dash:!!(k&32)}}
+ else if(msg.t==='in'&&n.role==='host'&&match?.net){const k=msg.k|0;match.net.lastIn=performance.now();match.net.remote={left:!!(k&1),right:!!(k&2),jump:!!(k&4),down:!!(k&8),attack:!!(k&16),dash:!!(k&32)}}
  else if(msg.t==='st'&&n.role==='guest'&&match?.net)netApply(match,msg)
  else if(msg.t==='quit'&&match?.net&&match.phase!=='result')netLeft(true)
 }
@@ -520,9 +522,9 @@ function classicGo(role){document.documentElement.classList.add('pf-classic-auto
  const n=net;const tick=()=>{if(!classic||net!==n)return;const D=window.PirateFriendDuel,dlg=document.querySelector('.net-dialog');
   if(performance.now()-classic.t0>60000){classicEnded('timeout');return}
   if(!D||!dlg){return setTimeout(tick,200)}
-  if(role==='host'&&!classic.opened){classic.opened=true;D.create()}
+  if(role==='host'&&!classic.opened){classic.opened=true;window.PirateP2P?.useLink?.(n.link);D.create()}
   if(role==='host'&&!classic.sent&&D.role==='host'&&/^[A-Z2-9]{8}$/.test(D.room||'')){classic.sent=true;n.link.send({t:'classic',code:D.room})}
-  if(classic.joinCode&&!classic.joined){classic.joined=true;D.join(classic.joinCode)}
+  if(classic.joinCode&&!classic.joined){classic.joined=true;window.PirateP2P?.useLink?.(n.link);D.join(classic.joinCode)}
   const st=D.auto(classic.hero);if(st==='started'){classicCover(false);return}
   setTimeout(tick,250)};setTimeout(tick,300)}
 function classicJoin(code){if(!classic)classicGo('guest');classic.joinCode=code}
@@ -555,7 +557,8 @@ function netApply(m,x){if(x.time<=(m.net.lastTime||-1))return;const v=netView(m.
  for(const e of v.ev){s.events.push(e);if(s.events.length>60)s.events.shift()}
  const n=m.net;if(n.lastAt)n.gap=n.gap?n.gap*.8+(now-n.lastAt)*.2:now-n.lastAt;n.lastAt=now;n.lastTime=x.time;
  if(v.done&&m.phase==='play'){m.phase='end';m.endAt=now;m.sound.play('cheer',.7)}}
-function netGuestFrame(m,now){const n=m.net,a=Math.max(0,Math.min(1,(now-(n.lastAt||now))/Math.max(16,n.gap||33)));
+function netGuestFrame(m,now){const n=m.net;n.playAt??=now;if(!n.lastAt&&now-n.playAt>15000){netStuck(m);return}
+ const a=Math.max(0,Math.min(1,(now-(n.lastAt||now))/Math.max(16,n.gap||33)));
  for(const p of m.s.players)if(p._tx!=null){p.x=p._px+(p._tx-p._px)*a;p.y=p._py+(p._ty-p._py)*a}
  const i=input(m),mir=m.mode!=='race',L=mir?i.right:i.left,R=mir?i.left:i.right,k=(L?1:0)|(R?2:0)|(i.jump?4:0)|(i.down?8:0)|(i.attack?16:0)|(i.dash?32:0);
  if(k!==n.sentK||now-(n.sentAt||0)>120){n.sentK=k;n.sentAt=now;net?.link?.sendFast({t:'in',k})}}
@@ -564,7 +567,9 @@ async function startOnline(mode,o){if(!host||!net?.link)return;const role=o.role
  const heroes=role==='host'?o.heroes:(()=>{const a=[];o.heroes.forEach((h,i)=>a[viewIndex(mode,i)]=h);return a})();
  await start(mode,{hero:heroes[0],difficulty:'normal',seed:o.seed,heroes,net:{role,G,remote:{},sentT:-1,realHeroes:o.heroes}});
 }
-function netTick(m){const n=m.net;n.tick=(n.tick||0)+1;if(n.tick%2===0||m.s.done)net?.link?.[m.s.done?'send':'sendFast'](snap(m))}
+/* a friend game that never got going (the other phone did not load, or lost the connection): both back to the room */
+function netStuck(m){if(m.net.stuck)return;m.net.stuck=true;net?.link?.send({t:'quit'});flash(m,F().stuck,2.5);setTimeout(()=>{if(match===m){stopMatch();if(host)friendLobby(host)}},1800)}
+function netTick(m){const n=m.net,now=performance.now();n.playAt??=now;if(!n.lastIn&&now-n.playAt>15000&&!n.gone){netStuck(m);return}n.tick=(n.tick||0)+1;if(n.tick%2===0||m.s.done)net?.link?.[m.s.done?'send':'sendFast'](snap(m))}
 
 /* invite link: ?arena=CODE opens the Arena friends tab and joins */
 try{const q=new URLSearchParams(location.search),c=(q.get('arena')||'').toUpperCase();if(/^[A-Z2-9]{8}$/.test(c)){pendingJoin=c;q.delete('arena');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);
