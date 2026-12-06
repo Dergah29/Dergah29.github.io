@@ -144,7 +144,7 @@ function stepTreasure(s){const map=MAPS.treasure,R=RULES.treasure;
  if(!s.done&&s.time>=s.limit)finish(s,s.score[0]===s.score[1]?-1:s.score[0]>s.score[1]?0:1)}
 function stepRace(s){const map=MAPS.race;for(const p of s.players){if(p.finish!==null)continue;
   // stuck bots are carried on to the next checkpoint after 8 s without progress (never the player)
-  if(p.bot&&p.ko<=0){if(p.best===undefined||p.x>p.best+60){p.best=p.x;p.bestAt=s.time}else if(s.time-p.bestAt>8&&p.cp+1<map.cps.length){p.cp++;respawn(s,p);p.best=p.x;p.bestAt=s.time;ev(s,'assist',{who:p.i})}}while(p.cp+1<map.cps.length&&p.x>=map.cps[p.cp+1]){p.cp++;if(p.i===0)ev(s,'checkpoint',{cp:p.cp})}
+  if(p.bot&&p.ko<=0){if(p.best===undefined||p.x>p.best+60){p.best=p.x;p.bestAt=s.time}else if(s.time-p.bestAt>8&&p.cp+1<map.cps.length){p.cp++;respawn(s,p);p.best=p.x;p.bestAt=s.time;ev(s,'assist',{who:p.i})}}while(p.cp+1<map.cps.length&&p.x>=map.cps[p.cp+1]){p.cp++;if(!p.bot)ev(s,'checkpoint',{cp:p.cp,who:p.i})}
   if(p.x>=map.finish){p.finish=s.time;s.place.push(p.i);ev(s,'finishLine',{who:p.i,place:s.place.length})}}
  s.score=s.players.map(p=>p.x);
  if(!s.done&&(s.players[0].finish!==null&&s.place.length>=2||s.place.length>=3||s.time>=s.limit)){const order=s.players.slice().sort((a,b)=>(a.finish??1e9)-(b.finish??1e9)||b.x-a.x).map(p=>p.i);s.order=order;finish(s,order[0])}}
@@ -203,7 +203,8 @@ function bot(s,p){const out={};if(p.ko>0||p.finish!==null||s.practice&&p.i!==0&&
  return out}
 
 /* ---------------------------------------------------------------- step */
-function step(s,input={}){if(s.done)return s;s.time+=DT;const inputs=s.players.map(p=>p.bot?bot(s,p):input);
+/* input drives player 0; others = {index: input} for further human players (friend games: the guest), the rest are bots */
+function step(s,input={},others=null){if(s.done)return s;s.time+=DT;const inputs=s.players.map(p=>p.bot?bot(s,p):p.i===0?input:(others&&others[p.i])||{});
  s.players.forEach((p,i)=>stepPlayer(s,p,inputs[i]));
  if(s.mode==='flag')stepFlag(s);else if(s.mode==='treasure')stepTreasure(s);else stepRace(s);return s}
 function mvp(s){const sc=p=>s.mode==='flag'?p.caps*5+p.returns*2+p.kills:s.mode==='treasure'?p.coins*2+p.kills:-(p.finish??1e5)+p.x/1e4;return s.players.slice().sort((a,b)=>sc(b)-sc(a))[0].i}

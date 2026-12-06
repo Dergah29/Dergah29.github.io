@@ -151,27 +151,29 @@ function music(track){try{window.PirateMusic?.want?.('arena2',track||null)}catch
 
 /* ---------------------------------------------------------------- lobby */
 let host=null,hooks={},match=null;
-function lobby(root,h){ensureCss();hooks=h||{};host=root;stopMatch();const L=W();let hero=store.get('pf-arena2-hero',null)||store.get('pf-hero','scarlet');if(!HEROES.includes(hero))hero='scarlet';let diff=store.get('pf-arena2-diff','normal');
+function lobby(root,h){ensureCss();ensureFCss();hooks=h||{};host=root;stopMatch();if(pendingJoin)return friendLobby(root);const L=W();let hero=store.get('pf-arena2-hero',null)||store.get('pf-hero','scarlet');if(!HEROES.includes(hero))hero='scarlet';let diff=store.get('pf-arena2-diff','normal');
  root.hidden=false;root.innerHTML='';const el=document.createElement('div');el.className='a2 am-lobby a2-lobby';
- el.innerHTML=`<div class="a2-top"><button class="a2-btn" data-back>← ${L.back}</button><h1>${L.arena}</h1></div>
+ el.innerHTML=`<div class="a2-top"><button class="a2-btn" data-back>← ${L.back}</button><h1>${L.arena}</h1>${tabsHTML('train')}</div>
  <div class="a2-row"><span class="a2-label">${L.hero}</span><div class="a2-heroes">${HEROES.map(h=>`<button class="a2-hero" data-hero="${h}" aria-pressed="${h===hero}" aria-label="${L.heroes[h]}"><img alt=""><span>${L.heroes[h]}</span></button>`).join('')}</div>
  <span style="flex:1"></span><span class="a2-label">${L.diff}</span><div class="a2-seg">${['easy','normal','hard'].map(d=>`<button data-diff="${d}" aria-pressed="${d===diff}">${L[d]}</button>`).join('')}</div></div>
  <div class="a2-cards">${['flag','treasure','race','classic','naval','siege'].map(m=>{const X=EXTRA[lang()]||EXTRA.en,t=L.modes[m]||X[m],art=m==='adventure'?'adventure/levels/assets/level-01/plate-strand.webp':m==='siege'?'siege/art/sea.webp':m==='runner'?'runner/art/jungle.webp':`${A}card-${m}.webp`;return`<button class="a2-card" data-mode="${m}"${m==='naval'?' data-naval-duel="1"':''} style="background-image:url(${art})"><i>${t[2]}</i><div><b>${t[0]}</b><small>${t[1]}</small></div></button>`}).join('')}</div>
- <div class="a2-foot"><button class="a2-btn" data-classic-friend>⚔ ${L.friend}</button><button class="a2-btn" data-training>${L.training}</button></div>`;
- root.append(el);
+ <div class="a2-foot"><button class="a2-btn" data-training>${L.training}</button></div>`;
+ root.append(el);bindTabs(el,root);
  for(const b of el.querySelectorAll('[data-hero]')){portrait(b.dataset.hero).then(src=>{if(src)b.querySelector('img').src=src});b.onclick=()=>{hero=b.dataset.hero;store.set('pf-arena2-hero',hero);for(const x of el.querySelectorAll('[data-hero]'))x.setAttribute('aria-pressed',String(x===b))}}
  for(const b of el.querySelectorAll('[data-diff]'))b.onclick=()=>{diff=b.dataset.diff;store.set('pf-arena2-diff',diff);for(const x of el.querySelectorAll('[data-diff]'))x.setAttribute('aria-pressed',String(x===b))};
- el.querySelector('[data-back]').onclick=()=>hooks.close?.();
- el.querySelector('[data-classic-friend]').onclick=()=>hooks.friend?.();el.querySelector('[data-training]').onclick=()=>hooks.training?.();
+ el.querySelector('[data-back]').onclick=()=>{netClose();hooks.close?.()};
+ el.querySelector('[data-training]').onclick=()=>hooks.training?.();
  for(const b of el.querySelectorAll('[data-mode]'))b.onclick=()=>{const m=b.dataset.mode;if(m==='classic')return hooks.classic?.();if(m==='adventure')return hooks.adventure?.();if(m==='naval')return hooks.naval?.();if(m==='siege')return hooks.siege?.();if(m==='runner')return hooks.runner?.();start(m,{hero,difficulty:diff})};
  el.querySelector('[data-back]').focus()}
 
 /* ---------------------------------------------------------------- match */
 function pickTeam(hero,mode){const rest=HEROES.filter(h=>h!==hero);for(let i=rest.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]]}return[hero,rest[0],rest[1],rest[2]]}
 function stopMatch(){if(!match)return;const m=match;match=null;m.stopped=true;cancelAnimationFrame(m.raf);m.cleanup?.();try{m.sound?.close()}catch{}music(null);window.PirateCover?.release('arena2')}
-async function start(mode,opts){if(!host)return;stopMatch();ensureCss();const L=W();const heroes=pickTeam(opts.hero||'scarlet',mode);
- const s=C.create(mode,{hero:heroes[0],heroes,difficulty:opts.difficulty||'normal',seed:(Date.now()%100000)+1});
- const m=match={mode,opts,s,heroes,raf:0,arts:[],acc:0,last:0,phase:'load',count:3.6,cam:{x:s.players[0].x,y:s.players[0].y-200},shake:0,fx:[],msgs:[],inputs:{},keys:new Set(),touch:{},paused:false,stopped:false,seen:0,results:null};
+async function start(mode,opts){if(!host)return;stopMatch();ensureCss();const L=W();const heroes=opts.heroes||pickTeam(opts.hero||'scarlet',mode),N=opts.net||null;
+ const s=C.create(mode,{hero:heroes[0],heroes:N?.role==='guest'?N.realHeroes:heroes,difficulty:opts.difficulty||'normal',seed:opts.seed||(Date.now()%100000)+1});
+ if(N?.role==='host')s.players[N.G].bot=false;
+ if(N?.role==='guest'){const v=netView(mode,{...snapOf(s,1e9),ev:[]});Object.assign(s,{score:v.score,flags:v.flags,coins:v.coins});s.players=v.players}
+ const m=match={mode,opts,s,heroes,raf:0,arts:[],acc:0,last:0,phase:'load',count:3.6,cam:{x:s.players[0].x,y:s.players[0].y-200},shake:0,fx:[],msgs:[],inputs:{},keys:new Set(),touch:{},paused:false,stopped:false,seen:0,results:null,net:N};
  window.PirateCover?.hold('arena2');
  host.innerHTML='';const el=document.createElement('div');el.className='a2 a2-match';
  el.innerHTML=`<canvas class="a2-view"></canvas><div class="a2-hud"><div class="a2-score">${mode==='race'?`<span class="t" data-time></span>`:`<span class="b" data-s0>0</span><span class="t" data-time></span><span class="r" data-s1>0</span>`}</div></div><canvas class="a2-mini"></canvas>
@@ -208,7 +210,8 @@ function bindControls(m){const el=m.el,stick=el.querySelector('[data-stick]'),ri
  m.prevBack=window.__pfBack;m.back=()=>{if(match!==m)return m.prevBack?.()||false;if(m.phase==='result'){toLobby();return true}togglePause(m);return true};window.__pfBack=m.back;
  m.cleanup=()=>{window.removeEventListener('keydown',kd);window.removeEventListener('keyup',ku);window.removeEventListener('blur',blur);document.removeEventListener('visibilitychange',vis);if(window.__pfBack===m.back)window.__pfBack=m.prevBack}}
 function input(m){const t=m.touch,k=m.keys;return{left:t.left||k.has('left'),right:t.right||k.has('right'),jump:t.jump||t.stickJump||k.has('jump'),down:t.down||k.has('down'),attack:t.attack||k.has('attack'),dash:t.dash||k.has('dash')}}
-function togglePause(m,force){if(m.phase!=='play'&&m.phase!=='count')return;const L=W();if(m.paused&&!force){m.paused=false;m.el.querySelector('[data-pausebox]')?.remove();m.sound.resume();m.last=0;return}if(m.paused)return;m.paused=true;m.sound.suspend();
+function togglePause(m,force){if(m.phase!=='play'&&m.phase!=='count')return;const L=W();
+ if(m.net){if(m.el.querySelector('[data-pausebox]')){m.el.querySelector('[data-pausebox]').remove();return}const o=document.createElement('div');o.className='a2-over';o.dataset.pausebox='';o.innerHTML=`<div class="a2-panel"><h2>${L.pause}</h2><button class="a2-btn" data-r>▶ ${L.resume}</button><button class="a2-btn" data-q>${F().room}</button></div>`;o.querySelector('[data-r]').onclick=()=>o.remove();o.querySelector('[data-q]').onclick=()=>{net?.link?.send({t:'quit'});stopMatch();friendLobby(host)};m.el.append(o);return}if(m.paused&&!force){m.paused=false;m.el.querySelector('[data-pausebox]')?.remove();m.sound.resume();m.last=0;return}if(m.paused)return;m.paused=true;m.sound.suspend();
  const o=document.createElement('div');o.className='a2-over';o.dataset.pausebox='';o.innerHTML=`<div class="a2-panel"><h2>${L.pause}</h2><button class="a2-btn" data-r>▶ ${L.resume}</button><button class="a2-btn" data-q>${L.quit}</button></div>`;o.querySelector('[data-r]').onclick=()=>togglePause(m);o.querySelector('[data-q]').onclick=toLobby;m.el.append(o)}
 function toLobby(){stopMatch();if(host)lobby(host,hooks)}
 
@@ -216,7 +219,8 @@ function toLobby(){stopMatch();if(host)lobby(host,hooks)}
 function loop(m,t){if(m.stopped)return;m.raf=requestAnimationFrame(tt=>loop(m,tt));const dt=m.last?Math.min(.1,(t-m.last)/1000):0;m.last=t;m.vt=(m.vt||0)+dt;
  if(m.phase==='vs'&&t>=m.vsUntil){m.phase='count'}
  if(!m.paused){if(m.phase==='count'){const before=Math.ceil(m.count);m.count-=dt;if(Math.ceil(m.count)!==before&&m.count>0&&m.count<=3)m.sound.ev('countdown');if(m.count<=0){m.phase='play';flash(m,W().go,1);m.sound.play('horn',.8);tipFor(m)}}
-  else if(m.phase==='play'){m.acc+=dt;let n=0;while(m.acc>=C.DT&&n++<8){C.step(m.s,input(m));m.acc-=C.DT}if(n>=8)m.acc=0;react(m);if(m.s.done){m.phase='end';m.endAt=t;m.sound.play('cheer',.7)}}
+  else if(m.phase==='play'&&m.net?.role==='guest'){netGuestFrame(m,t);react(m)}
+  else if(m.phase==='play'){m.acc+=dt;let n=0;while(m.acc>=C.DT&&n++<8){C.step(m.s,input(m),m.net?{[m.net.G]:m.net.gone?{}:m.net.remote}:null);if(m.net)netTick(m);m.acc-=C.DT}if(n>=8)m.acc=0;react(m);if(m.s.done){m.phase='end';m.endAt=t;m.sound.play('cheer',.7)}}
   else if(m.phase==='end'&&t-m.endAt>1400){m.phase='result';showResult(m)}}
  draw(m,dt);hud(m)}
 function flash(m,text,secs=1.6){const e=m.el.querySelector('[data-msg]');e.textContent=text;e.style.opacity=1;clearTimeout(m.msgT);m.msgT=setTimeout(()=>{e.style.opacity=0},secs*1000)}
@@ -241,7 +245,7 @@ function react(m){const L=W(),s=m.s,ev=s.events;const fresh=ev.filter(e=>e.t>m.s
    case 'flagReturn':if(e.team===0)flash(m,L.flagBack,1.2);break;
    case 'capture':m.sound.play('capture',1);flash(m,e.team===0?L.captured:L.lost,2);burst(m,s.players[e.by].x,s.players[e.by].y-80,e.team?'#ff6a5c':'#5cb8ff',30);break;
    case 'holdStart':flash(m,e.team===0?L.holdUs:L.holdThem,1.8);break;
-   case 'checkpoint':flash(m,L.cp,1.1);m.sound.play('flag',.5);break;
+   case 'checkpoint':if(e.who!==undefined&&e.who!==0)break;flash(m,L.cp,1.1);m.sound.play('flag',.5);break;
    case 'finishLine':if(e.who===0){flash(m,L.place(e.place),2);m.sound.play('cheer',.8)}break}}
  if(s.time%0.25<C.DT)tipFor(m)}
 
@@ -315,7 +319,7 @@ function drawHero(ctx,m,p,time){const a=m.arts[p.i];const s=m.s,color=s.mode==='
  else{ctx.fillStyle=color;ctx.fillRect(p.x-22,p.y-110,44,110)}
  ctx.globalAlpha=1;
  // name tag + health
- const L=W(),label=p.i===0?L.you:(s.mode!=='race'&&p.team===0?L.ally:L.heroes[p.hero]);ctx.font=p.i===0?'800 22px system-ui':'700 17px system-ui';if(s.mode==='race'&&p.i!==0&&Math.abs(p.x-s.players[0].x)<120)ctx.globalAlpha=.55;ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#000b';ctx.strokeText(label,p.x,p.y-178);ctx.fillStyle=p.i===0?'#ffe08f':color;ctx.fillText(label,p.x,p.y-178);
+ const L=W(),label=p.i===0?L.you:m.net&&p.i===m.net.G?((net?.peer?.name||F().friendWord)+' ⚔'):(s.mode!=='race'&&p.team===0?L.ally:L.heroes[p.hero]);ctx.font=p.i===0?'800 22px system-ui':'700 17px system-ui';if(s.mode==='race'&&p.i!==0&&Math.abs(p.x-s.players[0].x)<120)ctx.globalAlpha=.55;ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#000b';ctx.strokeText(label,p.x,p.y-178);ctx.fillStyle=p.i===0?'#ffe08f':color;ctx.fillText(label,p.x,p.y-178);
  ctx.globalAlpha=1;if(s.mode!=='race'&&p.ko<=0)for(let h=0;h<4;h++){ctx.fillStyle=h<p.hp?color:'#0008';ctx.fillRect(p.x-38+h*20,p.y-170,17,7)}
  if(p.coins>0){const ci=img('coin');if(ready(ci))ctx.drawImage(ci,p.x-34,p.y-226,28,30);ctx.fillStyle='#ffe08f';ctx.textAlign='left';ctx.font='900 26px Georgia';ctx.strokeText(p.coins,p.x-2,p.y-202);ctx.fillText(p.coins,p.x-2,p.y-202)}
  ctx.textAlign='left'}
@@ -344,8 +348,136 @@ async function showResult(m){const L=W(),s=m.s;const me=s.players[0];let outcome
   ${gold>0?`<div class="gold">${L.gold(gold)}</div>`:gold<0?`<small>${L.capped}</small>`:''}
   <div><button class="a2-btn" data-again>↻ ${L.again}</button><button class="a2-btn" data-lobby>${L.toArena}</button></div>`;
  m.el.append(r);portrait(mv.hero).then(src=>{const i=r.querySelector('img[data-h]');if(src&&i)i.src=src});
- r.querySelector('[data-again]').onclick=()=>start(m.mode,m.opts);r.querySelector('[data-lobby]').onclick=toLobby;r.querySelector('[data-again]').focus();
+ r.querySelector('[data-again]').onclick=()=>start(m.mode,m.opts);r.querySelector('[data-lobby]').onclick=toLobby;
+ if(m.net){const a=r.querySelector('[data-again]'),b=r.querySelector('[data-lobby]');b.textContent=F().room;b.onclick=()=>{stopMatch();friendLobby(host)};a.hidden=true}r.querySelector('[data-again]').focus();
  m.sound.play(outcome==='win'?'cheer':'hit',outcome==='win'?.9:.3);try{window.PirateAchievements?.note?.('arena',outcome)}catch{}}
 
-window.PirateArena2={lobby,start,stop:stopMatch,toLobby,payWin,REWARD,REWARDS_PER_DAY,get state(){const m=match;return m?{mode:m.mode,phase:m.phase,paused:m.paused,time:m.s.time,score:m.s.score.slice(),done:m.s.done,winner:m.s.winner,players:m.s.players.map(p=>({x:p.x,y:p.y,team:p.team,hero:p.hero,ko:p.ko,coins:p.coins,carry:p.carry}))}:null},get sim(){return match?.s||null}};
+/* ================================================================ friend games (P2P)
+   The Arena has two tabs: Training (bots) and Friends. With a friend, Flag / Treasure / Race run phone-to-phone:
+   the host's phone runs the simulation (core.js) with the guest as a second human player and streams it ~30 times a
+   second; the guest sends its controls and draws what it receives. The guest sees a mirrored world (it plays on the
+   left, blue team, as player 0) so the whole renderer and HUD work unchanged. Classic duel keeps its own room flow. */
+const FR={
+ az:{train:'Məşq',friend:'Dostla',create:'Otaq yarat',join:'Qoşul',code:'Dostunun kodu',share:'Dostuna göndər',waiting:'Dostun gözlənilir…',searching:'Otaq axtarılır…',connected:'Dostun qoşuldu',pick:'Oyunu seç',hostPicks:'Dostun oyunu seçir…',leave:'Otaqdan çıx',classic:'Klassik duel',classicSub:'1-ə-1 döyüş, ayrıca kodla',missing:'Otaq tapılmadı. Kodu yoxla.',full:'Otaq doludur.',unavailable:'Bağlantı alınmadı. İnterneti yoxla.',left:'Dostun ayrıldı.',room:'Otağa qayıt',bots:'Qalan oyunçular botdur. Dostun rəqib komandadadır.',raceBots:'Yarışda dostun və 2 bot var.',invite:'Pirate Strike Arena-da mənə qoşul! Kod: ',hint:'Otaq yarat, kodu dostuna göndər, o da qoşulsun.',you:'Sən',friendWord:'Dost',again:'Yenə'},
+ en:{train:'Training',friend:'With friends',create:'Create room',join:'Join',code:"Friend's code",share:'Send to a friend',waiting:'Waiting for your friend…',searching:'Looking for the room…',connected:'Friend joined',pick:'Pick a game',hostPicks:'Your friend is picking a game…',leave:'Leave room',classic:'Classic duel',classicSub:'1 vs 1, separate code',missing:'Room not found. Check the code.',full:'The room is full.',unavailable:'Could not connect. Check the internet.',left:'Your friend left.',room:'Back to room',bots:'Other players are bots. Your friend is on the other team.',raceBots:'Race: you, your friend and 2 bots.',invite:'Join me in the Pirate Strike Arena! Code: ',hint:'Create a room, send the code, your friend joins.',you:'You',friendWord:'Friend',again:'Again'},
+ tr:{train:'Antrenman',friend:'Arkadaşla',create:'Oda kur',join:'Katıl',code:'Arkadaşının kodu',share:'Arkadaşına gönder',waiting:'Arkadaşın bekleniyor…',searching:'Oda aranıyor…',connected:'Arkadaşın katıldı',pick:'Oyunu seç',hostPicks:'Arkadaşın oyunu seçiyor…',leave:'Odadan çık',classic:'Klasik düello',classicSub:'1e 1, ayrı kodla',missing:'Oda bulunamadı. Kodu kontrol et.',full:'Oda dolu.',unavailable:'Bağlanılamadı. İnterneti kontrol et.',left:'Arkadaşın ayrıldı.',room:'Odaya dön',bots:'Diğer oyuncular bot. Arkadaşın rakip takımda.',raceBots:'Yarış: sen, arkadaşın ve 2 bot.',invite:'Pirate Strike Arena’da bana katıl! Kod: ',hint:'Oda kur, kodu gönder, arkadaşın katılsın.',you:'Sen',friendWord:'Arkadaş',again:'Tekrar'},
+ ru:{train:'Тренировка',friend:'С другом',create:'Создать комнату',join:'Войти',code:'Код друга',share:'Отправить другу',waiting:'Ждём друга…',searching:'Ищем комнату…',connected:'Друг подключился',pick:'Выберите игру',hostPicks:'Друг выбирает игру…',leave:'Выйти',classic:'Классическая дуэль',classicSub:'1 на 1, отдельный код',missing:'Комната не найдена. Проверьте код.',full:'Комната заполнена.',unavailable:'Нет соединения. Проверьте интернет.',left:'Друг вышел.',room:'В комнату',bots:'Остальные — боты. Друг в команде соперников.',raceBots:'Гонка: вы, друг и 2 бота.',invite:'Заходи ко мне на Арену Pirate Strike! Код: ',hint:'Создайте комнату и отправьте код другу.',you:'Вы',friendWord:'Друг',again:'Ещё'},
+ pl:{train:'Trening',friend:'Ze znajomym',create:'Utwórz pokój',join:'Dołącz',code:'Kod znajomego',share:'Wyślij znajomemu',waiting:'Czekamy na znajomego…',searching:'Szukam pokoju…',connected:'Znajomy dołączył',pick:'Wybierz grę',hostPicks:'Znajomy wybiera grę…',leave:'Wyjdź z pokoju',classic:'Klasyczny pojedynek',classicSub:'1 na 1, osobny kod',missing:'Nie znaleziono pokoju. Sprawdź kod.',full:'Pokój jest pełny.',unavailable:'Brak połączenia. Sprawdź internet.',left:'Znajomy wyszedł.',room:'Wróć do pokoju',bots:'Pozostali gracze to boty. Znajomy jest w drużynie przeciwnej.',raceBots:'Wyścig: ty, znajomy i 2 boty.',invite:'Dołącz do mnie na Arenie Pirate Strike! Kod: ',hint:'Utwórz pokój, wyślij kod znajomemu.',you:'Ty',friendWord:'Znajomy',again:'Jeszcze raz'}};
+const F=()=>FR[lang()]||FR.en;
+const FCSS=`.a2-tabs{display:flex;border:2px solid #c99b52;border-radius:14px;overflow:hidden;margin-left:auto}
+.a2-tabs button{background:#132a37;border:0;padding:8px 18px;font-weight:800;font-size:15px}
+.a2-tabs button[aria-pressed=true]{background:linear-gradient(#ffd77a,#d49a3c);color:#2a1606}
+.a2-room{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#0b1d2acc;border:2px solid #c99b52;border-radius:14px;padding:8px 12px;margin:6px 0}
+.a2-room .code{font:900 26px system-ui;letter-spacing:4px;color:#ffe08f}
+.a2-room input{width:9.5em;font:800 18px system-ui;letter-spacing:3px;text-transform:uppercase;padding:7px 9px;border-radius:10px;border:2px solid #c99b52;background:#06121a;color:#fff}
+.a2-room .msg{opacity:.9;font-size:14px}
+.a2-room .ok{color:#8ff0a8;font-weight:800}
+.a2-btn.gold{background:linear-gradient(#ffd77a,#d49a3c);color:#2a1606}
+.a2-card[disabled]{filter:grayscale(.75) brightness(.7)}
+.a2-card.sel{outline:4px solid #ffe08f}`;
+let fcss=null;function ensureFCss(){if(!fcss){fcss=document.createElement('style');fcss.textContent=scoped(FCSS)}if(!fcss.isConnected)document.head.append(fcss)}
+let net=null;          // {link, role, code, state:'idle'|'hosting'|'joining'|'room', peer:{name,hero}, msg}
+let pendingJoin=null;  // invite link code (?arena=CODE)
+const FMODES=['flag','treasure','race'];
+const guestIndex=mode=>mode==='race'?1:2;
+/* real index → guest view index (team modes: the two teams swap sides) */
+const viewIndex=(mode,i)=>mode==='race'?(i===0?1:i===1?0:i):(i+2)%4;
+const myName=()=>{try{return (localStorage.getItem('pf-player-name')||'').slice(0,16)}catch{return ''}};
+function netClose(){if(!net)return;try{net.link?.send({t:'bye'})}catch{}const l=net.link;net=null;setTimeout(()=>l?.close(),120)}
+
+function tabsHTML(active){const X=F();return`<div class="a2-tabs"><button data-tab="train" aria-pressed="${active==='train'}">${X.train}</button><button data-tab="friend" aria-pressed="${active==='friend'}">⚔ ${X.friend}</button></div>`}
+function bindTabs(el,root){for(const b of el.querySelectorAll('[data-tab]'))b.onclick=()=>{if(b.dataset.tab==='friend')friendLobby(root);else{lobby(root,hooks)}}}
+
+function friendLobby(root){ensureCss();ensureFCss();host=root;stopMatch();const L=W(),X=F();let hero=store.get('pf-arena2-hero',null)||store.get('pf-hero','scarlet');if(!HEROES.includes(hero))hero='scarlet';
+ root.hidden=false;root.innerHTML='';const el=document.createElement('div');el.className='a2 am-lobby a2-lobby a2-friend';
+ const cards=[['classic',`${A}card-classic.webp`,X.classic,X.classicSub,'⚔'],...FMODES.map(m=>[m,`${A}card-${m}.webp`,L.modes[m][0],L.modes[m][1],L.modes[m][2]])];
+ el.innerHTML=`<div class="a2-top"><button class="a2-btn" data-back>← ${L.back}</button><h1>${L.arena}</h1>${tabsHTML('friend')}</div>
+ <div class="a2-row"><span class="a2-label">${L.hero}</span><div class="a2-heroes">${HEROES.map(h=>`<button class="a2-hero" data-hero="${h}" aria-pressed="${h===hero}" aria-label="${L.heroes[h]}"><img alt=""><span>${L.heroes[h]}</span></button>`).join('')}</div></div>
+ <div class="a2-room" data-room></div>
+ <div class="a2-cards">${cards.map(([m,art,t,sub,ic])=>`<button class="a2-card" ${m==='classic'?'data-classic-friend':`data-fmode="${m}"`} style="background-image:url(${art})"><i>${ic}</i><div><b>${t}</b><small>${sub}</small></div></button>`).join('')}</div>`;
+ root.append(el);bindTabs(el,root);
+ el.querySelector('[data-back]').onclick=()=>{netClose();hooks.close?.()};
+ el.querySelector('[data-classic-friend]').onclick=()=>{netClose();hooks.friend?.()};
+ const sendHi=()=>net?.link?.send({t:'hi',name:myName(),hero});
+ for(const b of el.querySelectorAll('[data-hero]')){portrait(b.dataset.hero).then(src=>{if(src)b.querySelector('img').src=src});b.onclick=()=>{hero=b.dataset.hero;store.set('pf-arena2-hero',hero);for(const x of el.querySelectorAll('[data-hero]'))x.setAttribute('aria-pressed',String(x===b));sendHi()}}
+ for(const b of el.querySelectorAll('[data-fmode]'))b.onclick=()=>{if(net?.role!=='host'||net.state!=='room')return;const mode=b.dataset.fmode,seed=(Date.now()%100000)+1;
+  const G=guestIndex(mode),heroes=pickTeam(hero,mode),gh=net.peer?.hero||'sailor',k=heroes.indexOf(gh);if(k>0&&k!==G)heroes[k]=heroes[G];heroes[G]=gh;
+  net.link.send({t:'go',mode,seed,heroes});startOnline(mode,{seed,heroes,role:'host'})};
+ const room=el.querySelector('[data-room]');
+ const render=()=>{if(!room.isConnected)return;const st=net?.state||'idle',msg=net?.msg?`<span class="msg">${net.msg}</span>`:'';
+  for(const b of el.querySelectorAll('[data-fmode]')){b.toggleAttribute('disabled',!(st==='room'&&net.role==='host'));b.classList.toggle('sel',!!net?.mode&&net.mode===b.dataset.fmode)}
+  if(st==='idle')room.innerHTML=`<button class="a2-btn gold" data-fcreate>${X.create}</button><span class="msg">${X.hint}</span><span style="flex:1"></span><input data-fcode maxlength="8" placeholder="${X.code}" autocomplete="off" spellcheck="false"><button class="a2-btn" data-fjoin>${X.join}</button>${msg}`;
+  else if(st==='hosting')room.innerHTML=`<span class="code">${net.code||'· · · ·'}</span><button class="a2-btn gold" data-fshare${net.code?'':' disabled'}>${X.share}</button><span class="msg">${X.waiting}</span><span style="flex:1"></span><button class="a2-btn" data-fleave>${X.leave}</button>`;
+  else if(st==='joining')room.innerHTML=`<span class="msg">${X.searching}</span><span style="flex:1"></span><button class="a2-btn" data-fleave>${X.leave}</button>`;
+  else room.innerHTML=`<span class="ok">✓ ${X.connected}: ${(net.peer?.name||X.friendWord).replace(/[<>&]/g,'')} · ${L.heroes[net.peer?.hero]||''}</span><span class="msg">${net.role==='host'?X.pick:X.hostPicks}</span><span style="flex:1"></span>${net.role==='host'?`<button class="a2-btn" data-fshare>${X.share}</button>`:''}<button class="a2-btn" data-fleave>${X.leave}</button>`;
+  room.querySelector('[data-fcreate]')?.addEventListener('click',create);room.querySelector('[data-fjoin]')?.addEventListener('click',()=>join(room.querySelector('[data-fcode]').value));
+  room.querySelector('[data-fcode]')?.addEventListener('keydown',e=>{if(e.key==='Enter')join(e.target.value)});
+  room.querySelector('[data-fleave]')?.addEventListener('click',()=>{netClose();render()});room.querySelector('[data-fshare]')?.addEventListener('click',share)};
+ const wire=()=>{const n=net;n.link.onPeer=()=>{if(net!==n)return;n.state='room';n.msg='';sendHi();render()};
+  n.link.onLeave=()=>{if(net!==n)return;n.peer=null;if(match?.net){netLeft();return}if(n.role==='host'){n.state='hosting';render()}else{netClose();net={state:'idle',msg:F().left};render()}};
+  n.link.onMessage=msg=>{if(net!==n)return;netMessage(msg,render)}};
+ const create=async()=>{netClose();net={state:'hosting',role:'host',link:window.PirateP2P.link()};const n=net;render();wire();
+  try{n.code=await n.link.host();if(net!==n)return;render()}catch(e){if(net!==n)return;net={state:'idle',msg:X.unavailable};render()}};
+ const join=async code=>{code=String(code||'').trim().toUpperCase();if(!/^[A-Z2-9]{8}$/.test(code)){if(net)net.msg=X.missing;else net={state:'idle',msg:X.missing};render();return}
+  netClose();net={state:'joining',role:'guest',code,link:window.PirateP2P.link()};const n=net;render();wire();
+  try{await n.link.join(code);}catch(e){if(net!==n)return;net={state:'idle',msg:e.message==='p2pUnavailable'?X.unavailable:X.missing};render()}};
+ const share=async()=>{const base=location.protocol==='https:'&&location.hostname.endsWith('github.io')?location.origin+location.pathname:'https://dergah29.github.io/';const text=X.invite+net.code+'\n'+base+'?arena='+net.code;
+  try{if(navigator.share){await navigator.share({title:'Pirate Strike',text});return}}catch(e){if(e?.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text)}catch{}try{window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank')}catch{}};
+ if(!window.PirateP2P){net={state:'idle',msg:X.unavailable}}
+ else if(net?.link){wire();if(net.state==='room')sendHi()}
+ render();
+ if(pendingJoin&&window.PirateP2P){const c=pendingJoin;pendingJoin=null;join(c)}
+ friendLobby.render=render;
+}
+function netMessage(msg,render){const n=net;if(!n)return;
+ if(msg.t==='hi'){n.peer={name:String(msg.name||'').slice(0,16),hero:HEROES.includes(msg.hero)?msg.hero:'sailor'};if(n.state!=='room'){n.state='room';n.msg=''}render?.();friendLobby.render?.()}
+ else if(msg.t==='full'&&n.role==='guest'){netClose();net={state:'idle',msg:F().full};friendLobby.render?.()}
+ else if(msg.t==='bye'){n.link.onLeave?.()}
+ else if(msg.t==='go'&&n.role==='guest'&&FMODES.includes(msg.mode)&&Array.isArray(msg.heroes)&&msg.heroes.length===4&&msg.heroes.every(h=>HEROES.includes(h))){n.mode=msg.mode;startOnline(msg.mode,{seed:msg.seed|0||1,heroes:msg.heroes,role:'guest'})}
+ else if(msg.t==='in'&&n.role==='host'&&match?.net){const k=msg.k|0;match.net.remote={left:!!(k&1),right:!!(k&2),jump:!!(k&4),down:!!(k&8),attack:!!(k&16),dash:!!(k&32)}}
+ else if(msg.t==='st'&&n.role==='guest'&&match?.net)netApply(match,msg)
+ else if(msg.t==='quit'&&match?.net&&match.phase!=='result')netLeft(true)
+}
+function netLeft(keepRoom){const m=match;if(!m)return;flash(m,F().left,2.5);m.net.gone=true;setTimeout(()=>{if(match===m){stopMatch();if(!keepRoom){if(net?.role==='guest'){netClose();net={state:'idle',msg:F().left}}else if(net){net.state=net.code?'hosting':'idle'}}if(host)friendLobby(host)}},2200)}
+
+/* ---- host → guest snapshot (real indices) */
+const r1=v=>typeof v==='number'?Math.round(v*10)/10:v;
+function snap(m){const n=m.net,x=snapOf(m.s,n.sentT);n.sentT=m.s.time;return x}
+function snapOf(s,since){const ev=s.events.filter(e=>e.t>since);
+ const P=s.players.map(p=>{const o={};for(const k in p)if(k!=='ai')o[k]=r1(p[k]);return o});
+ return{t:'st',time:s.time,done:s.done,winner:s.winner,score:s.score.map(r1),hold:s.hold,flags:s.flags&&s.flags.map(f=>({...f,x:r1(f.x),y:r1(f.y)})),
+  coins:s.coins&&s.coins.map(c=>({id:c.id,x:r1(c.x),y:r1(c.y),vx:r1(c.vx),vy:r1(c.vy),born:c.born,rest:c.rest})),place:s.place,order:s.order,players:P,ev}}
+/* ---- guest: real state → mirrored view (guest = player 0, team 0, on the left) */
+function netView(mode,x){const team=mode!=='race',Wd=C.MAPS[mode].w,V=i=>i==null||i<0?i:viewIndex(mode,i),X=v=>team?Wd-v:v,T=t=>team&&(t===0||t===1)?1-t:t;
+ const players=[];for(const p of x.players){const q={...p,i:V(p.i)};if(team){q.team=1-p.team;q.x=X(p.x);q.vx=-p.vx;q.dir=-p.dir;if(p.carry!=null)q.carry=1-p.carry}players[q.i]=q}
+ const flags=x.flags&&(team?[x.flags[1],x.flags[0]]:x.flags).map(f=>({...f,team:T(f.team),x:X(f.x),carrier:f.carrier==null?null:V(f.carrier)}));
+ const coins=x.coins&&x.coins.map(c=>({...c,x:X(c.x),vx:team?-c.vx:c.vx}));
+ const score=team?[x.score[1],x.score[0]]:(()=>{const a=[];x.score.forEach((v,i)=>a[V(i)]=v);return a})();
+ const winner=x.winner==null||x.winner===-1?x.winner:team?1-x.winner:V(x.winner);
+ const ev=x.ev.map(e=>{const o={...e};if('who'in e)o.who=V(e.who);if('by'in e)o.by=V(e.by);if('team'in e)o.team=T(e.team);if('x'in e)o.x=X(e.x);if('winner'in e)o.winner=team?(e.winner===-1?-1:1-e.winner):V(e.winner);return o});
+ return{time:x.time,done:x.done,winner,score,hold:x.hold?{...x.hold,team:T(x.hold.team)}:null,flags,coins,place:(x.place||[]).map(V),order:x.order&&x.order.map(V),players,ev}}
+function netApply(m,x){if(x.time<=(m.net.lastTime||-1))return;const v=netView(m.mode,x),s=m.s,now=performance.now();
+ const prev={};for(const p of s.players)prev[p.i]=[p.x,p.y];
+ Object.assign(s,{time:v.time,done:v.done,winner:v.winner,score:v.score,hold:v.hold,flags:v.flags,coins:v.coins,place:v.place,order:v.order});
+ s.players=v.players.map(p=>{const a=prev[p.i]||[p.x,p.y];p._px=a[0];p._py=a[1];p._tx=p.x;p._ty=p.y;return p});
+ for(const e of v.ev){s.events.push(e);if(s.events.length>60)s.events.shift()}
+ const n=m.net;if(n.lastAt)n.gap=n.gap?n.gap*.8+(now-n.lastAt)*.2:now-n.lastAt;n.lastAt=now;n.lastTime=x.time;
+ if(v.done&&m.phase==='play'){m.phase='end';m.endAt=now;m.sound.play('cheer',.7)}}
+function netGuestFrame(m,now){const n=m.net,a=Math.max(0,Math.min(1,(now-(n.lastAt||now))/Math.max(16,n.gap||33)));
+ for(const p of m.s.players)if(p._tx!=null){p.x=p._px+(p._tx-p._px)*a;p.y=p._py+(p._ty-p._py)*a}
+ const i=input(m),mir=m.mode!=='race',L=mir?i.right:i.left,R=mir?i.left:i.right,k=(L?1:0)|(R?2:0)|(i.jump?4:0)|(i.down?8:0)|(i.attack?16:0)|(i.dash?32:0);
+ if(k!==n.sentK||now-(n.sentAt||0)>120){n.sentK=k;n.sentAt=now;net?.link?.send({t:'in',k})}}
+
+async function startOnline(mode,o){if(!host||!net?.link)return;const role=o.role,G=guestIndex(mode);
+ const heroes=role==='host'?o.heroes:(()=>{const a=[];o.heroes.forEach((h,i)=>a[viewIndex(mode,i)]=h);return a})();
+ await start(mode,{hero:heroes[0],difficulty:'normal',seed:o.seed,heroes,net:{role,G,remote:{},sentT:-1,realHeroes:o.heroes}});
+}
+function netTick(m){const n=m.net;n.tick=(n.tick||0)+1;if(n.tick%2===0||m.s.done)net?.link?.send(snap(m))}
+
+/* invite link: ?arena=CODE opens the Arena friends tab and joins */
+try{const q=new URLSearchParams(location.search),c=(q.get('arena')||'').toUpperCase();if(/^[A-Z2-9]{8}$/.test(c)){pendingJoin=c;q.delete('arena');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);
+ const t0=performance.now(),go=()=>{const H=window.PirateHarbor;if(document.getElementById('studio-boot')||document.getElementById('pf-name-early')||!window.PirateMenuV2?.state?.ready||(H&&!H.state?.ready&&performance.now()-t0<25000))return setTimeout(go,400);window.PirateMenuV2.openArena?.()};setTimeout(go,800)}}catch{}
+
+window.PirateArena2={friendLobby,lobby,start,stop:stopMatch,toLobby,payWin,REWARD,REWARDS_PER_DAY,get state(){const m=match;return m?{mode:m.mode,phase:m.phase,paused:m.paused,time:m.s.time,score:m.s.score.slice(),done:m.s.done,winner:m.s.winner,players:m.s.players.map(p=>({x:p.x,y:p.y,team:p.team,hero:p.hero,ko:p.ko,coins:p.coins,carry:p.carry}))}:null},get sim(){return match?.s||null}};
 })();
