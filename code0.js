@@ -141,17 +141,17 @@ gdjs.MainMenuCode.GDBackButtonObjects5= [];
 gdjs.MainMenuCode.GDBackButtonObjects6= [];
 
 
-gdjs.MainMenuCode.userFunc0x4149af8 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x3c22e58 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
 const game=runtimeScene.getGame();
 if(!game.__ui){
 const catalog={
-az:{tag:'SƏNİN ARENAN',title:'Pirate Strike',subtitle:'Döyüşə hazır ol',bot:'Botla oyna',friend:'Dostla oyna',language:'Dil',settings:'Ayarlar',credits:'Müəlliflər',back:'Geri',resume:'Davam et',menu:'Əsas menyu',pause:'Fasilə',attack:'VUR',jump:'TULLAN',block:'QALXAN',sword:'QILINC',dash:'YAYIN',help:'İdarə',rotate:'Telefonu üfüqi çevir',rotateHint:'Oynamaq üçün üfüqi ekran lazımdır',you:'Sən',opponent:'Rəqib',lives:'həyat',damage:'Zərər',ready:'Hazırlaş…',finished:'Döyüş bitdi',win:'Qalib gəldin!',lose:'Bu dəfə rəqib qalib gəldi',again:'Yenidən oyna',practice:'Botla məşq',duel:'Dostla döyüş',hint:'Hərəkət edərkən də tullanıb vura bilərsən.',helpText:'◀ ▶ ilə hərəkət et. ▲ ▼ hücumun istiqamətini seçir. VUR — yaxın zərbə; TULLAN — tək və ikiqat tullanma; QALXAN — müdafiə; QILINC — uzaq hücum; YAYIN — sürətli yayınma. Platformadan enmək üçün ▼ düyməsinə iki dəfə toxun.',online:'Dostla oyna',onlineHint:'Otaq yarat və kodu dostuna göndər. Dostun eyni tətbiqdən qoşulsun.',create:'Otaq yarat',join:'Otağa qoşul',code:'Otaq kodu',codeHint:'8 simvolluq kod',start:'Döyüşü başlat',leave:'Otaqdan çıx',close:'Geri',server:'Bağlantı ayarları',serverLabel:'Server ünvanı',serverHint:'Normal oyunda bunu dəyişməyə ehtiyac yoxdur.',roomCode:'Otaq kodu:',waiting:'Dostunu gözləyir…',connected:'Qoşuldu',connecting:'Qoşulur…',offline:'Bağlantı yoxdur',joinWait:'Qoşuldun. Dostun döyüşü başlatsın.',hostReady:'Dostun qoşuldu. Döyüşü başlada bilərsən.',invalidCode:'8 simvolluq otaq kodunu yaz.',invalidServer:'Server ünvanı düzgün deyil.',unavailable:'Onlayn xidmətə qoşulmaq olmadı. Server hələ aktiv olmaya bilər; bir az sonra yenidən yoxla.',disconnected:'Bağlantı kəsildi. Yenidən qoşul.',peerLeft:'Dostunun bağlantısı kəsildi.',endedWait:'Döyüş bitdi. Yeni döyüş başlada bilərsiniz.',left:'Otaqdan çıxdın.',pausedRemote:'Dostun fasilə verib',copy:'Kodu kopyala',copied:'Kod kopyalandı',char:'Döyüşçün',blue:'Mavi',red:'Qırmızı',difficulty:'Çətinlik',easy:'Asan',normal:'Normal',hard:'Çətin',sound:'Səs',on:'Açıq',off:'Bağlı'},
-en:{tag:'YOUR ARENA',title:'Pirate Strike',subtitle:'Get ready to fight',bot:'Play vs bot',friend:'Play with a friend',language:'Language',settings:'Settings',credits:'Credits',back:'Back',resume:'Resume',menu:'Main menu',pause:'Paused',attack:'ATTACK',jump:'JUMP',block:'BLOCK',sword:'SWORD',dash:'DASH',help:'Controls',rotate:'Turn your phone sideways',rotateHint:'Use landscape to play',you:'You',opponent:'Opponent',lives:'lives',damage:'Damage',ready:'Get ready…',finished:'Match finished',win:'You won!',lose:'Your opponent won this round',again:'Play again',practice:'Practice vs bot',duel:'Friend duel',hint:'You can jump and attack while moving.',helpText:'◀ ▶ move. ▲ ▼ aim your attack. ATTACK — close combat; JUMP — single and double jump; BLOCK — defend; SWORD — ranged attack; DASH — evade quickly. Tap ▼ twice to drop through a platform.',online:'Play with a friend',onlineHint:'Create a room and send your friend the code. Join from the same app.',create:'Create room',join:'Join room',code:'Room code',codeHint:'8-character code',start:'Start fight',leave:'Leave room',close:'Back',server:'Connection settings',serverLabel:'Server address',serverHint:'You normally do not need to change this.',roomCode:'Room code:',waiting:'Waiting for your friend…',connected:'Connected',connecting:'Connecting…',offline:'Not connected',joinWait:'Connected. Let your friend start the fight.',hostReady:'Your friend joined. You can start the fight.',invalidCode:'Enter the 8-character room code.',invalidServer:'The server address is invalid.',unavailable:'Cannot reach the online service. The server may not be active yet; please try again later.',disconnected:'Connection lost. Please reconnect.',peerLeft:'Your friend disconnected.',endedWait:'Match finished. You can start another fight.',left:'You left the room.',pausedRemote:'Your friend paused',copy:'Copy code',copied:'Code copied',char:'Your fighter',blue:'Blue',red:'Red',difficulty:'Difficulty',easy:'Easy',normal:'Normal',hard:'Hard',sound:'Sound',on:'On',off:'Off'},
-tr:{tag:'SENİN ARENAN',title:'Pirate Strike',subtitle:'Dövüşe hazır ol',bot:'Bota karşı oyna',friend:'Arkadaşınla oyna',language:'Dil',settings:'Ayarlar',credits:'Emeği geçenler',back:'Geri',resume:'Devam et',menu:'Ana menü',pause:'Duraklatıldı',attack:'VUR',jump:'ZIPLA',block:'KORUN',sword:'KILIÇ',dash:'SIYRIL',help:'Kontroller',rotate:'Telefonu yatay çevir',rotateHint:'Oynamak için yatay ekranı kullan',you:'Sen',opponent:'Rakip',lives:'can',damage:'Hasar',ready:'Hazırlan…',finished:'Dövüş bitti',win:'Kazandın!',lose:'Bu turu rakibin kazandı',again:'Tekrar oyna',practice:'Botla antrenman',duel:'Arkadaşla düello',hint:'Hareket ederken zıplayıp vurabilirsin.',helpText:'◀ ▶ hareket. ▲ ▼ saldırı yönü. VUR — yakın saldırı; ZIPLA — tek ve çift zıplama; KORUN — savunma; KILIÇ — uzak saldırı; SIYRIL — hızlı kaçış. Platformdan inmek için ▼ düğmesine iki kez dokun.',online:'Arkadaşınla oyna',onlineHint:'Oda oluştur ve kodu arkadaşına gönder. Aynı uygulamadan katılsın.',create:'Oda oluştur',join:'Odaya katıl',code:'Oda kodu',codeHint:'8 karakterli kod',start:'Dövüşü başlat',leave:'Odadan çık',close:'Geri',server:'Bağlantı ayarları',serverLabel:'Sunucu adresi',serverHint:'Normalde bunu değiştirmen gerekmez.',roomCode:'Oda kodu:',waiting:'Arkadaşın bekleniyor…',connected:'Bağlandı',connecting:'Bağlanıyor…',offline:'Bağlantı yok',joinWait:'Bağlandın. Arkadaşın dövüşü başlatsın.',hostReady:'Arkadaşın katıldı. Dövüşü başlatabilirsin.',invalidCode:'8 karakterli oda kodunu yaz.',invalidServer:'Sunucu adresi geçersiz.',unavailable:'Çevrimiçi hizmete ulaşılamadı. Sunucu henüz etkin olmayabilir; daha sonra tekrar dene.',disconnected:'Bağlantı kesildi. Tekrar bağlan.',peerLeft:'Arkadaşının bağlantısı kesildi.',endedWait:'Dövüş bitti. Yeni dövüş başlatabilirsiniz.',left:'Odadan çıktın.',pausedRemote:'Arkadaşın oyunu duraklattı',copy:'Kodu kopyala',copied:'Kod kopyalandı',char:'Dövüşçün',blue:'Mavi',red:'Kırmızı',difficulty:'Zorluk',easy:'Kolay',normal:'Normal',hard:'Zor',sound:'Ses',on:'Açık',off:'Kapalı'},
-ru:{tag:'ТВОЯ АРЕНА',title:'Pirate Strike',subtitle:'Приготовься к бою',bot:'Играть с ботом',friend:'Играть с другом',language:'Язык',settings:'Настройки',credits:'Авторы',back:'Назад',resume:'Продолжить',menu:'Главное меню',pause:'Пауза',attack:'УДАР',jump:'ПРЫЖОК',block:'БЛОК',sword:'МЕЧ',dash:'РЫВОК',help:'Управление',rotate:'Поверните телефон',rotateHint:'Играйте в горизонтальном режиме',you:'Вы',opponent:'Соперник',lives:'жизни',damage:'Урон',ready:'Приготовьтесь…',finished:'Бой окончен',win:'Вы победили!',lose:'В этом раунде победил соперник',again:'Играть снова',practice:'Тренировка с ботом',duel:'Бой с другом',hint:'Можно прыгать и бить на ходу.',helpText:'◀ ▶ — движение. ▲ ▼ — направление атаки. УДАР — ближний бой; ПРЫЖОК — одинарный и двойной; БЛОК — защита; МЕЧ — дальняя атака; РЫВОК — уклонение. Дважды нажмите ▼, чтобы спуститься с платформы.',online:'Играть с другом',onlineHint:'Создайте комнату и отправьте код другу. Пусть он войдёт из того же приложения.',create:'Создать комнату',join:'Войти в комнату',code:'Код комнаты',codeHint:'Код из 8 символов',start:'Начать бой',leave:'Выйти из комнаты',close:'Назад',server:'Настройки подключения',serverLabel:'Адрес сервера',serverHint:'Обычно менять его не нужно.',roomCode:'Код комнаты:',waiting:'Ожидание друга…',connected:'Подключено',connecting:'Подключение…',offline:'Нет подключения',joinWait:'Вы подключились. Друг должен начать бой.',hostReady:'Друг подключился. Можно начинать бой.',invalidCode:'Введите код из 8 символов.',invalidServer:'Неверный адрес сервера.',unavailable:'Онлайн-сервис недоступен. Возможно, сервер ещё не запущен; попробуйте позже.',disconnected:'Связь потеряна. Подключитесь снова.',peerLeft:'Друг отключился.',endedWait:'Бой окончен. Можно начать новый.',left:'Вы вышли из комнаты.',pausedRemote:'Друг поставил игру на паузу',copy:'Копировать код',copied:'Код скопирован',char:'Ваш боец',blue:'Синий',red:'Красный',difficulty:'Сложность',easy:'Легко',normal:'Обычно',hard:'Сложно',sound:'Звук',on:'Вкл.',off:'Выкл.'},
-pl:{tag:'TWOJA ARENA',title:'Pirate Strike',subtitle:'Przygotuj się do walki',bot:'Graj z botem',friend:'Graj ze znajomym',language:'Język',settings:'Ustawienia',credits:'Twórcy',back:'Wstecz',resume:'Wznów',menu:'Menu główne',pause:'Pauza',attack:'ATAK',jump:'SKOK',block:'BLOK',sword:'MIECZ',dash:'UNIK',help:'Sterowanie',rotate:'Obróć telefon poziomo',rotateHint:'Graj w orientacji poziomej',you:'Ty',opponent:'Przeciwnik',lives:'życia',damage:'Obrażenia',ready:'Przygotuj się…',finished:'Koniec walki',win:'Wygrywasz!',lose:'Przeciwnik wygrał tę rundę',again:'Zagraj ponownie',practice:'Trening z botem',duel:'Walka ze znajomym',hint:'Możesz skakać i atakować w ruchu.',helpText:'◀ ▶ — ruch. ▲ ▼ — kierunek ataku. ATAK — walka wręcz; SKOK — pojedynczy i podwójny; BLOK — obrona; MIECZ — atak dystansowy; UNIK — szybki unik. Naciśnij ▼ dwa razy, aby zejść z platformy.',online:'Graj ze znajomym',onlineHint:'Utwórz pokój i wyślij kod znajomemu. Niech dołączy z tej samej aplikacji.',create:'Utwórz pokój',join:'Dołącz do pokoju',code:'Kod pokoju',codeHint:'Kod z 8 znaków',start:'Rozpocznij walkę',leave:'Opuść pokój',close:'Wstecz',server:'Ustawienia połączenia',serverLabel:'Adres serwera',serverHint:'Zwykle nie trzeba go zmieniać.',roomCode:'Kod pokoju:',waiting:'Oczekiwanie na znajomego…',connected:'Połączono',connecting:'Łączenie…',offline:'Brak połączenia',joinWait:'Połączono. Znajomy musi rozpocząć walkę.',hostReady:'Znajomy dołączył. Możesz rozpocząć walkę.',invalidCode:'Wpisz kod z 8 znaków.',invalidServer:'Nieprawidłowy adres serwera.',unavailable:'Usługa online jest niedostępna. Serwer może nie być jeszcze aktywny; spróbuj później.',disconnected:'Utracono połączenie. Połącz się ponownie.',peerLeft:'Znajomy się rozłączył.',endedWait:'Koniec walki. Możecie zacząć kolejną.',left:'Opuszczono pokój.',pausedRemote:'Znajomy wstrzymał grę',copy:'Kopiuj kod',copied:'Kod skopiowany',char:'Twój wojownik',blue:'Niebieski',red:'Czerwony',difficulty:'Trudność',easy:'Łatwo',normal:'Normalnie',hard:'Trudno',sound:'Dźwięk',on:'Wł.',off:'Wył.'}
+az:{tag:'SƏNİN ARENAN',title:'Pirate Strike',subtitle:'Döyüşə hazır ol',bot:'Botla oyna',friend:'Dostla oyna',language:'Dil',settings:'Ayarlar',credits:'Müəlliflər',back:'Geri',resume:'Davam et',menu:'Əsas menyu',pause:'Fasilə',attack:'VUR',jump:'TULLAN',block:'QALXAN',sword:'QILINC',dash:'YAYIN',help:'İdarə',rotate:'Telefonu üfüqi çevir',rotateHint:'Oynamaq üçün üfüqi ekran lazımdır',you:'Sən',opponent:'Rəqib',lives:'həyat',damage:'Zərər',ready:'Hazırlaş…',finished:'Döyüş bitdi',win:'Qalib gəldin!',lose:'Bu dəfə rəqib qalib gəldi',again:'Yenidən oyna',practice:'Botla məşq',duel:'Dostla döyüş',hint:'Hərəkət edərkən də tullanıb vura bilərsən.',helpText:'◀ ▶ ilə hərəkət et. ▲ ▼ hücumun istiqamətini seçir. VUR — yaxın zərbə; TULLAN — tək və ikiqat tullanma; QALXAN — müdafiə; QILINC — uzaq hücum; YAYIN — sürətli yayınma. Platformadan enmək üçün ▼ düyməsinə iki dəfə toxun.',online:'Dostla oyna',onlineHint:'Otaq yarat və kodu dostuna göndər. Dostun eyni tətbiqdən qoşulsun.',create:'Otaq yarat',join:'Otağa qoşul',code:'Otaq kodu',codeHint:'8 simvolluq kod',start:'Döyüşü başlat',leave:'Otaqdan çıx',close:'Geri',server:'Bağlantı ayarları',serverLabel:'Server ünvanı',serverHint:'Normal oyunda bunu dəyişməyə ehtiyac yoxdur.',roomCode:'Otaq kodu:',waiting:'Dostunu gözləyir…',connected:'Qoşuldu',connecting:'Qoşulur…',offline:'Bağlantı yoxdur',joinWait:'Qoşuldun. Dostun döyüşü başlatsın.',hostReady:'Dostun qoşuldu. Döyüşü başlada bilərsən.',invalidCode:'8 simvolluq otaq kodunu yaz.',invalidServer:'Server ünvanı düzgün deyil.',unavailable:'Onlayn xidmətə qoşulmaq olmadı. Server hələ aktiv olmaya bilər; bir az sonra yenidən yoxla.',disconnected:'Bağlantı kəsildi. Yenidən qoşul.',peerLeft:'Dostunun bağlantısı kəsildi.',endedWait:'Döyüş bitdi. Yeni döyüş başlada bilərsiniz.',left:'Otaqdan çıxdın.',pausedRemote:'Dostun fasilə verib',copy:'Kodu kopyala',copied:'Kod kopyalandı',share:'Dostuna göndər',shared:'Kod göndərildi',char:'Döyüşçün',blue:'Mavi',red:'Qırmızı',difficulty:'Çətinlik',easy:'Asan',normal:'Normal',hard:'Çətin',sound:'Səs',on:'Açıq',off:'Bağlı'},
+en:{tag:'YOUR ARENA',title:'Pirate Strike',subtitle:'Get ready to fight',bot:'Play vs bot',friend:'Play with a friend',language:'Language',settings:'Settings',credits:'Credits',back:'Back',resume:'Resume',menu:'Main menu',pause:'Paused',attack:'ATTACK',jump:'JUMP',block:'BLOCK',sword:'SWORD',dash:'DASH',help:'Controls',rotate:'Turn your phone sideways',rotateHint:'Use landscape to play',you:'You',opponent:'Opponent',lives:'lives',damage:'Damage',ready:'Get ready…',finished:'Match finished',win:'You won!',lose:'Your opponent won this round',again:'Play again',practice:'Practice vs bot',duel:'Friend duel',hint:'You can jump and attack while moving.',helpText:'◀ ▶ move. ▲ ▼ aim your attack. ATTACK — close combat; JUMP — single and double jump; BLOCK — defend; SWORD — ranged attack; DASH — evade quickly. Tap ▼ twice to drop through a platform.',online:'Play with a friend',onlineHint:'Create a room and send your friend the code. Join from the same app.',create:'Create room',join:'Join room',code:'Room code',codeHint:'8-character code',start:'Start fight',leave:'Leave room',close:'Back',server:'Connection settings',serverLabel:'Server address',serverHint:'You normally do not need to change this.',roomCode:'Room code:',waiting:'Waiting for your friend…',connected:'Connected',connecting:'Connecting…',offline:'Not connected',joinWait:'Connected. Let your friend start the fight.',hostReady:'Your friend joined. You can start the fight.',invalidCode:'Enter the 8-character room code.',invalidServer:'The server address is invalid.',unavailable:'Cannot reach the online service. The server may not be active yet; please try again later.',disconnected:'Connection lost. Please reconnect.',peerLeft:'Your friend disconnected.',endedWait:'Match finished. You can start another fight.',left:'You left the room.',pausedRemote:'Your friend paused',copy:'Copy code',copied:'Code copied',share:'Send to a friend',shared:'Invite sent',char:'Your fighter',blue:'Blue',red:'Red',difficulty:'Difficulty',easy:'Easy',normal:'Normal',hard:'Hard',sound:'Sound',on:'On',off:'Off'},
+tr:{tag:'SENİN ARENAN',title:'Pirate Strike',subtitle:'Dövüşe hazır ol',bot:'Bota karşı oyna',friend:'Arkadaşınla oyna',language:'Dil',settings:'Ayarlar',credits:'Emeği geçenler',back:'Geri',resume:'Devam et',menu:'Ana menü',pause:'Duraklatıldı',attack:'VUR',jump:'ZIPLA',block:'KORUN',sword:'KILIÇ',dash:'SIYRIL',help:'Kontroller',rotate:'Telefonu yatay çevir',rotateHint:'Oynamak için yatay ekranı kullan',you:'Sen',opponent:'Rakip',lives:'can',damage:'Hasar',ready:'Hazırlan…',finished:'Dövüş bitti',win:'Kazandın!',lose:'Bu turu rakibin kazandı',again:'Tekrar oyna',practice:'Botla antrenman',duel:'Arkadaşla düello',hint:'Hareket ederken zıplayıp vurabilirsin.',helpText:'◀ ▶ hareket. ▲ ▼ saldırı yönü. VUR — yakın saldırı; ZIPLA — tek ve çift zıplama; KORUN — savunma; KILIÇ — uzak saldırı; SIYRIL — hızlı kaçış. Platformdan inmek için ▼ düğmesine iki kez dokun.',online:'Arkadaşınla oyna',onlineHint:'Oda oluştur ve kodu arkadaşına gönder. Aynı uygulamadan katılsın.',create:'Oda oluştur',join:'Odaya katıl',code:'Oda kodu',codeHint:'8 karakterli kod',start:'Dövüşü başlat',leave:'Odadan çık',close:'Geri',server:'Bağlantı ayarları',serverLabel:'Sunucu adresi',serverHint:'Normalde bunu değiştirmen gerekmez.',roomCode:'Oda kodu:',waiting:'Arkadaşın bekleniyor…',connected:'Bağlandı',connecting:'Bağlanıyor…',offline:'Bağlantı yok',joinWait:'Bağlandın. Arkadaşın dövüşü başlatsın.',hostReady:'Arkadaşın katıldı. Dövüşü başlatabilirsin.',invalidCode:'8 karakterli oda kodunu yaz.',invalidServer:'Sunucu adresi geçersiz.',unavailable:'Çevrimiçi hizmete ulaşılamadı. Sunucu henüz etkin olmayabilir; daha sonra tekrar dene.',disconnected:'Bağlantı kesildi. Tekrar bağlan.',peerLeft:'Arkadaşının bağlantısı kesildi.',endedWait:'Dövüş bitti. Yeni dövüş başlatabilirsiniz.',left:'Odadan çıktın.',pausedRemote:'Arkadaşın oyunu duraklattı',copy:'Kodu kopyala',copied:'Kod kopyalandı',share:'Arkadaşına gönder',shared:'Davet gönderildi',char:'Dövüşçün',blue:'Mavi',red:'Kırmızı',difficulty:'Zorluk',easy:'Kolay',normal:'Normal',hard:'Zor',sound:'Ses',on:'Açık',off:'Kapalı'},
+ru:{tag:'ТВОЯ АРЕНА',title:'Pirate Strike',subtitle:'Приготовься к бою',bot:'Играть с ботом',friend:'Играть с другом',language:'Язык',settings:'Настройки',credits:'Авторы',back:'Назад',resume:'Продолжить',menu:'Главное меню',pause:'Пауза',attack:'УДАР',jump:'ПРЫЖОК',block:'БЛОК',sword:'МЕЧ',dash:'РЫВОК',help:'Управление',rotate:'Поверните телефон',rotateHint:'Играйте в горизонтальном режиме',you:'Вы',opponent:'Соперник',lives:'жизни',damage:'Урон',ready:'Приготовьтесь…',finished:'Бой окончен',win:'Вы победили!',lose:'В этом раунде победил соперник',again:'Играть снова',practice:'Тренировка с ботом',duel:'Бой с другом',hint:'Можно прыгать и бить на ходу.',helpText:'◀ ▶ — движение. ▲ ▼ — направление атаки. УДАР — ближний бой; ПРЫЖОК — одинарный и двойной; БЛОК — защита; МЕЧ — дальняя атака; РЫВОК — уклонение. Дважды нажмите ▼, чтобы спуститься с платформы.',online:'Играть с другом',onlineHint:'Создайте комнату и отправьте код другу. Пусть он войдёт из того же приложения.',create:'Создать комнату',join:'Войти в комнату',code:'Код комнаты',codeHint:'Код из 8 символов',start:'Начать бой',leave:'Выйти из комнаты',close:'Назад',server:'Настройки подключения',serverLabel:'Адрес сервера',serverHint:'Обычно менять его не нужно.',roomCode:'Код комнаты:',waiting:'Ожидание друга…',connected:'Подключено',connecting:'Подключение…',offline:'Нет подключения',joinWait:'Вы подключились. Друг должен начать бой.',hostReady:'Друг подключился. Можно начинать бой.',invalidCode:'Введите код из 8 символов.',invalidServer:'Неверный адрес сервера.',unavailable:'Онлайн-сервис недоступен. Возможно, сервер ещё не запущен; попробуйте позже.',disconnected:'Связь потеряна. Подключитесь снова.',peerLeft:'Друг отключился.',endedWait:'Бой окончен. Можно начать новый.',left:'Вы вышли из комнаты.',pausedRemote:'Друг поставил игру на паузу',copy:'Копировать код',copied:'Код скопирован',share:'Отправить другу',shared:'Приглашение отправлено',char:'Ваш боец',blue:'Синий',red:'Красный',difficulty:'Сложность',easy:'Легко',normal:'Обычно',hard:'Сложно',sound:'Звук',on:'Вкл.',off:'Выкл.'},
+pl:{tag:'TWOJA ARENA',title:'Pirate Strike',subtitle:'Przygotuj się do walki',bot:'Graj z botem',friend:'Graj ze znajomym',language:'Język',settings:'Ustawienia',credits:'Twórcy',back:'Wstecz',resume:'Wznów',menu:'Menu główne',pause:'Pauza',attack:'ATAK',jump:'SKOK',block:'BLOK',sword:'MIECZ',dash:'UNIK',help:'Sterowanie',rotate:'Obróć telefon poziomo',rotateHint:'Graj w orientacji poziomej',you:'Ty',opponent:'Przeciwnik',lives:'życia',damage:'Obrażenia',ready:'Przygotuj się…',finished:'Koniec walki',win:'Wygrywasz!',lose:'Przeciwnik wygrał tę rundę',again:'Zagraj ponownie',practice:'Trening z botem',duel:'Walka ze znajomym',hint:'Możesz skakać i atakować w ruchu.',helpText:'◀ ▶ — ruch. ▲ ▼ — kierunek ataku. ATAK — walka wręcz; SKOK — pojedynczy i podwójny; BLOK — obrona; MIECZ — atak dystansowy; UNIK — szybki unik. Naciśnij ▼ dwa razy, aby zejść z platformy.',online:'Graj ze znajomym',onlineHint:'Utwórz pokój i wyślij kod znajomemu. Niech dołączy z tej samej aplikacji.',create:'Utwórz pokój',join:'Dołącz do pokoju',code:'Kod pokoju',codeHint:'Kod z 8 znaków',start:'Rozpocznij walkę',leave:'Opuść pokój',close:'Wstecz',server:'Ustawienia połączenia',serverLabel:'Adres serwera',serverHint:'Zwykle nie trzeba go zmieniać.',roomCode:'Kod pokoju:',waiting:'Oczekiwanie na znajomego…',connected:'Połączono',connecting:'Łączenie…',offline:'Brak połączenia',joinWait:'Połączono. Znajomy musi rozpocząć walkę.',hostReady:'Znajomy dołączył. Możesz rozpocząć walkę.',invalidCode:'Wpisz kod z 8 znaków.',invalidServer:'Nieprawidłowy adres serwera.',unavailable:'Usługa online jest niedostępna. Serwer może nie być jeszcze aktywny; spróbuj później.',disconnected:'Utracono połączenie. Połącz się ponownie.',peerLeft:'Znajomy się rozłączył.',endedWait:'Koniec walki. Możecie zacząć kolejną.',left:'Opuszczono pokój.',pausedRemote:'Znajomy wstrzymał grę',copy:'Kopiuj kod',copied:'Kod skopiowany',share:'Wyślij znajomemu',shared:'Zaproszenie wysłane',char:'Twój wojownik',blue:'Niebieski',red:'Czerwony',difficulty:'Trudność',easy:'Łatwo',normal:'Normalnie',hard:'Trudno',sound:'Dźwięk',on:'Wł.',off:'Wył.'}
 };
 const errors={az:['Otaq tapılmadı. Kodu yoxla.','Otaq doludur və ya döyüş başlayıb.','Server doludur. Bir az sonra yenidən yoxla.','Əvvəl mövcud otaqdan çıx.'],en:['Room not found. Check the code.','The room is full or the fight has started.','The server is full. Try again shortly.','Leave your current room first.'],tr:['Oda bulunamadı. Kodu kontrol et.','Oda dolu veya dövüş başladı.','Sunucu dolu. Biraz sonra tekrar dene.','Önce mevcut odadan çık.'],ru:['Комната не найдена. Проверьте код.','Комната заполнена или бой уже начался.','Сервер заполнен. Попробуйте позже.','Сначала выйдите из текущей комнаты.'],pl:['Nie znaleziono pokoju. Sprawdź kod.','Pokój jest pełny lub walka już się zaczęła.','Serwer jest pełny. Spróbuj za chwilę.','Najpierw opuść obecny pokój.']};
 for(const lang of Object.keys(catalog))for(const [i,key] of ['roomMissing','roomFull','serverFull','leaveFirst'].entries())catalog[lang][key]=errors[lang][i];
@@ -235,7 +235,7 @@ for(const name of ['StartCountdown','GameOverObject'])for(const obj of runtimeSc
 }
 })();
 };
-gdjs.MainMenuCode.userFunc0x4188448 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33b82a8 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const game=runtimeScene.getGame();
@@ -246,7 +246,7 @@ gdjs.MainMenuCode.userFunc0x4188448 = function GDJSInlineCode(runtimeScene) {
   const panel=document.createElement('div');panel.id='pf-online';
   panel.innerHTML=`<style>
 #pf-online{position:fixed;inset:0;z-index:15000;pointer-events:none;font-family:Arial,sans-serif;color:#f6f8fc}#pf-online .net-open,#pf-online .net-status{display:none}#pf-online .net-dialog{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 10%,#264e73,transparent 65%),#0d192b;display:none;pointer-events:auto;padding:18px max(22px,env(safe-area-inset-right)) 18px max(22px,env(safe-area-inset-left));overflow:auto}#pf-online .net-card{width:min(900px,100%);margin:auto}#pf-online .net-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}#pf-online h2{font-size:28px;margin:5px 0}#pf-online p{color:#b5cbe5;font-size:15px;line-height:1.4;margin:5px 0 16px}#pf-online button,#pf-online input{font:inherit;padding:14px 18px;border-radius:14px;border:1px solid #6385a755;background:#203957;color:white;min-height:54px;box-sizing:border-box;font-size:17px}#pf-online button{cursor:pointer;font-weight:700}#pf-online button:disabled{opacity:.4}#pf-online .net-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}#pf-online .net-box{background:#1e334caa;border:1px solid #ffffff15;border-radius:20px;padding:18px}#pf-online .net-box label{display:block;color:#bfd1e7;font-size:14px;margin-bottom:10px}#pf-online .net-code{width:100%;text-transform:uppercase;text-align:center;letter-spacing:4px;font-size:25px;font-weight:800;background:#0d1c30}#pf-online .net-create,#pf-online .net-start{background:linear-gradient(100deg,#e79733,#f6b454);color:#132239;border:0}#pf-online .net-create,#pf-online .net-join,#pf-online .net-start{width:100%;margin-top:12px}#pf-online .net-message{padding:14px 0;min-height:48px;line-height:1.5;font-size:16px;white-space:pre-wrap;color:#e8c590}#pf-online .net-footer{display:flex;align-items:center;justify-content:space-between;gap:12px}#pf-online .net-footer button{font-size:14px;min-height:44px;padding:10px 16px}#pf-online details{font-size:13px;color:#9ab2ce;max-width:60%}#pf-online details input{font-size:13px;min-height:44px;width:100%;margin-top:8px}#pf-online details small{display:block;margin-top:7px}#pf-online .net-copy{font-size:13px;min-height:42px;padding:8px 12px;margin-top:10px}#pf-online [hidden]{display:none!important}@media(max-height:360px){#pf-online .net-dialog{padding-top:10px}#pf-online h2{font-size:23px}#pf-online .net-head{margin-bottom:6px}#pf-online p{margin-bottom:8px;font-size:13px}#pf-online .net-box{padding:12px}#pf-online button,#pf-online input{min-height:48px;padding:10px 14px}#pf-online .net-message{padding:7px 0;min-height:35px;font-size:14px}}
-</style><button class="net-open"></button><span class="net-status"></span><div class="net-dialog"><div class="net-card"><div class="net-head"><h2 data-t="online"></h2><button class="net-close" data-t="back"></button></div><p data-t="onlineHint"></p><div class="net-grid"><div class="net-box"><label data-t="create"></label><div class="net-room-display" style="font-size:27px;letter-spacing:3px;font-weight:800;min-height:30px">—</div><button class="net-create" data-t="create"></button><button class="net-copy" data-t="copy" hidden></button><button class="net-start" data-t="start" hidden disabled></button></div><div class="net-box"><label data-t="code"></label><input class="net-code" maxlength="8" autocapitalize="characters" data-ph="codeHint" autocomplete="off"><button class="net-join" data-t="join"></button></div></div><div class="net-message"></div><div class="net-footer"><details class="net-server-details"><summary data-t="server"></summary><input class="net-url" placeholder="https://server" autocomplete="url"><small data-t="serverHint"></small></details><button class="net-leave" data-t="leave" hidden></button></div></div></div>`;
+</style><button class="net-open"></button><span class="net-status"></span><div class="net-dialog"><div class="net-card"><div class="net-head"><h2 data-t="online"></h2><button class="net-close" data-t="back"></button></div><p data-t="onlineHint"></p><div class="net-grid"><div class="net-box"><label data-t="create"></label><div class="net-room-display" style="font-size:27px;letter-spacing:3px;font-weight:800;min-height:30px">—</div><button class="net-create" data-t="create"></button><button class="net-copy" data-t="share" hidden></button><button class="net-start" data-t="start" hidden disabled></button></div><div class="net-box"><label data-t="code"></label><input class="net-code" maxlength="8" autocapitalize="characters" data-ph="codeHint" autocomplete="off"><button class="net-join" data-t="join"></button></div></div><div class="net-message"></div><div class="net-footer"><details class="net-server-details"><summary data-t="server"></summary><input class="net-url" placeholder="https://server" autocomplete="url"><small data-t="serverHint"></small></details><button class="net-leave" data-t="leave" hidden></button></div></div></div>`;
   document.body.appendChild(panel);n.panel=panel;game.__ui.apply(panel);
   const el=s=>panel.querySelector(s),dialog=el('.net-dialog'),tr=key=>game.__ui.t(key);
   n.refreshMessage=()=>{el('.net-message').textContent=tr(n.messageKey||'onlineHint')+(n.messageArg||'');el('.net-status').textContent=tr(n.statusKey||'offline');};
@@ -262,7 +262,14 @@ gdjs.MainMenuCode.userFunc0x4188448 = function GDJSInlineCode(runtimeScene) {
   n.releaseRemote=()=>{for(const code of n.remote){const k=p2[code];if(k)game.getInputManager().onKeyReleased(...k);}n.remote.clear();};
   n.disconnect=()=>{n.cancelResume?.();n.send({type:'leave'});n.resumeToken=null;n.resumeEnabled=false;n.releaseRemote();if(n.ws){n.ws.onclose=null;n.ws.close();}n.ws=null;n.role=null;n.peerName='';n.room='';n.peer=false;n.started=false;n.latest=null;n.objects.clear();n.motion=new Map();n.cache.clear();n.status('offline');el('.net-start').disabled=true;n.layout();game.__mobileControls?.releaseAll();const sc=game.getSceneStack().getCurrentScene();if(sc){sc.getTimeManager().setTimeScale(1);if(sc.getName()==='Game')game.getSceneStack().replace({sceneName:'MainMenu',clear:true});}};
   el('.net-leave').onclick=()=>{n.disconnect();n.message('left');};
-  el('.net-copy').onclick=async()=>{try{await navigator.clipboard.writeText(n.room);n.message('copied');}catch{el('.net-code').focus();el('.net-code').select();document.execCommand('copy');}};
+  el('.net-copy').dataset.t='share';
+  /* invite: share sheet (WhatsApp etc.) with the code and a link that joins the room; copy as fallback */
+  n.invite=()=>{const base=location.protocol==='https:'&&location.hostname.endsWith('github.io')?location.origin+location.pathname:'https://dergah29.github.io/';const link=base+'?duel='+n.room,text=(game.__ui.lang==='az'?'Pirate Strike duelinə gəl! Kod: ':'Join my Pirate Strike duel! Code: ')+n.room+'\n'+link;return{text,link};};
+  el('.net-copy').onclick=async()=>{const {text}=n.invite();try{if(navigator.share){await navigator.share({title:'Pirate Strike',text});n.message('shared');return;}}catch(e){if(e&&e.name==='AbortError')return;}
+   try{await navigator.clipboard.writeText(text);n.message('copied');}catch{el('.net-code').focus();el('.net-code').select();document.execCommand('copy');n.message('copied');}
+   try{window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');}catch{}};
+  /* opened from an invite link (?duel=CODE): join that room once the menu is up */
+  try{const q=new URLSearchParams(location.search),code=(q.get('duel')||'').toUpperCase();if(/^[A-Z2-9]{8}$/.test(code)){q.delete('duel');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);const t0=performance.now(),go=()=>{const H=window.PirateHarbor;if(document.getElementById('studio-boot')||document.getElementById('pf-name-early')||(H&&!H.state?.ready&&performance.now()-t0<20000))return setTimeout(go,400);if(H?.openFriend)H.openFriend();else n.open();setTimeout(()=>{el('.net-code').value=code;n.connect('join');},500);};setTimeout(go,600);}}catch{}
   n.configure=()=>{const vars=game.getVariables();vars.get('GameMode').setString('Multiplayer');vars.get('NumberOfAI').setNumber(0);const info=vars.get('CharactersInfo');for(const [key,value] of Object.entries({Player1CharacterColor:'Blue',Player1Team:'Player1',Player2CharacterColor:'Red',Player2Team:'Player2',AI1CharacterColor:'',AI1Team:'',AI1Difficulty:'',AI2CharacterColor:'',AI2Team:'',AI2Difficulty:'',AI3CharacterColor:'',AI3Team:'',AI3Difficulty:''}))info.getChild(key).setString(value);};
   n.begin=()=>{game.__ui.lastResult=null;game.__ui.setPaused(false);game.__mobileControls?.releaseAll();n.releaseRemote();n.configure();n.cache.clear();n.objects.clear();n.motion=new Map();n.latest=null;n.lastSnapshot=0;n.fullAt=0;n.started=true;n.scene=null;n.seq=0;n.receivedSeq=0;dialog.style.display='none';game.__ui.hidden('.settings-screen',true);game.__ui.hidden('.help-screen',true);game.getSceneStack().replace({sceneName:'Game',clear:true});n.status('connected');};
   // Merge all changes received between render frames; each object payload is complete.
@@ -279,13 +286,16 @@ gdjs.MainMenuCode.userFunc0x4188448 = function GDJSInlineCode(runtimeScene) {
   function connect(action){
    if(action==='resume'){n.openSocket(n.socketURL,action);return;}
    const code=el('.net-code').value.trim().toUpperCase();if(action==='join'&&!/^[A-Z2-9]{8}$/.test(code)){n.message('invalidCode');return;}
-   let url;try{url=new URL(el('.net-url').value.trim());if(!['http:','https:','ws:','wss:'].includes(url.protocol))throw Error();url.protocol=['https:','wss:'].includes(url.protocol)?'wss:':'ws:';url.pathname=url.pathname.replace(/\/$/,'')+'/ws';url.search='';url.hash='';const localDev=!android&&location.protocol==='http:'&&['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&['localhost','127.0.0.1','[::1]'].includes(url.hostname);if(url.username||url.password||(!localDev&&url.protocol!=='wss:'))throw Error();}catch{n.message('invalidServer');return;}
-   n.disconnect();try{localStorage.setItem('pf-server',el('.net-url').value.trim());}catch{}
-   n.socketURL=url.toString();n.openSocket(n.socketURL,action,code);
+   let url;try{url=new URL(el('.net-url').value.trim());if(!['http:','https:','ws:','wss:'].includes(url.protocol))throw Error();url.protocol=['https:','wss:'].includes(url.protocol)?'wss:':'ws:';url.pathname=url.pathname.replace(/\/$/,'')+'/ws';url.search='';url.hash='';const localDev=!android&&location.protocol==='http:'&&['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&['localhost','127.0.0.1','[::1]'].includes(url.hostname);if(url.username||url.password||(!localDev&&url.protocol!=='wss:'))throw Error();}catch{if(!window.PirateP2P){n.message('invalidServer');return;}url=null;}   /* P2P duels need no server address */
+   n.disconnect();if(url)try{localStorage.setItem('pf-server',el('.net-url').value.trim());}catch{}
+   n.socketURL=url?url.toString():'';n.p2pFallback=false;n.openSocket(n.socketURL,action,code);
   }
   n.openSocket=(url,action,code=n.room)=>{
    const resuming=action==='resume';
-   if(!resuming){n.status('connecting');n.message('connecting');}const ws=new WebSocket(url);n.ws=ws;
+   if(!resuming){n.status('connecting');n.message('connecting');}
+   /* friend duels go phone-to-phone (p2p/p2p-duel.js); the relay server is only a fallback for a guest whose code is not found peer-to-peer */
+   const p2p=!resuming&&!!window.PirateP2P&&!n.p2pFallback;if(!p2p&&!url){n.message('roomMissing');n.status('offline');return;}
+   const ws=p2p?new window.PirateP2P.Socket(url):new WebSocket(url);ws.pirateP2P=p2p;n.ws=ws;n.p2p=p2p;
    const timer=setTimeout(()=>{if(ws.readyState!==WebSocket.OPEN){ws.close();if(!resuming)n.message('unavailable');}},resuming?2000:10000);
    ws.onopen=()=>{clearTimeout(timer);n.send(resuming?{type:'resume',code,role:n.role,token:n.resumeToken}:{type:action,code,name:game.__profile?.name||'',readyV1:true,fightersV1:true,fightersV2:true,resumeV1:true});};
    ws.onmessage=ev=>{if(n.ws!==ws)return;let m;try{m=JSON.parse(ev.data);}catch{return;}if(n.handleReconnect?.(m))return;n.handleFighters?.(m);n.handleReady?.(m);n.handleChat?.(m);
@@ -304,7 +314,9 @@ gdjs.MainMenuCode.userFunc0x4188448 = function GDJSInlineCode(runtimeScene) {
     }
     if(m.type==='ended'){n.started=false;n.latest=null;game.__mobileControls?.releaseAll();game.getSceneStack().replace({sceneName:'MainMenu',clear:true});n.open();n.message('endedWait');}
     if(m.type==='peer_left'){n.peerName='';n.series={host:0,guest:0};n.latest=null;n.releaseRemote();n.peer=false;n.started=false;n.status('peerLeft');n.message('peerLeft');el('.net-start').disabled=true;n.open();const sc=game.getSceneStack().getCurrentScene();if(sc.getName()==='Game')sc.getTimeManager().setTimeScale(0);}
-    if(m.type==='error'){n.message(m.code||'unavailable');n.status('offline');}
+    if(m.type==='error'&&ws.pirateP2P&&action==='create'&&m.code==='p2pUnavailable'&&url){n.p2pFallback=true;ws.onclose=null;n.ws=null;try{ws.close()}catch{}n.openSocket(url,'create');return;}   /* public relays unreachable: host on the server */
+    if(m.type==='error'&&ws.pirateP2P&&action==='join'&&m.code==='roomMissing'&&url){n.p2pFallback=true;ws.onclose=null;n.ws=null;try{ws.close()}catch{}n.openSocket(url,'join',code);return;}   /* not found phone-to-phone: try the relay server */
+    if(m.type==='error'){n.message(m.code==='p2pUnavailable'?'unavailable':m.code||'unavailable');n.status('offline');}
    };
    ws.onclose=()=>{clearTimeout(timer);if(n.ws!==ws)return;if(n.tryResume?.())return;n.releaseRemote();n.peer=false;n.status('disconnected');n.message('disconnected');el('.net-start').disabled=true;if(n.started){const sc=game.getSceneStack().getCurrentScene();if(sc.getName()==='Game')sc.getTimeManager().setTimeScale(0);n.open();}};
    ws.onerror=()=>{if(!resuming)n.message('unavailable');};
@@ -323,7 +335,7 @@ gdjs.MainMenuCode.userFunc0x4188448 = function GDJSInlineCode(runtimeScene) {
  if(n.role==='guest'&&n.started&&!n.suspended&&performance.now()-n.lastSend>33){n.lastSend=performance.now();const input=game.getInputManager();const keys=game.__roomChat?.open?[]:Object.keys(n.p2).map(Number).filter(code=>input.isKeyPressed(code===16?gdjs.InputManager.getLocationAwareKeyCode(16,1):code));n.send({type:'input',keys,name:game.__profile?.name||'',touch:!!game.__combat?.touching('Player1')});}
 })();
 };
-gdjs.MainMenuCode.userFunc0x33270f8 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33b8320 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),n=g.__online;if(!n)return;
@@ -356,7 +368,7 @@ gdjs.MainMenuCode.userFunc0x33270f8 = function GDJSInlineCode(runtimeScene) {
  if(a.scene!==runtimeScene){a.scene=runtimeScene;a.queue=[];a.initialized=false;n.audioCueMode=false;}
 })();
 };
-gdjs.MainMenuCode.userFunc0x228d4e8 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33b8398 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
 const game=runtimeScene.getGame();
@@ -465,13 +477,13 @@ gdjs.MainMenuCode.mapOfGDgdjs_9546MainMenuCode_9546GDMultiplayerButtonObjects4Ob
 gdjs.MainMenuCode.mapOfGDgdjs_9546MainMenuCode_9546GDControlsButtonObjects4Objects = Hashtable.newFrom({"ControlsButton": gdjs.MainMenuCode.GDControlsButtonObjects4});
 gdjs.MainMenuCode.mapOfGDgdjs_9546MainMenuCode_9546GDGetTheTemplateButtonObjects4Objects = Hashtable.newFrom({"GetTheTemplateButton": gdjs.MainMenuCode.GDGetTheTemplateButtonObjects4});
 gdjs.MainMenuCode.mapOfGDgdjs_9546MainMenuCode_9546GDByButtonObjects4Objects = Hashtable.newFrom({"ByButton": gdjs.MainMenuCode.GDByButtonObjects4});
-gdjs.MainMenuCode.asyncCallback72665172 = function (runtimeScene, asyncObjectsList) {
+gdjs.MainMenuCode.asyncCallback72672348 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.MainMenuCode.localVariables);
 {gdjs.evtTools.sound.playSoundOnChannel(runtimeScene, "MainMenu.ogg", 0, true, 50, 1);
 }
 gdjs.MainMenuCode.localVariables.length = 0;
 }
-gdjs.MainMenuCode.idToCallbackMap.set(72665172, gdjs.MainMenuCode.asyncCallback72665172);
+gdjs.MainMenuCode.idToCallbackMap.set(72672348, gdjs.MainMenuCode.asyncCallback72672348);
 gdjs.MainMenuCode.eventsList2 = function(runtimeScene, asyncObjectsList) {
 
 {
@@ -482,14 +494,14 @@ const parentAsyncObjectsList = asyncObjectsList;
 {
 const asyncObjectsList = gdjs.LongLivedObjectsList.from(parentAsyncObjectsList);
 asyncObjectsList.backupLocalVariablesContainers(gdjs.MainMenuCode.localVariables);
-runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(0.1), (runtimeScene) => (gdjs.MainMenuCode.asyncCallback72665172(runtimeScene, asyncObjectsList)), 72665172, asyncObjectsList);
+runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(0.1), (runtimeScene) => (gdjs.MainMenuCode.asyncCallback72672348(runtimeScene, asyncObjectsList)), 72672348, asyncObjectsList);
 }
 }
 
 }
 
 
-};gdjs.MainMenuCode.asyncCallback72659308 = function (runtimeScene, asyncObjectsList) {
+};gdjs.MainMenuCode.asyncCallback72669556 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.MainMenuCode.localVariables);
 gdjs.copyArray(runtimeScene.getObjects("GodrayEffect"), gdjs.MainMenuCode.GDGodrayEffectObjects4);
 gdjs.MainMenuCode.GDByButtonObjects4.length = 0;
@@ -549,7 +561,7 @@ gdjs.MainMenuCode.GDTitleObjects4.length = 0;
 gdjs.MainMenuCode.eventsList2(runtimeScene, asyncObjectsList);} //End of subevents
 gdjs.MainMenuCode.localVariables.length = 0;
 }
-gdjs.MainMenuCode.idToCallbackMap.set(72659308, gdjs.MainMenuCode.asyncCallback72659308);
+gdjs.MainMenuCode.idToCallbackMap.set(72669556, gdjs.MainMenuCode.asyncCallback72669556);
 gdjs.MainMenuCode.eventsList3 = function(runtimeScene) {
 
 {
@@ -559,7 +571,7 @@ gdjs.MainMenuCode.eventsList3 = function(runtimeScene) {
 {
 const asyncObjectsList = new gdjs.LongLivedObjectsList();
 asyncObjectsList.backupLocalVariablesContainers(gdjs.MainMenuCode.localVariables);
-runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(0.1), (runtimeScene) => (gdjs.MainMenuCode.asyncCallback72659308(runtimeScene, asyncObjectsList)), 72659308, asyncObjectsList);
+runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(0.1), (runtimeScene) => (gdjs.MainMenuCode.asyncCallback72669556(runtimeScene, asyncObjectsList)), 72669556, asyncObjectsList);
 }
 }
 
@@ -654,7 +666,7 @@ for (var i = 0, k = 0, l = gdjs.MainMenuCode.GDTransitionInObjects3.length;i<l;+
 gdjs.MainMenuCode.GDTransitionInObjects3.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72709796);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72723228);
 }
 }
 if (isConditionTrue_0) {
@@ -696,7 +708,7 @@ for (var i = 0, k = 0, l = gdjs.MainMenuCode.GDLeftCharacterObjects3.length;i<l;
 gdjs.MainMenuCode.GDLeftCharacterObjects3.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72708828);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72717716);
 }
 }
 if (isConditionTrue_0) {
@@ -778,7 +790,7 @@ for (var i = 0, k = 0, l = gdjs.MainMenuCode.GDFlashTransitionObjects3.length;i<
 gdjs.MainMenuCode.GDFlashTransitionObjects3.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72666652);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72673620);
 }
 }
 if (isConditionTrue_0) {
@@ -955,7 +967,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.isMouseButtonPressed(runtimeScene, "Left");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72651052);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72688004);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -1055,7 +1067,7 @@ for (var i = 0, k = 0, l = gdjs.MainMenuCode.GDSingleplayerButtonObjects3.length
 gdjs.MainMenuCode.GDSingleplayerButtonObjects3.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72652412);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72681236);
 }
 }
 }
@@ -1095,7 +1107,7 @@ for (var i = 0, k = 0, l = gdjs.MainMenuCode.GDTransitionToChooseCharacterObject
 gdjs.MainMenuCode.GDTransitionToChooseCharacterObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72652740);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72687156);
 }
 }
 if (isConditionTrue_0) {
@@ -1240,7 +1252,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.isMouseButtonPressed(runtimeScene, "Left");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72801308);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72817404);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -1340,7 +1352,7 @@ for (var i = 0, k = 0, l = gdjs.MainMenuCode.GDMultiplayerButtonObjects3.length;
 gdjs.MainMenuCode.GDMultiplayerButtonObjects3.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72804988);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72821084);
 }
 }
 }
@@ -1380,7 +1392,7 @@ for (var i = 0, k = 0, l = gdjs.MainMenuCode.GDTransitionToChooseCharacterObject
 gdjs.MainMenuCode.GDTransitionToChooseCharacterObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72805972);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72822068);
 }
 }
 if (isConditionTrue_0) {
@@ -1525,7 +1537,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.isMouseButtonPressed(runtimeScene, "Left");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72811844);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72827940);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -1623,7 +1635,7 @@ for (var i = 0, k = 0, l = gdjs.MainMenuCode.GDGetTheTemplateButtonObjects2.leng
 gdjs.MainMenuCode.GDGetTheTemplateButtonObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72815316);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72831412);
 }
 }
 }
@@ -1758,7 +1770,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.isMouseButtonPressed(runtimeScene, "Left");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72820700);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72836796);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -1917,7 +1929,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.isMouseButtonPressed(runtimeScene, "Left");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72827172);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72843268);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -2067,7 +2079,7 @@ gdjs.MainMenuCode.eventsList27(runtimeScene);} //End of subevents
 };gdjs.MainMenuCode.mapOfGDgdjs_9546MainMenuCode_9546GDBackButtonObjects4Objects = Hashtable.newFrom({"BackButton": gdjs.MainMenuCode.GDBackButtonObjects4});
 gdjs.MainMenuCode.mapOfEmptyGDTransitionToMainMenuObjects = Hashtable.newFrom({"TransitionToMainMenu": []});
 gdjs.MainMenuCode.mapOfGDgdjs_9546MainMenuCode_9546GDTransitionToMainMenuObjects4Objects = Hashtable.newFrom({"TransitionToMainMenu": gdjs.MainMenuCode.GDTransitionToMainMenuObjects4});
-gdjs.MainMenuCode.asyncCallback72836684 = function (runtimeScene, asyncObjectsList) {
+gdjs.MainMenuCode.asyncCallback72852780 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.MainMenuCode.localVariables);
 gdjs.copyArray(asyncObjectsList.getObjects("BackButton"), gdjs.MainMenuCode.GDBackButtonObjects5);
 
@@ -2122,7 +2134,7 @@ for(var i = 0, len = gdjs.MainMenuCode.GDTitleObjects5.length ;i < len;++i) {
 }
 gdjs.MainMenuCode.localVariables.length = 0;
 }
-gdjs.MainMenuCode.idToCallbackMap.set(72836684, gdjs.MainMenuCode.asyncCallback72836684);
+gdjs.MainMenuCode.idToCallbackMap.set(72852780, gdjs.MainMenuCode.asyncCallback72852780);
 gdjs.MainMenuCode.eventsList29 = function(runtimeScene) {
 
 {
@@ -2133,7 +2145,7 @@ gdjs.MainMenuCode.eventsList29 = function(runtimeScene) {
 const asyncObjectsList = new gdjs.LongLivedObjectsList();
 asyncObjectsList.backupLocalVariablesContainers(gdjs.MainMenuCode.localVariables);
 for (const obj of gdjs.MainMenuCode.GDBackButtonObjects4) asyncObjectsList.addObject("BackButton", obj);
-runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(0.15), (runtimeScene) => (gdjs.MainMenuCode.asyncCallback72836684(runtimeScene, asyncObjectsList)), 72836684, asyncObjectsList);
+runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(0.15), (runtimeScene) => (gdjs.MainMenuCode.asyncCallback72852780(runtimeScene, asyncObjectsList)), 72852780, asyncObjectsList);
 }
 }
 
@@ -2151,7 +2163,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.isMouseButtonPressed(runtimeScene, "Left");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72833604);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72849700);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -2212,7 +2224,7 @@ for (var i = 0, k = 0, l = gdjs.MainMenuCode.GDBackButtonObjects4.length;i<l;++i
 gdjs.MainMenuCode.GDBackButtonObjects4.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72835868);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72851964);
 }
 }
 }
@@ -2253,7 +2265,7 @@ for (var i = 0, k = 0, l = gdjs.MainMenuCode.GDTransitionToMainMenuObjects3.leng
 gdjs.MainMenuCode.GDTransitionToMainMenuObjects3.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72835236);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72851332);
 }
 }
 if (isConditionTrue_0) {
@@ -2393,7 +2405,7 @@ gdjs.MainMenuCode.mapOfGDgdjs_9546MainMenuCode_9546GDControlsObjects4Objects = H
 gdjs.MainMenuCode.mapOfGDgdjs_9546MainMenuCode_9546GDPlayer1ControlsButtonObjects4Objects = Hashtable.newFrom({"Player1ControlsButton": gdjs.MainMenuCode.GDPlayer1ControlsButtonObjects4});
 gdjs.MainMenuCode.mapOfGDgdjs_9546MainMenuCode_9546GDPlayer2ControlsButtonObjects4Objects = Hashtable.newFrom({"Player2ControlsButton": gdjs.MainMenuCode.GDPlayer2ControlsButtonObjects4});
 gdjs.MainMenuCode.mapOfGDgdjs_9546MainMenuCode_9546GDBackButtonObjects4Objects = Hashtable.newFrom({"BackButton": gdjs.MainMenuCode.GDBackButtonObjects4});
-gdjs.MainMenuCode.asyncCallback72847228 = function (runtimeScene, asyncObjectsList) {
+gdjs.MainMenuCode.asyncCallback72863324 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.MainMenuCode.localVariables);
 gdjs.copyArray(runtimeScene.getObjects("ByButton"), gdjs.MainMenuCode.GDByButtonObjects4);
 gdjs.copyArray(asyncObjectsList.getObjects("ControlsButton"), gdjs.MainMenuCode.GDControlsButtonObjects4);
@@ -2483,7 +2495,7 @@ for(var i = 0, len = gdjs.MainMenuCode.GDTitleObjects4.length ;i < len;++i) {
 }
 gdjs.MainMenuCode.localVariables.length = 0;
 }
-gdjs.MainMenuCode.idToCallbackMap.set(72847228, gdjs.MainMenuCode.asyncCallback72847228);
+gdjs.MainMenuCode.idToCallbackMap.set(72863324, gdjs.MainMenuCode.asyncCallback72863324);
 gdjs.MainMenuCode.eventsList34 = function(runtimeScene) {
 
 {
@@ -2494,7 +2506,7 @@ gdjs.MainMenuCode.eventsList34 = function(runtimeScene) {
 const asyncObjectsList = new gdjs.LongLivedObjectsList();
 asyncObjectsList.backupLocalVariablesContainers(gdjs.MainMenuCode.localVariables);
 for (const obj of gdjs.MainMenuCode.GDControlsButtonObjects3) asyncObjectsList.addObject("ControlsButton", obj);
-runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(0.15), (runtimeScene) => (gdjs.MainMenuCode.asyncCallback72847228(runtimeScene, asyncObjectsList)), 72847228, asyncObjectsList);
+runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(0.15), (runtimeScene) => (gdjs.MainMenuCode.asyncCallback72863324(runtimeScene, asyncObjectsList)), 72863324, asyncObjectsList);
 }
 }
 
@@ -2514,7 +2526,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.isMouseButtonPressed(runtimeScene, "Left");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72843036);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72859132);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -2612,7 +2624,7 @@ for (var i = 0, k = 0, l = gdjs.MainMenuCode.GDControlsButtonObjects3.length;i<l
 gdjs.MainMenuCode.GDControlsButtonObjects3.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72846356);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72862452);
 }
 }
 }
@@ -2653,7 +2665,7 @@ for (var i = 0, k = 0, l = gdjs.MainMenuCode.GDTransitionToControlsObjects2.leng
 gdjs.MainMenuCode.GDTransitionToControlsObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72851500);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72867596);
 }
 }
 if (isConditionTrue_0) {
@@ -2717,7 +2729,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.cursorOnObject(gdjs.MainMenuCode.mapOfGDgdjs_9546MainMenuCode_9546GDByButtonObjects3Objects, runtimeScene, true, false);
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72853020);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72869116);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -2775,7 +2787,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.cursorOnObject(gdjs.MainMenuCode.mapOfGDgdjs_9546MainMenuCode_9546GDByButtonObjects2Objects, runtimeScene, true, true);
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72854524);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72870620);
 }
 }
 if (isConditionTrue_0) {
@@ -2806,7 +2818,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.isMouseButtonPressed(runtimeScene, "Left");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72856012);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(72872108);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -3033,17 +3045,17 @@ gdjs.MainMenuCode.eventsList40(runtimeScene);
 }
 
 
-};gdjs.MainMenuCode.userFunc0x33b1100 = function GDJSInlineCode(runtimeScene) {
+};gdjs.MainMenuCode.userFunc0x33c8bd8 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
 const game=runtimeScene.getGame();
 if(!game.__ui){
 const catalog={
-az:{tag:'SƏNİN ARENAN',title:'Pirate Strike',subtitle:'Döyüşə hazır ol',bot:'Botla oyna',friend:'Dostla oyna',language:'Dil',settings:'Ayarlar',credits:'Müəlliflər',back:'Geri',resume:'Davam et',menu:'Əsas menyu',pause:'Fasilə',attack:'VUR',jump:'TULLAN',block:'QALXAN',sword:'QILINC',dash:'YAYIN',help:'İdarə',rotate:'Telefonu üfüqi çevir',rotateHint:'Oynamaq üçün üfüqi ekran lazımdır',you:'Sən',opponent:'Rəqib',lives:'həyat',damage:'Zərər',ready:'Hazırlaş…',finished:'Döyüş bitdi',win:'Qalib gəldin!',lose:'Bu dəfə rəqib qalib gəldi',again:'Yenidən oyna',practice:'Botla məşq',duel:'Dostla döyüş',hint:'Hərəkət edərkən də tullanıb vura bilərsən.',helpText:'◀ ▶ ilə hərəkət et. ▲ ▼ hücumun istiqamətini seçir. VUR — yaxın zərbə; TULLAN — tək və ikiqat tullanma; QALXAN — müdafiə; QILINC — uzaq hücum; YAYIN — sürətli yayınma. Platformadan enmək üçün ▼ düyməsinə iki dəfə toxun.',online:'Dostla oyna',onlineHint:'Otaq yarat və kodu dostuna göndər. Dostun eyni tətbiqdən qoşulsun.',create:'Otaq yarat',join:'Otağa qoşul',code:'Otaq kodu',codeHint:'8 simvolluq kod',start:'Döyüşü başlat',leave:'Otaqdan çıx',close:'Geri',server:'Bağlantı ayarları',serverLabel:'Server ünvanı',serverHint:'Normal oyunda bunu dəyişməyə ehtiyac yoxdur.',roomCode:'Otaq kodu:',waiting:'Dostunu gözləyir…',connected:'Qoşuldu',connecting:'Qoşulur…',offline:'Bağlantı yoxdur',joinWait:'Qoşuldun. Dostun döyüşü başlatsın.',hostReady:'Dostun qoşuldu. Döyüşü başlada bilərsən.',invalidCode:'8 simvolluq otaq kodunu yaz.',invalidServer:'Server ünvanı düzgün deyil.',unavailable:'Onlayn xidmətə qoşulmaq olmadı. Server hələ aktiv olmaya bilər; bir az sonra yenidən yoxla.',disconnected:'Bağlantı kəsildi. Yenidən qoşul.',peerLeft:'Dostunun bağlantısı kəsildi.',endedWait:'Döyüş bitdi. Yeni döyüş başlada bilərsiniz.',left:'Otaqdan çıxdın.',pausedRemote:'Dostun fasilə verib',copy:'Kodu kopyala',copied:'Kod kopyalandı',char:'Döyüşçün',blue:'Mavi',red:'Qırmızı',difficulty:'Çətinlik',easy:'Asan',normal:'Normal',hard:'Çətin',sound:'Səs',on:'Açıq',off:'Bağlı'},
-en:{tag:'YOUR ARENA',title:'Pirate Strike',subtitle:'Get ready to fight',bot:'Play vs bot',friend:'Play with a friend',language:'Language',settings:'Settings',credits:'Credits',back:'Back',resume:'Resume',menu:'Main menu',pause:'Paused',attack:'ATTACK',jump:'JUMP',block:'BLOCK',sword:'SWORD',dash:'DASH',help:'Controls',rotate:'Turn your phone sideways',rotateHint:'Use landscape to play',you:'You',opponent:'Opponent',lives:'lives',damage:'Damage',ready:'Get ready…',finished:'Match finished',win:'You won!',lose:'Your opponent won this round',again:'Play again',practice:'Practice vs bot',duel:'Friend duel',hint:'You can jump and attack while moving.',helpText:'◀ ▶ move. ▲ ▼ aim your attack. ATTACK — close combat; JUMP — single and double jump; BLOCK — defend; SWORD — ranged attack; DASH — evade quickly. Tap ▼ twice to drop through a platform.',online:'Play with a friend',onlineHint:'Create a room and send your friend the code. Join from the same app.',create:'Create room',join:'Join room',code:'Room code',codeHint:'8-character code',start:'Start fight',leave:'Leave room',close:'Back',server:'Connection settings',serverLabel:'Server address',serverHint:'You normally do not need to change this.',roomCode:'Room code:',waiting:'Waiting for your friend…',connected:'Connected',connecting:'Connecting…',offline:'Not connected',joinWait:'Connected. Let your friend start the fight.',hostReady:'Your friend joined. You can start the fight.',invalidCode:'Enter the 8-character room code.',invalidServer:'The server address is invalid.',unavailable:'Cannot reach the online service. The server may not be active yet; please try again later.',disconnected:'Connection lost. Please reconnect.',peerLeft:'Your friend disconnected.',endedWait:'Match finished. You can start another fight.',left:'You left the room.',pausedRemote:'Your friend paused',copy:'Copy code',copied:'Code copied',char:'Your fighter',blue:'Blue',red:'Red',difficulty:'Difficulty',easy:'Easy',normal:'Normal',hard:'Hard',sound:'Sound',on:'On',off:'Off'},
-tr:{tag:'SENİN ARENAN',title:'Pirate Strike',subtitle:'Dövüşe hazır ol',bot:'Bota karşı oyna',friend:'Arkadaşınla oyna',language:'Dil',settings:'Ayarlar',credits:'Emeği geçenler',back:'Geri',resume:'Devam et',menu:'Ana menü',pause:'Duraklatıldı',attack:'VUR',jump:'ZIPLA',block:'KORUN',sword:'KILIÇ',dash:'SIYRIL',help:'Kontroller',rotate:'Telefonu yatay çevir',rotateHint:'Oynamak için yatay ekranı kullan',you:'Sen',opponent:'Rakip',lives:'can',damage:'Hasar',ready:'Hazırlan…',finished:'Dövüş bitti',win:'Kazandın!',lose:'Bu turu rakibin kazandı',again:'Tekrar oyna',practice:'Botla antrenman',duel:'Arkadaşla düello',hint:'Hareket ederken zıplayıp vurabilirsin.',helpText:'◀ ▶ hareket. ▲ ▼ saldırı yönü. VUR — yakın saldırı; ZIPLA — tek ve çift zıplama; KORUN — savunma; KILIÇ — uzak saldırı; SIYRIL — hızlı kaçış. Platformdan inmek için ▼ düğmesine iki kez dokun.',online:'Arkadaşınla oyna',onlineHint:'Oda oluştur ve kodu arkadaşına gönder. Aynı uygulamadan katılsın.',create:'Oda oluştur',join:'Odaya katıl',code:'Oda kodu',codeHint:'8 karakterli kod',start:'Dövüşü başlat',leave:'Odadan çık',close:'Geri',server:'Bağlantı ayarları',serverLabel:'Sunucu adresi',serverHint:'Normalde bunu değiştirmen gerekmez.',roomCode:'Oda kodu:',waiting:'Arkadaşın bekleniyor…',connected:'Bağlandı',connecting:'Bağlanıyor…',offline:'Bağlantı yok',joinWait:'Bağlandın. Arkadaşın dövüşü başlatsın.',hostReady:'Arkadaşın katıldı. Dövüşü başlatabilirsin.',invalidCode:'8 karakterli oda kodunu yaz.',invalidServer:'Sunucu adresi geçersiz.',unavailable:'Çevrimiçi hizmete ulaşılamadı. Sunucu henüz etkin olmayabilir; daha sonra tekrar dene.',disconnected:'Bağlantı kesildi. Tekrar bağlan.',peerLeft:'Arkadaşının bağlantısı kesildi.',endedWait:'Dövüş bitti. Yeni dövüş başlatabilirsiniz.',left:'Odadan çıktın.',pausedRemote:'Arkadaşın oyunu duraklattı',copy:'Kodu kopyala',copied:'Kod kopyalandı',char:'Dövüşçün',blue:'Mavi',red:'Kırmızı',difficulty:'Zorluk',easy:'Kolay',normal:'Normal',hard:'Zor',sound:'Ses',on:'Açık',off:'Kapalı'},
-ru:{tag:'ТВОЯ АРЕНА',title:'Pirate Strike',subtitle:'Приготовься к бою',bot:'Играть с ботом',friend:'Играть с другом',language:'Язык',settings:'Настройки',credits:'Авторы',back:'Назад',resume:'Продолжить',menu:'Главное меню',pause:'Пауза',attack:'УДАР',jump:'ПРЫЖОК',block:'БЛОК',sword:'МЕЧ',dash:'РЫВОК',help:'Управление',rotate:'Поверните телефон',rotateHint:'Играйте в горизонтальном режиме',you:'Вы',opponent:'Соперник',lives:'жизни',damage:'Урон',ready:'Приготовьтесь…',finished:'Бой окончен',win:'Вы победили!',lose:'В этом раунде победил соперник',again:'Играть снова',practice:'Тренировка с ботом',duel:'Бой с другом',hint:'Можно прыгать и бить на ходу.',helpText:'◀ ▶ — движение. ▲ ▼ — направление атаки. УДАР — ближний бой; ПРЫЖОК — одинарный и двойной; БЛОК — защита; МЕЧ — дальняя атака; РЫВОК — уклонение. Дважды нажмите ▼, чтобы спуститься с платформы.',online:'Играть с другом',onlineHint:'Создайте комнату и отправьте код другу. Пусть он войдёт из того же приложения.',create:'Создать комнату',join:'Войти в комнату',code:'Код комнаты',codeHint:'Код из 8 символов',start:'Начать бой',leave:'Выйти из комнаты',close:'Назад',server:'Настройки подключения',serverLabel:'Адрес сервера',serverHint:'Обычно менять его не нужно.',roomCode:'Код комнаты:',waiting:'Ожидание друга…',connected:'Подключено',connecting:'Подключение…',offline:'Нет подключения',joinWait:'Вы подключились. Друг должен начать бой.',hostReady:'Друг подключился. Можно начинать бой.',invalidCode:'Введите код из 8 символов.',invalidServer:'Неверный адрес сервера.',unavailable:'Онлайн-сервис недоступен. Возможно, сервер ещё не запущен; попробуйте позже.',disconnected:'Связь потеряна. Подключитесь снова.',peerLeft:'Друг отключился.',endedWait:'Бой окончен. Можно начать новый.',left:'Вы вышли из комнаты.',pausedRemote:'Друг поставил игру на паузу',copy:'Копировать код',copied:'Код скопирован',char:'Ваш боец',blue:'Синий',red:'Красный',difficulty:'Сложность',easy:'Легко',normal:'Обычно',hard:'Сложно',sound:'Звук',on:'Вкл.',off:'Выкл.'},
-pl:{tag:'TWOJA ARENA',title:'Pirate Strike',subtitle:'Przygotuj się do walki',bot:'Graj z botem',friend:'Graj ze znajomym',language:'Język',settings:'Ustawienia',credits:'Twórcy',back:'Wstecz',resume:'Wznów',menu:'Menu główne',pause:'Pauza',attack:'ATAK',jump:'SKOK',block:'BLOK',sword:'MIECZ',dash:'UNIK',help:'Sterowanie',rotate:'Obróć telefon poziomo',rotateHint:'Graj w orientacji poziomej',you:'Ty',opponent:'Przeciwnik',lives:'życia',damage:'Obrażenia',ready:'Przygotuj się…',finished:'Koniec walki',win:'Wygrywasz!',lose:'Przeciwnik wygrał tę rundę',again:'Zagraj ponownie',practice:'Trening z botem',duel:'Walka ze znajomym',hint:'Możesz skakać i atakować w ruchu.',helpText:'◀ ▶ — ruch. ▲ ▼ — kierunek ataku. ATAK — walka wręcz; SKOK — pojedynczy i podwójny; BLOK — obrona; MIECZ — atak dystansowy; UNIK — szybki unik. Naciśnij ▼ dwa razy, aby zejść z platformy.',online:'Graj ze znajomym',onlineHint:'Utwórz pokój i wyślij kod znajomemu. Niech dołączy z tej samej aplikacji.',create:'Utwórz pokój',join:'Dołącz do pokoju',code:'Kod pokoju',codeHint:'Kod z 8 znaków',start:'Rozpocznij walkę',leave:'Opuść pokój',close:'Wstecz',server:'Ustawienia połączenia',serverLabel:'Adres serwera',serverHint:'Zwykle nie trzeba go zmieniać.',roomCode:'Kod pokoju:',waiting:'Oczekiwanie na znajomego…',connected:'Połączono',connecting:'Łączenie…',offline:'Brak połączenia',joinWait:'Połączono. Znajomy musi rozpocząć walkę.',hostReady:'Znajomy dołączył. Możesz rozpocząć walkę.',invalidCode:'Wpisz kod z 8 znaków.',invalidServer:'Nieprawidłowy adres serwera.',unavailable:'Usługa online jest niedostępna. Serwer może nie być jeszcze aktywny; spróbuj później.',disconnected:'Utracono połączenie. Połącz się ponownie.',peerLeft:'Znajomy się rozłączył.',endedWait:'Koniec walki. Możecie zacząć kolejną.',left:'Opuszczono pokój.',pausedRemote:'Znajomy wstrzymał grę',copy:'Kopiuj kod',copied:'Kod skopiowany',char:'Twój wojownik',blue:'Niebieski',red:'Czerwony',difficulty:'Trudność',easy:'Łatwo',normal:'Normalnie',hard:'Trudno',sound:'Dźwięk',on:'Wł.',off:'Wył.'}
+az:{tag:'SƏNİN ARENAN',title:'Pirate Strike',subtitle:'Döyüşə hazır ol',bot:'Botla oyna',friend:'Dostla oyna',language:'Dil',settings:'Ayarlar',credits:'Müəlliflər',back:'Geri',resume:'Davam et',menu:'Əsas menyu',pause:'Fasilə',attack:'VUR',jump:'TULLAN',block:'QALXAN',sword:'QILINC',dash:'YAYIN',help:'İdarə',rotate:'Telefonu üfüqi çevir',rotateHint:'Oynamaq üçün üfüqi ekran lazımdır',you:'Sən',opponent:'Rəqib',lives:'həyat',damage:'Zərər',ready:'Hazırlaş…',finished:'Döyüş bitdi',win:'Qalib gəldin!',lose:'Bu dəfə rəqib qalib gəldi',again:'Yenidən oyna',practice:'Botla məşq',duel:'Dostla döyüş',hint:'Hərəkət edərkən də tullanıb vura bilərsən.',helpText:'◀ ▶ ilə hərəkət et. ▲ ▼ hücumun istiqamətini seçir. VUR — yaxın zərbə; TULLAN — tək və ikiqat tullanma; QALXAN — müdafiə; QILINC — uzaq hücum; YAYIN — sürətli yayınma. Platformadan enmək üçün ▼ düyməsinə iki dəfə toxun.',online:'Dostla oyna',onlineHint:'Otaq yarat və kodu dostuna göndər. Dostun eyni tətbiqdən qoşulsun.',create:'Otaq yarat',join:'Otağa qoşul',code:'Otaq kodu',codeHint:'8 simvolluq kod',start:'Döyüşü başlat',leave:'Otaqdan çıx',close:'Geri',server:'Bağlantı ayarları',serverLabel:'Server ünvanı',serverHint:'Normal oyunda bunu dəyişməyə ehtiyac yoxdur.',roomCode:'Otaq kodu:',waiting:'Dostunu gözləyir…',connected:'Qoşuldu',connecting:'Qoşulur…',offline:'Bağlantı yoxdur',joinWait:'Qoşuldun. Dostun döyüşü başlatsın.',hostReady:'Dostun qoşuldu. Döyüşü başlada bilərsən.',invalidCode:'8 simvolluq otaq kodunu yaz.',invalidServer:'Server ünvanı düzgün deyil.',unavailable:'Onlayn xidmətə qoşulmaq olmadı. Server hələ aktiv olmaya bilər; bir az sonra yenidən yoxla.',disconnected:'Bağlantı kəsildi. Yenidən qoşul.',peerLeft:'Dostunun bağlantısı kəsildi.',endedWait:'Döyüş bitdi. Yeni döyüş başlada bilərsiniz.',left:'Otaqdan çıxdın.',pausedRemote:'Dostun fasilə verib',copy:'Kodu kopyala',copied:'Kod kopyalandı',share:'Dostuna göndər',shared:'Kod göndərildi',char:'Döyüşçün',blue:'Mavi',red:'Qırmızı',difficulty:'Çətinlik',easy:'Asan',normal:'Normal',hard:'Çətin',sound:'Səs',on:'Açıq',off:'Bağlı'},
+en:{tag:'YOUR ARENA',title:'Pirate Strike',subtitle:'Get ready to fight',bot:'Play vs bot',friend:'Play with a friend',language:'Language',settings:'Settings',credits:'Credits',back:'Back',resume:'Resume',menu:'Main menu',pause:'Paused',attack:'ATTACK',jump:'JUMP',block:'BLOCK',sword:'SWORD',dash:'DASH',help:'Controls',rotate:'Turn your phone sideways',rotateHint:'Use landscape to play',you:'You',opponent:'Opponent',lives:'lives',damage:'Damage',ready:'Get ready…',finished:'Match finished',win:'You won!',lose:'Your opponent won this round',again:'Play again',practice:'Practice vs bot',duel:'Friend duel',hint:'You can jump and attack while moving.',helpText:'◀ ▶ move. ▲ ▼ aim your attack. ATTACK — close combat; JUMP — single and double jump; BLOCK — defend; SWORD — ranged attack; DASH — evade quickly. Tap ▼ twice to drop through a platform.',online:'Play with a friend',onlineHint:'Create a room and send your friend the code. Join from the same app.',create:'Create room',join:'Join room',code:'Room code',codeHint:'8-character code',start:'Start fight',leave:'Leave room',close:'Back',server:'Connection settings',serverLabel:'Server address',serverHint:'You normally do not need to change this.',roomCode:'Room code:',waiting:'Waiting for your friend…',connected:'Connected',connecting:'Connecting…',offline:'Not connected',joinWait:'Connected. Let your friend start the fight.',hostReady:'Your friend joined. You can start the fight.',invalidCode:'Enter the 8-character room code.',invalidServer:'The server address is invalid.',unavailable:'Cannot reach the online service. The server may not be active yet; please try again later.',disconnected:'Connection lost. Please reconnect.',peerLeft:'Your friend disconnected.',endedWait:'Match finished. You can start another fight.',left:'You left the room.',pausedRemote:'Your friend paused',copy:'Copy code',copied:'Code copied',share:'Send to a friend',shared:'Invite sent',char:'Your fighter',blue:'Blue',red:'Red',difficulty:'Difficulty',easy:'Easy',normal:'Normal',hard:'Hard',sound:'Sound',on:'On',off:'Off'},
+tr:{tag:'SENİN ARENAN',title:'Pirate Strike',subtitle:'Dövüşe hazır ol',bot:'Bota karşı oyna',friend:'Arkadaşınla oyna',language:'Dil',settings:'Ayarlar',credits:'Emeği geçenler',back:'Geri',resume:'Devam et',menu:'Ana menü',pause:'Duraklatıldı',attack:'VUR',jump:'ZIPLA',block:'KORUN',sword:'KILIÇ',dash:'SIYRIL',help:'Kontroller',rotate:'Telefonu yatay çevir',rotateHint:'Oynamak için yatay ekranı kullan',you:'Sen',opponent:'Rakip',lives:'can',damage:'Hasar',ready:'Hazırlan…',finished:'Dövüş bitti',win:'Kazandın!',lose:'Bu turu rakibin kazandı',again:'Tekrar oyna',practice:'Botla antrenman',duel:'Arkadaşla düello',hint:'Hareket ederken zıplayıp vurabilirsin.',helpText:'◀ ▶ hareket. ▲ ▼ saldırı yönü. VUR — yakın saldırı; ZIPLA — tek ve çift zıplama; KORUN — savunma; KILIÇ — uzak saldırı; SIYRIL — hızlı kaçış. Platformdan inmek için ▼ düğmesine iki kez dokun.',online:'Arkadaşınla oyna',onlineHint:'Oda oluştur ve kodu arkadaşına gönder. Aynı uygulamadan katılsın.',create:'Oda oluştur',join:'Odaya katıl',code:'Oda kodu',codeHint:'8 karakterli kod',start:'Dövüşü başlat',leave:'Odadan çık',close:'Geri',server:'Bağlantı ayarları',serverLabel:'Sunucu adresi',serverHint:'Normalde bunu değiştirmen gerekmez.',roomCode:'Oda kodu:',waiting:'Arkadaşın bekleniyor…',connected:'Bağlandı',connecting:'Bağlanıyor…',offline:'Bağlantı yok',joinWait:'Bağlandın. Arkadaşın dövüşü başlatsın.',hostReady:'Arkadaşın katıldı. Dövüşü başlatabilirsin.',invalidCode:'8 karakterli oda kodunu yaz.',invalidServer:'Sunucu adresi geçersiz.',unavailable:'Çevrimiçi hizmete ulaşılamadı. Sunucu henüz etkin olmayabilir; daha sonra tekrar dene.',disconnected:'Bağlantı kesildi. Tekrar bağlan.',peerLeft:'Arkadaşının bağlantısı kesildi.',endedWait:'Dövüş bitti. Yeni dövüş başlatabilirsiniz.',left:'Odadan çıktın.',pausedRemote:'Arkadaşın oyunu duraklattı',copy:'Kodu kopyala',copied:'Kod kopyalandı',share:'Arkadaşına gönder',shared:'Davet gönderildi',char:'Dövüşçün',blue:'Mavi',red:'Kırmızı',difficulty:'Zorluk',easy:'Kolay',normal:'Normal',hard:'Zor',sound:'Ses',on:'Açık',off:'Kapalı'},
+ru:{tag:'ТВОЯ АРЕНА',title:'Pirate Strike',subtitle:'Приготовься к бою',bot:'Играть с ботом',friend:'Играть с другом',language:'Язык',settings:'Настройки',credits:'Авторы',back:'Назад',resume:'Продолжить',menu:'Главное меню',pause:'Пауза',attack:'УДАР',jump:'ПРЫЖОК',block:'БЛОК',sword:'МЕЧ',dash:'РЫВОК',help:'Управление',rotate:'Поверните телефон',rotateHint:'Играйте в горизонтальном режиме',you:'Вы',opponent:'Соперник',lives:'жизни',damage:'Урон',ready:'Приготовьтесь…',finished:'Бой окончен',win:'Вы победили!',lose:'В этом раунде победил соперник',again:'Играть снова',practice:'Тренировка с ботом',duel:'Бой с другом',hint:'Можно прыгать и бить на ходу.',helpText:'◀ ▶ — движение. ▲ ▼ — направление атаки. УДАР — ближний бой; ПРЫЖОК — одинарный и двойной; БЛОК — защита; МЕЧ — дальняя атака; РЫВОК — уклонение. Дважды нажмите ▼, чтобы спуститься с платформы.',online:'Играть с другом',onlineHint:'Создайте комнату и отправьте код другу. Пусть он войдёт из того же приложения.',create:'Создать комнату',join:'Войти в комнату',code:'Код комнаты',codeHint:'Код из 8 символов',start:'Начать бой',leave:'Выйти из комнаты',close:'Назад',server:'Настройки подключения',serverLabel:'Адрес сервера',serverHint:'Обычно менять его не нужно.',roomCode:'Код комнаты:',waiting:'Ожидание друга…',connected:'Подключено',connecting:'Подключение…',offline:'Нет подключения',joinWait:'Вы подключились. Друг должен начать бой.',hostReady:'Друг подключился. Можно начинать бой.',invalidCode:'Введите код из 8 символов.',invalidServer:'Неверный адрес сервера.',unavailable:'Онлайн-сервис недоступен. Возможно, сервер ещё не запущен; попробуйте позже.',disconnected:'Связь потеряна. Подключитесь снова.',peerLeft:'Друг отключился.',endedWait:'Бой окончен. Можно начать новый.',left:'Вы вышли из комнаты.',pausedRemote:'Друг поставил игру на паузу',copy:'Копировать код',copied:'Код скопирован',share:'Отправить другу',shared:'Приглашение отправлено',char:'Ваш боец',blue:'Синий',red:'Красный',difficulty:'Сложность',easy:'Легко',normal:'Обычно',hard:'Сложно',sound:'Звук',on:'Вкл.',off:'Выкл.'},
+pl:{tag:'TWOJA ARENA',title:'Pirate Strike',subtitle:'Przygotuj się do walki',bot:'Graj z botem',friend:'Graj ze znajomym',language:'Język',settings:'Ustawienia',credits:'Twórcy',back:'Wstecz',resume:'Wznów',menu:'Menu główne',pause:'Pauza',attack:'ATAK',jump:'SKOK',block:'BLOK',sword:'MIECZ',dash:'UNIK',help:'Sterowanie',rotate:'Obróć telefon poziomo',rotateHint:'Graj w orientacji poziomej',you:'Ty',opponent:'Przeciwnik',lives:'życia',damage:'Obrażenia',ready:'Przygotuj się…',finished:'Koniec walki',win:'Wygrywasz!',lose:'Przeciwnik wygrał tę rundę',again:'Zagraj ponownie',practice:'Trening z botem',duel:'Walka ze znajomym',hint:'Możesz skakać i atakować w ruchu.',helpText:'◀ ▶ — ruch. ▲ ▼ — kierunek ataku. ATAK — walka wręcz; SKOK — pojedynczy i podwójny; BLOK — obrona; MIECZ — atak dystansowy; UNIK — szybki unik. Naciśnij ▼ dwa razy, aby zejść z platformy.',online:'Graj ze znajomym',onlineHint:'Utwórz pokój i wyślij kod znajomemu. Niech dołączy z tej samej aplikacji.',create:'Utwórz pokój',join:'Dołącz do pokoju',code:'Kod pokoju',codeHint:'Kod z 8 znaków',start:'Rozpocznij walkę',leave:'Opuść pokój',close:'Wstecz',server:'Ustawienia połączenia',serverLabel:'Adres serwera',serverHint:'Zwykle nie trzeba go zmieniać.',roomCode:'Kod pokoju:',waiting:'Oczekiwanie na znajomego…',connected:'Połączono',connecting:'Łączenie…',offline:'Brak połączenia',joinWait:'Połączono. Znajomy musi rozpocząć walkę.',hostReady:'Znajomy dołączył. Możesz rozpocząć walkę.',invalidCode:'Wpisz kod z 8 znaków.',invalidServer:'Nieprawidłowy adres serwera.',unavailable:'Usługa online jest niedostępna. Serwer może nie być jeszcze aktywny; spróbuj później.',disconnected:'Utracono połączenie. Połącz się ponownie.',peerLeft:'Znajomy się rozłączył.',endedWait:'Koniec walki. Możecie zacząć kolejną.',left:'Opuszczono pokój.',pausedRemote:'Znajomy wstrzymał grę',copy:'Kopiuj kod',copied:'Kod skopiowany',share:'Wyślij znajomemu',shared:'Zaproszenie wysłane',char:'Twój wojownik',blue:'Niebieski',red:'Czerwony',difficulty:'Trudność',easy:'Łatwo',normal:'Normalnie',hard:'Trudno',sound:'Dźwięk',on:'Wł.',off:'Wył.'}
 };
 const errors={az:['Otaq tapılmadı. Kodu yoxla.','Otaq doludur və ya döyüş başlayıb.','Server doludur. Bir az sonra yenidən yoxla.','Əvvəl mövcud otaqdan çıx.'],en:['Room not found. Check the code.','The room is full or the fight has started.','The server is full. Try again shortly.','Leave your current room first.'],tr:['Oda bulunamadı. Kodu kontrol et.','Oda dolu veya dövüş başladı.','Sunucu dolu. Biraz sonra tekrar dene.','Önce mevcut odadan çık.'],ru:['Комната не найдена. Проверьте код.','Комната заполнена или бой уже начался.','Сервер заполнен. Попробуйте позже.','Сначала выйдите из текущей комнаты.'],pl:['Nie znaleziono pokoju. Sprawdź kod.','Pokój jest pełny lub walka już się zaczęła.','Serwer jest pełny. Spróbuj za chwilę.','Najpierw opuść obecny pokój.']};
 for(const lang of Object.keys(catalog))for(const [i,key] of ['roomMissing','roomFull','serverFull','leaveFirst'].entries())catalog[lang][key]=errors[lang][i];
@@ -3127,7 +3139,7 @@ for(const name of ['StartCountdown','GameOverObject'])for(const obj of runtimeSc
 }
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b11a0 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c8c78 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
 const game=runtimeScene.getGame(),u=game.__ui;
@@ -3201,7 +3213,7 @@ window.addEventListener('resize',()=>{u.release();apply();if(state.opened)render
 u.apply(u.root);apply();
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b1240 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c8d18 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
 const game=runtimeScene.getGame(),u=game.__ui,input=game.getInputManager();
@@ -3279,7 +3291,7 @@ if(a.pointer!==null&&!state.suspended&&!c?.busy('Player1')&&!u.paused){
 })();
 
 };
-gdjs.MainMenuCode.userFunc0x33b12e0 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c8db8 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
 /* Combat System V2 (mobile).
@@ -3382,7 +3394,7 @@ if(button){
 }
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b1408 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c8e58 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const game=runtimeScene.getGame(),u=game.__ui;if(!u)return;
@@ -3439,7 +3451,7 @@ gdjs.MainMenuCode.userFunc0x33b1408 = function GDJSInlineCode(runtimeScene) {
  c.tip.hidden=false;c.tip.querySelector('.training-message').textContent=(Math.min(c.step+1,7))+'/7 · '+c.text(9+c.step);c.tip.querySelector('button').textContent=c.text(c.step===6?16:17);
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b14a8 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c8ee8 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const game=runtimeScene.getGame(),u=game.__ui;if(!u)return;
@@ -3463,7 +3475,7 @@ gdjs.MainMenuCode.userFunc0x33b14a8 = function GDJSInlineCode(runtimeScene) {
  if(runtimeScene.getName()==='Game'&&c.inMatch!=='original'&&!game.__online?.role)u.root.querySelector('.own-avatar').setAttribute('href',c.selected==='crab'?'Crab_Idle_0.png':c.selected==='shark'?'Shark_Idle_0.png':'Captain_Idle_0.png');
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b1548 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c8f88 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const game=runtimeScene.getGame(),u=game.__ui,c=game.__content;if(!u||!c)return;
@@ -3523,7 +3535,7 @@ gdjs.MainMenuCode.userFunc0x33b1548 = function GDJSInlineCode(runtimeScene) {
  for(const name of ['Trees','Clouds','SunObject','SeaBackground','SeaBackground2','SeaBackground3','SeaBackground4','SeaBackground5'])for(const o of runtimeScene.getObjects(name)){if(!a.hidden.has(o.getUniqueId())){o.setOpacity(0);a.hidden.add(o.getUniqueId());}}
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b15e8 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c9010 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const game=runtimeScene.getGame(),u=game.__ui;if(!u)return;
@@ -3568,7 +3580,7 @@ gdjs.MainMenuCode.userFunc0x33b15e8 = function GDJSInlineCode(runtimeScene) {
  if(!u.root.querySelector('.result-screen').hidden)u.root.querySelector('.result-again').textContent=p.run?p.t(8):u.t('again');
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b1688 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c90b0 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const game=runtimeScene.getGame(),u=game.__ui;if(!u||!game.__progress)return;
@@ -3633,7 +3645,7 @@ gdjs.MainMenuCode.userFunc0x33b1688 = function GDJSInlineCode(runtimeScene) {
  s.panel.querySelector('.selection-training').textContent=s.t(11);s.panel.querySelector('.selection-start').textContent='⚔ '+s.t(8);s.panel.querySelector('.selection-extras').textContent=s.t(12);s.extras.querySelector('.extras-close').textContent=s.t(13);
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b1710 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c9138 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const game=runtimeScene.getGame(),n=game.__online,u=game.__ui;if(!n||!u)return;
@@ -3661,7 +3673,7 @@ gdjs.MainMenuCode.userFunc0x33b1710 = function GDJSInlineCode(runtimeScene) {
  s.lobby.hidden=false;s.lobby.textContent=text;s.hud.hidden=runtimeScene.getName()!=='Game'||!n.started;s.hud.textContent=own+' : '+other;s.hud.title=text;s.hud.setAttribute('aria-label',text);
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b17b0 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c91d8 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),u=g.__ui,n=g.__online;if(!u)return;
@@ -3689,7 +3701,7 @@ gdjs.MainMenuCode.userFunc0x33b17b0 = function GDJSInlineCode(runtimeScene) {
  if(other)other.textContent=n?.role?(n.peerName||u.t('opponent')):u.t('opponent');
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b1850 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c9278 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),n=g.__online,u=g.__ui;if(!n||!u)return;
@@ -3718,7 +3730,7 @@ gdjs.MainMenuCode.userFunc0x33b1850 = function GDJSInlineCode(runtimeScene) {
  p.hud.hidden=!n.role||!n.started||runtimeScene.getName()!=='Game';
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b18f0 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c9318 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),n=g.__online,u=g.__ui;if(!n||!u)return;
@@ -3741,7 +3753,7 @@ gdjs.MainMenuCode.userFunc0x33b18f0 = function GDJSInlineCode(runtimeScene) {
  if(n.role==='host')n.panel.querySelector('.net-start').disabled=!n.peer||n.started||(s.supported&&!(s.host&&s.guest));
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b1990 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c93b8 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),n=g.__online,u=g.__ui,c=g.__captain;if(!n||!u||!c)return;
@@ -3773,7 +3785,7 @@ gdjs.MainMenuCode.userFunc0x33b1990 = function GDJSInlineCode(runtimeScene) {
  if(n.started&&s.match){const own=n.role,other=own==='host'?'guest':'host';u.root.querySelector('.own-avatar').setAttribute('href',s.profiles[s.match[own]][2]);u.root.querySelector('.other-avatar').setAttribute('href',s.profiles[s.match[other]][2]);}
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b1a20 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c9448 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),n=g.__online,u=g.__ui;if(!n||!u)return;
@@ -3808,7 +3820,7 @@ gdjs.MainMenuCode.userFunc0x33b1a20 = function GDJSInlineCode(runtimeScene) {
  for(const [i,b] of c.buttons.entries()){b.hidden=!n.role;b.textContent='💬'+(i?' '+t[0]:'')+(c.unread?' ('+c.unread+')':'');b.setAttribute('aria-label',t[0]+(c.unread?' ('+c.unread+')':''));}
 })();
 };
-gdjs.MainMenuCode.userFunc0x22ba808 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x22bbef8 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),u=g.__ui;if(!u)return;
@@ -3851,7 +3863,7 @@ gdjs.MainMenuCode.userFunc0x22ba808 = function GDJSInlineCode(runtimeScene) {
  const s=g.__pirateMenu;s.profile.textContent='⚓ '+(g.__profile?.name||u.t('you'));s.profile.setAttribute('aria-label',s.profile.textContent);s.sound.textContent=u.sound?'♫':'♪';s.sound.setAttribute('aria-label',u.t('sound')+': '+u.t(u.sound?'on':'off'));s.sound.setAttribute('aria-pressed',String(u.sound));s.training.textContent=({az:'Təlim',en:'Training',tr:'Eğitim',ru:'Обучение',pl:'Trening'})[u.lang]||'Training';
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b1ae8 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c9510 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
 /* Animation & Visual Polish V2 — menus.
@@ -3931,7 +3943,7 @@ if(hero){const key=(hero.querySelector('image')?.getAttribute('href')||'')+'|'+(
  else if(key!==s.heroKey){s.heroKey=key;hero.classList.remove('mp-swap');void hero.getBoundingClientRect();hero.classList.add('mp-swap');s.heroSwaps++;}}
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b1b88 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c95b0 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  /* Main menu v2 (living harbour lobby): menu-v2/menu-v2.js is loaded by index.html;
@@ -3940,7 +3952,7 @@ gdjs.MainMenuCode.userFunc0x33b1b88 = function GDJSInlineCode(runtimeScene) {
  if(g.__ui&&window.PirateMenuV2)window.PirateMenuV2.mount(g);
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b1c28 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c9650 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const game=runtimeScene.getGame(),n=game.__online;if(!n||n.suspended)return;
@@ -4001,7 +4013,7 @@ gdjs.MainMenuCode.userFunc0x33b1c28 = function GDJSInlineCode(runtimeScene) {
  if(n.role==='guest'&&n.lastReceived&&now-n.lastReceived>3000){n.status('connecting');}
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b1cc8 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c96f0 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),u=g.__ui,n=g.__online;if(!n||!u)return;
@@ -4021,7 +4033,7 @@ gdjs.MainMenuCode.userFunc0x33b1cc8 = function GDJSInlineCode(runtimeScene) {
  for(const id of s.previous.keys())if(!present.has(id))s.previous.delete(id);
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b1d58 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c9790 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
 if(runtimeScene.getName()!=='Game')return;
@@ -4059,7 +4071,7 @@ camera.zoom+=(targetZoom-camera.zoom)*zoomBlend;
 layer.setCameraX(camera.x);layer.setCameraY(camera.y);layer.setCameraZoom(camera.zoom);
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b1df8 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c9820 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  if(runtimeScene.getName()!=='Game'||!runtimeScene.getObjects('ArenaBackdrop').length)return;
@@ -4077,7 +4089,7 @@ gdjs.MainMenuCode.userFunc0x33b1df8 = function GDJSInlineCode(runtimeScene) {
  const smooth=runtimeScene.__mobileCamera;if(smooth){smooth.x=x;smooth.y=y;smooth.zoom=z;}
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b1e98 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c98b0 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
 const game=runtimeScene.getGame(),u=game.__ui;
@@ -4132,7 +4144,7 @@ for(const hit of state.bursts){
 }
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b1f38 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c9950 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
 /* Animation & Visual Polish V2 — fighters and combat feedback.
@@ -4272,7 +4284,7 @@ ctx.restore();
 F.frames++;const cost=performance.now()-t0;F.cost=F.cost*.9+cost*.1;
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b1fd8 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c99e0 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),u=g.__ui;if(!u)return;
@@ -4287,7 +4299,7 @@ gdjs.MainMenuCode.userFunc0x33b1fd8 = function GDJSInlineCode(runtimeScene) {
  s.ammo.textContent=u.t('sword')+' '+('●'.repeat(ammo)+'○'.repeat(3-ammo));s.ammo.setAttribute('aria-label',u.t('sword')+': '+ammo+'/3');
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b2078 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c9a80 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),n=g.__online,u=g.__ui;if(!n||!u)return;
@@ -4316,7 +4328,7 @@ gdjs.MainMenuCode.userFunc0x33b2078 = function GDJSInlineCode(runtimeScene) {
  n.recovery.tick();
 })();
 };
-gdjs.MainMenuCode.userFunc0xe43e08 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c9b20 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),u=g.__ui;if(!u)return;
@@ -4332,7 +4344,7 @@ gdjs.MainMenuCode.userFunc0xe43e08 = function GDJSInlineCode(runtimeScene) {
  gdjs.evtTools.sound.playSound(runtimeScene,lost?'GameOver.ogg':'Victory.ogg',false,50,1);
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b2140 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c9bb0 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),u=g.__ui,s=g.__selectionCards;if(!u||!s)return;
@@ -4367,7 +4379,7 @@ gdjs.MainMenuCode.userFunc0x33b2140 = function GDJSInlineCode(runtimeScene) {
  g.__premiumHero.refresh();g.__premiumHero.tick();
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b21e0 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c9c50 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  /* Mari in the Classic Arena duel. She fights on the Sailor fighter's native body (same moves, colliders, timing,
@@ -4404,7 +4416,7 @@ gdjs.MainMenuCode.userFunc0x33b21e0 = function GDJSInlineCode(runtimeScene) {
  if(on){const sailor=s.panel.querySelector('.fighter-card[data-fighter="0"]');if(sailor)sailor.setAttribute('aria-pressed','false')}
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b2280 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c9cf0 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),u=g.__ui;if(!u)return;
@@ -4434,7 +4446,7 @@ gdjs.MainMenuCode.userFunc0x33b2280 = function GDJSInlineCode(runtimeScene) {
  }
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b2320 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c9d90 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),n=g.__online,u=g.__ui;if(!n||!u)return;
@@ -4502,7 +4514,7 @@ gdjs.MainMenuCode.userFunc0x33b2320 = function GDJSInlineCode(runtimeScene) {
  q('.connection-state').textContent=u.t(n.statusKey||'offline');q('.connection-state').dataset.live=String(n.ws?.readyState===WebSocket.OPEN);
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b23b0 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c9e18 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame(),n=g.__online,u=g.__ui;if(!n||!u||!g.__connectionScreen)return;
@@ -4559,7 +4571,7 @@ gdjs.MainMenuCode.userFunc0x33b23b0 = function GDJSInlineCode(runtimeScene) {
  if(entry){q('.net-create').style.fontSize=u.t('create').length>14?'1.7cqw':'';q('.net-join').textContent=t[6];q('.net-message').dataset.quiet=String(!n.messageKey||n.messageKey==='onlineHint');q('.ref-ping').textContent=({az:'Bağlantı',en:'Ping',tr:'Bağlantı',ru:'Пинг',pl:'Ping'}[u.lang]||'Ping')+': —';}
 })();
 };
-gdjs.MainMenuCode.userFunc0x33b2450 = function GDJSInlineCode(runtimeScene) {
+gdjs.MainMenuCode.userFunc0x33c9eb8 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 (function(){
  const g=runtimeScene.getGame();if(!g.__ui||!window.PirateAdventure)return;
@@ -4571,7 +4583,7 @@ gdjs.MainMenuCode.eventsList42 = function(runtimeScene) {
 {
 
 
-gdjs.MainMenuCode.userFunc0x4149af8(runtimeScene);
+gdjs.MainMenuCode.userFunc0x3c22e58(runtimeScene);
 
 }
 
@@ -4579,7 +4591,7 @@ gdjs.MainMenuCode.userFunc0x4149af8(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x4188448(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33b82a8(runtimeScene);
 
 }
 
@@ -4587,7 +4599,7 @@ gdjs.MainMenuCode.userFunc0x4188448(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33270f8(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33b8320(runtimeScene);
 
 }
 
@@ -4595,7 +4607,7 @@ gdjs.MainMenuCode.userFunc0x33270f8(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x228d4e8(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33b8398(runtimeScene);
 
 }
 
@@ -4619,7 +4631,7 @@ gdjs.MainMenuCode.eventsList41(runtimeScene);} //End of subevents
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b1100(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c8bd8(runtimeScene);
 
 }
 
@@ -4627,7 +4639,7 @@ gdjs.MainMenuCode.userFunc0x33b1100(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b11a0(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c8c78(runtimeScene);
 
 }
 
@@ -4635,7 +4647,7 @@ gdjs.MainMenuCode.userFunc0x33b11a0(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b1240(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c8d18(runtimeScene);
 
 }
 
@@ -4643,7 +4655,7 @@ gdjs.MainMenuCode.userFunc0x33b1240(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b12e0(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c8db8(runtimeScene);
 
 }
 
@@ -4651,7 +4663,7 @@ gdjs.MainMenuCode.userFunc0x33b12e0(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b1408(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c8e58(runtimeScene);
 
 }
 
@@ -4659,7 +4671,7 @@ gdjs.MainMenuCode.userFunc0x33b1408(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b14a8(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c8ee8(runtimeScene);
 
 }
 
@@ -4667,7 +4679,7 @@ gdjs.MainMenuCode.userFunc0x33b14a8(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b1548(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c8f88(runtimeScene);
 
 }
 
@@ -4675,7 +4687,7 @@ gdjs.MainMenuCode.userFunc0x33b1548(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b15e8(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c9010(runtimeScene);
 
 }
 
@@ -4683,7 +4695,7 @@ gdjs.MainMenuCode.userFunc0x33b15e8(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b1688(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c90b0(runtimeScene);
 
 }
 
@@ -4691,7 +4703,7 @@ gdjs.MainMenuCode.userFunc0x33b1688(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b1710(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c9138(runtimeScene);
 
 }
 
@@ -4699,7 +4711,7 @@ gdjs.MainMenuCode.userFunc0x33b1710(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b17b0(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c91d8(runtimeScene);
 
 }
 
@@ -4707,7 +4719,7 @@ gdjs.MainMenuCode.userFunc0x33b17b0(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b1850(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c9278(runtimeScene);
 
 }
 
@@ -4715,7 +4727,7 @@ gdjs.MainMenuCode.userFunc0x33b1850(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b18f0(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c9318(runtimeScene);
 
 }
 
@@ -4723,7 +4735,7 @@ gdjs.MainMenuCode.userFunc0x33b18f0(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b1990(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c93b8(runtimeScene);
 
 }
 
@@ -4731,7 +4743,7 @@ gdjs.MainMenuCode.userFunc0x33b1990(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b1a20(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c9448(runtimeScene);
 
 }
 
@@ -4739,7 +4751,7 @@ gdjs.MainMenuCode.userFunc0x33b1a20(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x22ba808(runtimeScene);
+gdjs.MainMenuCode.userFunc0x22bbef8(runtimeScene);
 
 }
 
@@ -4747,7 +4759,7 @@ gdjs.MainMenuCode.userFunc0x22ba808(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b1ae8(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c9510(runtimeScene);
 
 }
 
@@ -4755,7 +4767,7 @@ gdjs.MainMenuCode.userFunc0x33b1ae8(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b1b88(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c95b0(runtimeScene);
 
 }
 
@@ -4763,7 +4775,7 @@ gdjs.MainMenuCode.userFunc0x33b1b88(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b1c28(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c9650(runtimeScene);
 
 }
 
@@ -4771,7 +4783,7 @@ gdjs.MainMenuCode.userFunc0x33b1c28(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b1cc8(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c96f0(runtimeScene);
 
 }
 
@@ -4779,7 +4791,7 @@ gdjs.MainMenuCode.userFunc0x33b1cc8(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b1d58(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c9790(runtimeScene);
 
 }
 
@@ -4787,7 +4799,7 @@ gdjs.MainMenuCode.userFunc0x33b1d58(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b1df8(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c9820(runtimeScene);
 
 }
 
@@ -4795,7 +4807,7 @@ gdjs.MainMenuCode.userFunc0x33b1df8(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b1e98(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c98b0(runtimeScene);
 
 }
 
@@ -4803,7 +4815,7 @@ gdjs.MainMenuCode.userFunc0x33b1e98(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b1f38(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c9950(runtimeScene);
 
 }
 
@@ -4811,7 +4823,7 @@ gdjs.MainMenuCode.userFunc0x33b1f38(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b1fd8(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c99e0(runtimeScene);
 
 }
 
@@ -4819,7 +4831,7 @@ gdjs.MainMenuCode.userFunc0x33b1fd8(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b2078(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c9a80(runtimeScene);
 
 }
 
@@ -4827,7 +4839,7 @@ gdjs.MainMenuCode.userFunc0x33b2078(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0xe43e08(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c9b20(runtimeScene);
 
 }
 
@@ -4835,7 +4847,7 @@ gdjs.MainMenuCode.userFunc0xe43e08(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b2140(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c9bb0(runtimeScene);
 
 }
 
@@ -4843,7 +4855,7 @@ gdjs.MainMenuCode.userFunc0x33b2140(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b21e0(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c9c50(runtimeScene);
 
 }
 
@@ -4851,7 +4863,7 @@ gdjs.MainMenuCode.userFunc0x33b21e0(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b2280(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c9cf0(runtimeScene);
 
 }
 
@@ -4859,7 +4871,7 @@ gdjs.MainMenuCode.userFunc0x33b2280(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b2320(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c9d90(runtimeScene);
 
 }
 
@@ -4867,7 +4879,7 @@ gdjs.MainMenuCode.userFunc0x33b2320(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b23b0(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c9e18(runtimeScene);
 
 }
 
@@ -4875,7 +4887,7 @@ gdjs.MainMenuCode.userFunc0x33b23b0(runtimeScene);
 {
 
 
-gdjs.MainMenuCode.userFunc0x33b2450(runtimeScene);
+gdjs.MainMenuCode.userFunc0x33c9eb8(runtimeScene);
 
 }
 

@@ -1464,7 +1464,7 @@ gdjs.copyArray(gdjs.evtsExt__ShakeObject__ShakeObject_PositionAngle.ShakeObject_
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = eventsFunctionContext.getOnceTriggers().triggerOnce(71730180);
+{isConditionTrue_0 = eventsFunctionContext.getOnceTriggers().triggerOnce(71744868);
 }
 }
 if (isConditionTrue_0) {
