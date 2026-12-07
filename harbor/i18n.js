@@ -4,6 +4,19 @@
  * (capture groups are re-inserted as $1, $2 …). Text joined with " · " is also translated piece by piece. */
 (()=>{'use strict';if(window.PirateHarborI18n)return;
 const exact={
+ // crew progression v2
+ '⭐ Raise star':{az:'⭐ Ulduzu artır',tr:'⭐ Yıldızı yükselt',ru:'⭐ Поднять звезду',pl:'⭐ Podnieś gwiazdkę'},
+ 'Every voyage grows the whole crew':{az:'Hər səfər bütün ekipajı inkişaf etdirir',tr:'Her sefer tüm tayfayı geliştirir',ru:'Каждое плавание развивает всю команду',pl:'Każdy rejs rozwija całą załogę'},
+ 'Applied automatically · the whole crew earns 30%':{az:'Avtomatik verilir · bütün ekipaj 30% alır',tr:'Otomatik verilir · tüm tayfa %30 kazanır',ru:'Начисляется сразу · вся команда получает 30%',pl:'Naliczane od razu · cała załoga dostaje 30%'},
+ 'Iron hide':{az:'Dəmir dəri',tr:'Demir deri',ru:'Железная шкура',pl:'Żelazna skóra'},
+ 'Keen blade':{az:'Kəskin bıçaq',tr:'Keskin kılıç',ru:'Острый клинок',pl:'Ostre ostrze'},
+ 'Sea wolf':{az:'Dəniz qurdu',tr:'Deniz kurdu',ru:'Морской волк',pl:'Wilk morski'},
+ 'Living legend':{az:'Canlı əfsanə',tr:'Yaşayan efsane',ru:'Живая легенда',pl:'Żywa legenda'},
+ '+5% health':{az:'+5% can',tr:'+%5 can',ru:'+5% здоровья',pl:'+5% zdrowia'},
+ '+5% attack':{az:'+5% zərbə',tr:'+%5 saldırı',ru:'+5% атаки',pl:'+5% ataku'},
+ '+2% defence':{az:'+2% müdafiə',tr:'+%2 savunma',ru:'+2% защиты',pl:'+2% obrony'},
+ 'Unlocked':{az:'Açılıb',tr:'Açıldı',ru:'Открыто',pl:'Odblokowane'},
+ 'First Adventure clear: +3. Boss: +4. Full replay: +1. The rest of the crew: +1 per first clear and boss. Arena, sea battles, Siege, Runner, daily reward and tavern contracts: +1 to the hero at the helm.':{az:'İlk Macəra keçidi: +3. Boss: +4. Tam təkrar: +1. Ekipajın qalanı: hər ilk keçid və boss üçün +1. Arena, dəniz döyüşləri, Qala mühasirəsi, Qaçış, gündəlik mükafat və meyxana tapşırıqları: sükandakı qəhrəmana +1.',tr:'İlk Macera geçişi: +3. Boss: +4. Tam tekrar: +1. Tayfanın geri kalanı: her ilk geçiş ve boss için +1. Arena, deniz savaşları, Kuşatma, Koşu, günlük ödül ve meyhane görevleri: dümendeki kahramana +1.',ru:'Первое прохождение: +3. Босс: +4. Полный повтор: +1. Остальная команда: +1 за каждое первое прохождение и босса. Арена, морские бои, Осада, Забег, ежедневная награда и задания таверны: +1 герою у штурвала.',pl:'Pierwsze przejście: +3. Boss: +4. Pełna powtórka: +1. Reszta załogi: +1 za każde pierwsze przejście i bossa. Arena, bitwy morskie, Oblężenie, Bieg, nagroda dzienna i zlecenia tawerny: +1 dla bohatera przy sterze.'},
  // rarity / roles / weapons / slots
  'Legendary':{az:'Əfsanəvi',tr:'Efsanevi',ru:'Легендарный',pl:'Legendarny'},
  'Epic':{az:'Epik',tr:'Destansı',ru:'Эпический',pl:'Epicki'},
@@ -148,6 +161,8 @@ const exact={
  'Preparing Sunset Freeport…':{az:'Liman hazırlanır…',tr:'Liman hazırlanıyor…',ru:'Готовим гавань…',pl:'Przygotowujemy port…'}
 };
 const rx=[
+ [/^Level (\d+)$/,{az:'Səviyyə $1',tr:'Seviye $1',ru:'Уровень $1',pl:'Poziom $1'}],
+ [/^Level (\d+) reward$/,{az:'$1-ci səviyyə hədiyyəsi',tr:'$1. seviye ödülü',ru:'Награда уровня $1',pl:'Nagroda poziomu $1'}],
  [/^Lv\. (\d+)$/,{az:'Səv. $1',tr:'Sv. $1',ru:'Ур. $1',pl:'Poz. $1'}],
  [/^(\d+) \/ (\d+) XP$/,{az:'$1 / $2 XP',tr:'$1 / $2 XP',ru:'$1 / $2 опыта',pl:'$1 / $2 PD'}],
  [/^LEVEL (\d+) · NEXT VOYAGE BONUS$/,{az:'SƏVİYYƏ $1 · NÖVBƏTİ SƏFƏR BONUSU',tr:'SEVİYE $1 · SONRAKİ SEFER BONUSU',ru:'УРОВЕНЬ $1 · БОНУС СЛЕДУЮЩЕГО ПЛАВАНИЯ',pl:'POZIOM $1 · PREMIA NASTĘPNEGO REJSU'}],

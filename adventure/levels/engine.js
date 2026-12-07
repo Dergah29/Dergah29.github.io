@@ -667,7 +667,7 @@ class LevelRun{
   const grid=document.createElement('div');grid.className='pl-stats';
   for(const [k,v] of [[this.t('gold'),stats.gold],[this.t('time'),mm+':'+ss],[this.t('enemies'),stats.kills+' / '+stats.enemies],[this.t('chests'),stats.chests+' / '+stats.chestTotal],[this.t('secrets'),stats.secrets+' / '+stats.secretTotal]]){const a=document.createElement('span');a.textContent=k;const b=document.createElement('b');b.textContent=v;grid.append(a,b)}
   card.append(grid);
-  if(this.lastHeroReward){const n=document.createElement('p');n.textContent='+'+this.lastHeroReward.xp+' XP · +'+this.lastHeroReward.fragments+' hero fragments';card.append(n)}
+  if(this.lastHeroReward){for(const line of window.PirateHeroProgress?.rewardLines?.(this.lastHeroReward,this.lang)||['+'+this.lastHeroReward.xp+' XP · +'+this.lastHeroReward.fragments+' hero fragments']){const n=document.createElement('p');n.textContent=line;if(/⬆/.test(line)){n.style.color='#9ff0c8';n.style.fontWeight='800'}card.append(n)}}
   if(bonus>0){const n=document.createElement('p');n.className='pl-bonus';n.textContent=({en:'First clear bonus',az:'İlk keçid bonusu',tr:'İlk bitiriş bonusu',ru:'Бонус за первое прохождение',pl:'Premia za pierwsze przejście'}[this.lang]||'First clear bonus')+': +'+bonus;n.style.color='#ffd76a';card.append(n)}
   // past the last installed level (10) the next stop is the Endless Sea, not a "Level 11"
   const nextPlayable=unlockedNext&&(window.PirateLevels?.isPlayable?.(unlockedNext)??true);

@@ -65,26 +65,54 @@ function create(opts={}){
 
  const XP_CAP=4940,STAR_COST=[0,10,20,35,55];
  const nextXP=l=>80+20*(l-1);
+ /* crew balance v2: every clear grows the whole crew; the hero at the helm grows most */
+ const CLEAR_XP=n=>80+15*(n-1),CLEAR_FR=3,BOSS_XP=120,BOSS_FR=4,REPLAY_XP=40,REPLAY_FR=1,CREW_SHARE=.3;
+ const PERKS=[[5,'hp',.05],[10,'atk',.05],[15,'hp',.05],[20,'dr',.02]];
+ const ACTIVITY={arena:[30,1,8],naval:[30,1,5],navy:[25,1,6],siege:[25,1,6],runner:[20,1,6],endless:[40,1,5],tavern:[15,0,10],contract:[50,1,10],daily:[80,2,1]};
+ const levelOf=x=>{let level=1;while(level<20&&x>=nextXP(level)){x-=nextXP(level);level++}return level};
  function progressStats(level=1,star=1,mode='arena'){
   if(mode!=='adventure')return{hp:100,atk:23,dr:0};level=Math.max(1,Math.min(20,Math.floor(Number(level)||1)));star=Math.max(1,Math.min(5,Math.floor(Number(star)||1)));
-  return{hp:100*(1+.006*(level-1)+.015*(star-1)),atk:23*(1+.004*(level-1)+.01*(star-1)),dr:Math.min(.05,.001*(level-1)+.005*(star-1))};
+  let hp=1+.006*(level-1)+.015*(star-1),atk=1+.004*(level-1)+.01*(star-1),dr=Math.min(.05,.001*(level-1)+.005*(star-1));
+  for(const [l,k,v] of PERKS)if(level>=l){if(k==='dr')dr=Math.min(.07,dr+v);else if(k==='hp')hp*=1+v;else atk*=1+v}
+  return{hp:100*hp,atk:23*atk,dr};
  }
  function validProgress(p){
   if(!dict(p)||p.schema!==1||!dict(p.heroes)||!dict(p.claims)||!dict(p.runs)||!dict(p.migration)||typeof p.migration.done!=='boolean')return false;
   for(const h of HEROES){const r=p.heroes[h];if(!dict(r)||!Number.isInteger(r.xpTotal)||r.xpTotal<0||r.xpTotal>XP_CAP||!Number.isInteger(r.star)||r.star<1||r.star>5||!Number.isInteger(r.fragments)||r.fragments<0||r.fragments>MAX)return false}
-  for(const [key,r] of Object.entries(p.runs))if(!dict(r)||!Number.isInteger(r.level)||String(r.level)!==key||r.level<1||r.level>100||typeof r.id!=='string'||!r.id||r.id.length>160||!HEROES.includes(r.hero)||r.balanceVersion!==1||typeof r.claimed!=='boolean'||typeof r.eligible!=='boolean'||!dict(r.stats)||!Number.isFinite(r.stats.hp)||r.stats.hp<100||r.stats.hp>125||!Number.isFinite(r.stats.atk)||r.stats.atk<23||r.stats.atk>30||!Number.isFinite(r.stats.dr)||r.stats.dr<0||r.stats.dr>.05)return false;
+  for(const [key,r] of Object.entries(p.runs))if(!dict(r)||!Number.isInteger(r.level)||String(r.level)!==key||r.level<1||r.level>100||typeof r.id!=='string'||!r.id||r.id.length>160||!HEROES.includes(r.hero)||r.balanceVersion!==1||typeof r.claimed!=='boolean'||typeof r.eligible!=='boolean'||!dict(r.stats)||!Number.isFinite(r.stats.hp)||r.stats.hp<100||r.stats.hp>135||!Number.isFinite(r.stats.atk)||r.stats.atk<23||r.stats.atk>32||!Number.isFinite(r.stats.dr)||r.stats.dr<0||r.stats.dr>.07)return false;
   return true;
  }
- function ensureProgress(s){return s.heroProgress||(s.heroProgress={schema:1,heroes:Object.fromEntries(HEROES.map(h=>[h,{xpTotal:0,star:1,fragments:0}])),claims:{},runs:{},migration:{done:false}})}
- function heroView(s,hero){if(!HEROES.includes(hero))return null;const h=s.heroProgress?.heroes?.[hero]||{xpTotal:0,star:1,fragments:0};let level=1,xp=h.xpTotal;while(level<20&&xp>=nextXP(level)){xp-=nextXP(level);level++}return{owned:true,level,star:h.star,xp:level===20?0:xp,totalXP:h.xpTotal,fragments:h.fragments}}
+ function ensureProgress(s){return s.heroProgress||(s.heroProgress={schema:1,heroes:Object.fromEntries(HEROES.map(h=>[h,{xpTotal:0,star:1,fragments:0}])),claims:{},runs:{},migration:{done:false},crew:2})}
+ function heroView(s,hero){if(!HEROES.includes(hero))return null;const h=s.heroProgress?.heroes?.[hero]||{xpTotal:0,star:1,fragments:0};let level=1,xp=h.xpTotal;while(level<20&&xp>=nextXP(level)){xp-=nextXP(level);level++}return{owned:true,level,star:h.star,xp:level===20?0:xp,totalXP:h.xpTotal,fragments:h.fragments,canStar:h.star<5&&h.fragments>=STAR_COST[h.star]}}
  function migrationPreview(s){if(s._blocked)return{pending:false,xp:0,fragments:0,code:'storage'};if(s.heroProgress?.migration.done)return{pending:false,xp:0,fragments:0};const claims=s.heroProgress?.claims||{},events=[];let xp=0,fragments=0;
-  for(let n=1;n<=10;n++){if((s.earned['L'+n]?.clear||levelDone(n))&&!claims['L'+n]){const a=150+25*(n-1);xp+=a;fragments+=2;events.push(['L'+n,a,2])}if(BOSS[n]&&s.earned['L'+n]?.boss&&!claims['bossL'+n]){xp+=200;fragments+=4;events.push(['bossL'+n,200,4])}}return{pending:xp>0,xp,fragments,events};
+  for(let n=1;n<=10;n++){if((s.earned['L'+n]?.clear||levelDone(n))&&!claims['L'+n]){const a=CLEAR_XP(n);xp+=a;fragments+=CLEAR_FR;events.push(['L'+n,a,CLEAR_FR])}if(BOSS[n]&&s.earned['L'+n]?.boss&&!claims['bossL'+n]){xp+=BOSS_XP;fragments+=BOSS_FR;events.push(['bossL'+n,BOSS_XP,BOSS_FR])}}return{pending:xp>0,xp,fragments,events};
  }
  function addHeroReward(p,hero,xp,fragments){const h=p.heroes[hero],before=h.xpTotal,prev=h.fragments;h.xpTotal=Math.min(XP_CAP,h.xpTotal+xp);h.fragments=Math.min(MAX,h.fragments+fragments);return{xp:h.xpTotal-before,fragments:h.fragments-prev}}
- function progressCompletion(s,n,token,first,boss){const p=ensureProgress(s),r=p.runs[n];if(!r||r.id!==token?.id||r.hero!==token?.hero||r.level!==n)return{ok:false,code:'run'};if(r.claimed)return{ok:true,xp:0,fragments:0};let xp=0,fragments=0;
-  if(first&&!p.claims['L'+n]){xp+=150+25*(n-1);fragments+=2;p.claims['L'+n]=1}else if(r.eligible){xp+=80;fragments++}if(boss&&!p.claims['bossL'+n]){xp+=200;fragments+=4;p.claims['bossL'+n]=1}const applied=addHeroReward(p,r.hero,xp,fragments);r.claimed=true;return{ok:true,...applied};
+ const helm=()=>{try{const h=root.PirateLevels?.hero?.();if(HEROES.includes(h))return h}catch{}return'scarlet'};
+ /** full reward for the hero who played, a share for everyone else in the crew */
+ function grantCrew(p,hero,xp,fragments,crewFragments=0){
+  const from=levelOf(p.heroes[hero].xpTotal),main=addHeroReward(p,hero,xp,fragments),share=Math.round(xp*CREW_SHARE),ups=[];
+  const to=levelOf(p.heroes[hero].xpTotal);if(to>from)ups.push({hero,from,to});
+  for(const o of HEROES){if(o===hero)continue;const f=levelOf(p.heroes[o].xpTotal);addHeroReward(p,o,share,crewFragments);const t=levelOf(p.heroes[o].xpTotal);if(t>f)ups.push({hero:o,from:f,to:t})}
+  return{hero,xp:main.xp,fragments:main.fragments,crewXP:share,crewFragments,levelFrom:from,levelTo:to,levelUps:ups};
+ }
+ /** brings older saves up to the crew system: past voyages are credited automatically */
+ function settle(s){
+  if(s._blocked)return false;const had=!!s.heroProgress,p=ensureProgress(s);let changed=!had;
+  const ready=!!opts.levelDone||typeof root.PirateLevels?.hero==='function';
+  if(!p.migration.done&&ready){const pr=migrationPreview(s),h=helm();const wasClaimed=Object.keys(p.claims).length>0;for(const [key,xp,fr] of pr.events||[]){p.claims[key]=1;grantCrew(p,h,xp,fr,1)}p.migration={done:true,hero:h,at:Date.now(),auto:true};if(!wasClaimed)p.crew=2;changed=true}
+  if(p.crew!==2&&p.migration.done){let base=0,count=0;for(const key of Object.keys(p.claims)){if(key.startsWith('bossL'))base+=BOSS_XP;else if(/^L\d+$/.test(key))base+=CLEAR_XP(+key.slice(1));else continue;count++}
+   const floor=Math.min(XP_CAP,Math.round(base*CREW_SHARE));for(const h of HEROES){const r=p.heroes[h];if(r.xpTotal<floor){r.xpTotal=floor;r.fragments=Math.min(MAX,r.fragments+count)}}p.crew=2;changed=true}
+  return changed;
+ }
+ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+ function activityIn(s,kind){const a=ACTIVITY[kind];if(!a||s._blocked)return null;settle(s);const p=s.heroProgress,day=today();if(!dict(p.daily)||p.daily.day!==day||!dict(p.daily.n))p.daily={day,n:{}};const c=p.daily.n[kind]||0;if(c>=a[2])return{capped:true,kind};p.daily.n[kind]=c+1;return Object.assign(grantCrew(p,helm(),a[0],a[1],0),{kind})}
+ const activityFor=scope=>/^A2\d{8}$/.test(scope)?'arena':/^ND\d{8}$/.test(scope)?'naval':scope==='daily'?'daily':/^TV/.test(scope)?'tavern':/^tavern-/.test(scope)?'contract':null;
+ function progressCompletion(s,n,token,first,boss){settle(s);const p=ensureProgress(s),r=p.runs[n];if(!r||r.id!==token?.id||r.hero!==token?.hero||r.level!==n)return{ok:false,code:'run'};if(r.claimed)return{ok:true,xp:0,fragments:0};let xp=0,fragments=0,crewFr=0;
+  if(first&&!p.claims['L'+n]){xp+=CLEAR_XP(n);fragments+=CLEAR_FR;crewFr++;p.claims['L'+n]=1}else if(r.eligible){xp+=REPLAY_XP;fragments+=REPLAY_FR}if(boss&&!p.claims['bossL'+n]){xp+=BOSS_XP;fragments+=BOSS_FR;crewFr++;p.claims['bossL'+n]=1}const applied=grantCrew(p,r.hero,xp,fragments,crewFr);r.claimed=true;return{ok:true,...applied};
  }
 
+ const heroOut=g=>({xp:g.xp,fragments:g.fragments,hero:g.hero,crewXP:g.crewXP||0,crewFragments:g.crewFragments||0,levelFrom:g.levelFrom,levelTo:g.levelTo,levelUps:g.levelUps||[]});
  const api={
   CLEAR,BOSS,
   balance,
@@ -97,7 +125,7 @@ function create(opts={}){
   earn(scope,id,amount){
    amount=Math.floor(Number(amount));if(!scope||id==null||!intOk(amount))return 0;
    const s=read();const g=s.earned[scope]||(s.earned[scope]={});if(g[id])return 0;
-   g[id]=1;s.stats.earned+=amount;s.gold+=amount;if(!write(s))return 0;emit({type:'earn',scope,id,amount});return amount;
+   g[id]=1;s.stats.earned+=amount;s.gold+=amount;const kind=activityFor(String(scope));let crew=null;if(kind)try{crew=activityIn(s,kind)}catch{}if(!write(s))return 0;emit({type:'earn',scope,id,amount,crew});return amount;
   },
   /** pay only the improvement over the best amount ever paid for scope/id (used for whole-run totals) */
   earnBest(scope,id,amount){
@@ -110,7 +138,7 @@ function create(opts={}){
    const s=read(),scope='L'+n,g=s.earned[scope]||{},clear=g.clear?0:CLEAR(n),boss=g.boss?0:(BOSS[n]||0),total=clear+boss;
    const failed=()=>({clear:0,boss:0,total:0,code:'storage'});if(s._blocked)return failed();let progress=null;if(opts.heroRun){progress=progressCompletion(s,n,opts.heroRun,!g.clear,!!boss);if(!progress.ok)return{clear:0,boss:0,total:0,code:progress.code}}if(!total&&!progress)return{clear:0,boss:0,total:0};
    g.clear=1;if(boss)g.boss=1;s.earned[scope]=g;s.gold+=total;s.stats.earned+=total;
-   if(!write(s))return failed();emit({type:'earn',scope,id:'completion',amount:total});return progress?{clear,boss,total,hero:{xp:progress.xp,fragments:progress.fragments}}:{clear,boss,total};
+   if(!write(s))return failed();emit({type:'earn',scope,id:'completion',amount:total});return progress?{clear,boss,total,hero:heroOut(progress)}:{clear,boss,total};
   },
   /** Called by Level 1 before its result card/map transition. The best-run difference
       and first-clear bonus share one commit; the legacy runtime must not bank first. */
@@ -122,14 +150,17 @@ function create(opts={}){
    let progress=null;if(opts.heroRun){progress=progressCompletion(s,1,opts.heroRun,!s.earned.L1?.clear,false);if(!progress.ok)return Object.assign(failed(),{code:progress.code})}
    if(total||progress){s.best['L1:coins']=Math.max(best,coins);(s.earned.L1||(s.earned.L1={})).clear=1;s.stats.earned+=total;s.gold+=total;
     if(!write(s))return Object.assign(failed(),{balance:balance()});emit({type:'earn',scope:'L1',id:'voyage',amount:total})}
-   return Object.assign({coins,best,paid,bonus,total,balance:balance()},progress?{hero:{xp:progress.xp,fragments:progress.fragments}}:{});
+   return Object.assign({coins,best,paid,bonus,total,balance:balance()},progress?{hero:heroOut(progress)}:{});
   },
 
   progressStats,
-  heroProgress(hero){const s=read();if(s._blocked&&s.heroProgress)return null;return heroView(s,hero)},
+  PERKS,STAR_COST,ACTIVITY,
+  heroProgress(hero){const s=read();if(s._blocked&&s.heroProgress)return null;if(!s._blocked&&settle(s))write(s);return heroView(s,hero)},
+  /** crew XP for side games (Arena bots, sea battles, Runner…); capped per day */
+  crewActivity(kind){const s=read();if(s._blocked)return null;const g=activityIn(s,kind);if(!g)return null;if(g.capped){if(settle(s))write(s);return g}if(!write(s))return null;emit({type:'crew',kind,crew:g});return g},
   heroMigrationPreview(){return migrationPreview(read())},
-  migrateHeroes(hero){const s=read();if(s._blocked)return{ok:false,code:'storage'};if(!HEROES.includes(hero))return{ok:false,code:'hero'};const preview=migrationPreview(s),p=ensureProgress(s);if(p.migration.done)return{ok:true,code:'already',xp:0,fragments:0};for(const [key] of preview.events||[])p.claims[key]=1;const applied=addHeroReward(p,hero,preview.xp,preview.fragments);p.migration={done:true,hero,at:Date.now()};if(!write(s))return{ok:false,code:'storage'};emit({type:'hero',hero});return{ok:true,...applied}},
-  beginHeroRun(n,hero,resumeToken=null,fromCheckpoint=false){const s=read();if(s._blocked)return{ok:false,code:'storage'};if(!Number.isInteger(n)||n<1||n>100||!HEROES.includes(hero))return{ok:false,code:'hero'};const p=ensureProgress(s);if(resumeToken){const r=p.runs[n];if(!r||r.id!==resumeToken.id||r.hero!==resumeToken.hero)return{ok:false,code:'run'};return{ok:true,run:JSON.parse(JSON.stringify(r))}}const h=heroView(s,hero),id=root.crypto?.randomUUID?.()||('run-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));const r={id,level:n,hero,balanceVersion:1,stats:progressStats(h.level,h.star,'adventure'),eligible:!fromCheckpoint,claimed:false};p.runs[n]=r;if(!write(s))return{ok:false,code:'storage'};return{ok:true,run:JSON.parse(JSON.stringify(r))}},
+  migrateHeroes(hero){const s=read();if(s._blocked)return{ok:false,code:'storage'};if(!HEROES.includes(hero))return{ok:false,code:'hero'};const preview=migrationPreview(s),p=ensureProgress(s);if(p.migration.done)return{ok:true,code:'already',xp:0,fragments:0};const had=Object.keys(p.claims).length>0;let xp=0,fragments=0;for(const [key,a,f] of preview.events||[]){p.claims[key]=1;const g=grantCrew(p,hero,a,f,1);xp+=g.xp;fragments+=g.fragments}p.migration={done:true,hero,at:Date.now()};if(!had)p.crew=2;if(!write(s))return{ok:false,code:'storage'};emit({type:'hero',hero});return{ok:true,xp,fragments}},
+  beginHeroRun(n,hero,resumeToken=null,fromCheckpoint=false){const s=read();if(s._blocked)return{ok:false,code:'storage'};settle(s);if(!Number.isInteger(n)||n<1||n>100||!HEROES.includes(hero))return{ok:false,code:'hero'};const p=ensureProgress(s);if(resumeToken){const r=p.runs[n];if(!r||r.id!==resumeToken.id||r.hero!==resumeToken.hero)return{ok:false,code:'run'};return{ok:true,run:JSON.parse(JSON.stringify(r))}}const h=heroView(s,hero),id=root.crypto?.randomUUID?.()||('run-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));const r={id,level:n,hero,balanceVersion:1,stats:progressStats(h.level,h.star,'adventure'),eligible:!fromCheckpoint,claimed:false};p.runs[n]=r;if(!write(s))return{ok:false,code:'storage'};return{ok:true,run:JSON.parse(JSON.stringify(r))}},
   upgradeHeroStar(hero,expectedStar){const s=read();if(s._blocked)return{ok:false,code:'storage'};if(!HEROES.includes(hero))return{ok:false,code:'hero'};const p=ensureProgress(s),h=p.heroes[hero];if(expectedStar!==undefined&&expectedStar!==h.star)return{ok:false,code:'stale'};if(h.star===5)return{ok:false,code:'max'};const cost=STAR_COST[h.star];if(h.fragments<cost)return{ok:false,code:'fragments',need:cost-h.fragments};h.fragments-=cost;h.star++;if(!write(s))return{ok:false,code:'storage'};emit({type:'hero',hero});return{ok:true,star:h.star,fragments:h.fragments,cost}},
 
   /* ---------- items ---------- */

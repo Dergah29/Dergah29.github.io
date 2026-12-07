@@ -470,3 +470,15 @@
 #pirate-harbor .heroGrid{height:auto;min-height:0;align-items:start}
 #pirate-harbor .heroGrid .crewCard{height:214px;min-height:214px}
 }
+/* crew progression v2: ready-to-raise star, level perks */
+#pirate-harbor .starReady{display:inline-block;margin:3px 0 1px;padding:3px 8px;border-radius:10px;background:linear-gradient(#ffe08a,#e0a43a);color:#3a2200;font:800 10px system-ui;box-shadow:0 0 0 1px #fff3c4,0 0 12px #ffd35acc;animation:starPulse 1.2s ease-in-out infinite}
+#pirate-harbor .starGlow{animation:starPulse 1.2s ease-in-out infinite}
+@keyframes starPulse{50%{filter:brightness(1.25);box-shadow:0 0 0 1px #fff3c4,0 0 20px #ffd35a}}
+#pirate-harbor .perkRows{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 4px}
+#pirate-harbor .perk{display:flex;align-items:center;gap:7px;padding:6px 8px;border:1px solid #b0945b55;background:#35536322;font-size:10px}
+#pirate-harbor .perk svg{width:18px;height:18px;color:#e4c482;flex-shrink:0}
+#pirate-harbor .perk small{display:block;font-size:8px;color:#b4c8c3}
+#pirate-harbor .perk em{margin-left:auto;font:700 8px system-ui;letter-spacing:.5px;color:#9dd4c5;font-style:normal;white-space:nowrap}
+#pirate-harbor .perk.off{opacity:.55}#pirate-harbor .perk.off em{color:#d9c28c}
+#pirate-harbor .perk.on{border-color:#e4c48299;background:linear-gradient(90deg,#d1aa4c26,transparent)}
+#pirate-harbor .perkNext{display:block;margin-top:4px;color:#ffe3a0!important}

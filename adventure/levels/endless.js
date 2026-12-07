@@ -223,7 +223,7 @@ const def={
  music(run){run.audio.playMusic(run.def.biome.music,1.4)},
  async advance(run,fresh){
   if(run.stageSwap)return;run.stageSwap=true;const st=run.endless;
-  if(!fresh){st.cleared++;st.stage++;st.score=st.cleared*1000+run.stats.kills*50+run.gold+(st.bossBonus||0);def.record(run);run.audio.play('stageClear',{vol:.8})||run.audio.play('checkpoint',{vol:.8})}
+  if(!fresh){st.cleared++;st.stage++;st.score=st.cleared*1000+run.stats.kills*50+run.gold+(st.bossBonus||0);def.record(run);try{window.PirateEconomy?.crewActivity?.('endless')}catch{}run.audio.play('stageClear',{vol:.8})||run.audio.play('checkpoint',{vol:.8})}
   const prev=run.phase;run.phase='loading';
   try{await run.nextStage(def.generate(run))}catch(e){run.warn?.('endless stage '+e.message)}
   run.stageSwap=false;if(run.phase==='closed')return;run.phase=prev==='loading'?'play':prev;run.endless.started=true;
